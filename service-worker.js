@@ -1,7 +1,7 @@
 'use strict';
 
 // Naikkan versi setiap ada perubahan aset agar browser membangun cache baru.
-var CACHE_NAME = 'siatma-static-v16';
+var CACHE_NAME = 'siatma-static-v17';
 // Daftarkan file penting supaya halaman dan fitur utama tetap bisa dibuka saat offline.
 var STATIC_ASSETS = [
   './',
@@ -63,12 +63,16 @@ self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(function (cache) {
-        // allSettled membiarkan instalasi lanjut meski ada aset tertentu yang gagal diunduh; addAll akan gagal seluruhnya.
-        return Promise.allSettled(STATIC_ASSETS.map(function (url) {
-          return cache.add(url).catch(function (err) {
-            console.warn('Gagal cache:', url, err);
-          });
-        }));
+        // Halaman fallback wajib tersimpan; aset lain tidak boleh menggagalkan instalasi.
+        return cache.add('./offline.html').then(function () {
+          return Promise.allSettled(STATIC_ASSETS.filter(function (url) {
+            return url !== './offline.html';
+          }).map(function (url) {
+            return cache.add(url).catch(function (err) {
+              console.warn('Gagal cache:', url, err);
+            });
+          }));
+        });
       })
       // Aktifkan versi baru segera tanpa menunggu semua tab lama ditutup.
       .then(function () { return self.skipWaiting(); })
@@ -93,12 +97,13 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   var request = event.request;
-  // Lewati request non-GET dan lintas origin; service worker ini hanya mengelola aset lokal yang aman di-cache.
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  if (new URL(request.url).pathname === '/api/config') return;
+  var requestUrl = new URL(request.url);
+  // API dan request lintas origin harus selalu memakai jaringan, bukan cache aplikasi.
+  if (request.method !== 'GET' || requestUrl.origin !== self.location.origin ||
+      requestUrl.pathname === '/api' || requestUrl.pathname.indexOf('/api/') !== -1) return;
 
   event.respondWith(
-    // Coba jaringan dulu agar data terbaru dipakai, simpan respons sukses ke cache, lalu pakai cache kalau offline.
+    // Navigasi memakai network-first; bila offline, tampilkan fallback khusus.
     fetch(request).then(function (response) {
       if (response && response.ok) {
         var copy = response.clone();
@@ -106,14 +111,13 @@ self.addEventListener('fetch', function (event) {
       }
       return response;
     }).catch(function () {
+      if (request.mode === 'navigate') {
+        return caches.match('./offline.html').then(function (offline) {
+          return offline || Response.error();
+        });
+      }
       return caches.match(request).then(function (cached) {
         if (cached) return cached;
-        if (request.mode === 'navigate') {
-          // Kalau halaman navigasi tidak ada di cache saat offline, tampilkan halaman offline lalu halaman utama sebagai cadangan.
-          return caches.match('./offline.html').then(function (offline) {
-            return offline || caches.match('./index.html');
-          });
-        }
         return Response.error();
       });
     })

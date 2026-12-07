@@ -80,7 +80,7 @@
         '</tr>';
     }).join('');
     if (!rows) {
-      rows = '<tr><td colspan="5" class="px-4 py-8 text-center text-sm text-text-muted">Belum ada data penilaian untuk periode ini.</td></tr>';
+      rows = '<tr><td colspan="5" class="px-4 py-8 text-center text-sm text-text-muted">Belum ada data peringkat untuk kelas ini</td></tr>';
     }
 
     var tbodyId = 'tbody-' + containerId.replace(/^table-/, '');

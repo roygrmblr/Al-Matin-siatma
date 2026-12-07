@@ -63,6 +63,12 @@
         schoolClass = state.classes.find((item) => String(item.id) === String(classId));
       }
       if (!classId) {
+        if (user.role === "guru") {
+          categories.forEach((item) => {
+            window.renderApresiasiTable(item.id, [], item.title, period);
+          });
+          return;
+        }
         showError(new Error("Kelas anak atau kelas yang diampu belum tersedia."));
         return;
       }
@@ -112,14 +118,18 @@
       }).catch(showError);
     } else {
       window.getClasses().then((classes) => {
+        if (!Array.isArray(classes)) throw new Error("Format respons kelas tidak valid.");
         state.classes = classes;
         if (user.role === "guru") {
           state.classes = classes.filter((item) => String(item.teacher_id) === String(user.id));
         }
         if (state.classFilter) {
-          state.classFilter.innerHTML = state.classes.map((item) =>
+          state.classFilter.innerHTML = state.classes.length
+            ? state.classes.map((item) =>
             `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`
-          ).join("");
+            ).join("")
+            : '<option value="">Belum ada kelas yang diampu</option>';
+          state.classFilter.disabled = state.classes.length === 0;
           if (state.classes.length) state.classFilter.value = String(state.classes[0].id);
         }
         return render();

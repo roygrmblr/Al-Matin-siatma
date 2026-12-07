@@ -74,14 +74,26 @@ const createAnnouncement = async (req, res) => {
     return res.status(400).json({ message: "Data pengumuman tidak valid." });
   }
 
+  if (req.user.role === "guru" && target !== "kelas") {
+    return res.status(403).json({
+      message: "Guru hanya dapat membuat pengumuman untuk kelas yang diampu.",
+    });
+  }
+
   try {
     if (target === "kelas") {
       const [classes] = await pool.execute(
-        "SELECT id FROM classes WHERE id = ? LIMIT 1",
-        [classId]
+        req.user.role === "guru"
+          ? "SELECT id FROM classes WHERE id = ? AND teacher_id = ? LIMIT 1"
+          : "SELECT id FROM classes WHERE id = ? LIMIT 1",
+        req.user.role === "guru" ? [classId, req.user.id] : [classId]
       );
       if (classes.length === 0) {
-        return res.status(400).json({ message: "Kelas tujuan tidak ditemukan." });
+        return res.status(req.user.role === "guru" ? 403 : 400).json({
+          message: req.user.role === "guru"
+            ? "Anda tidak ditugaskan pada kelas tersebut."
+            : "Kelas tujuan tidak ditemukan.",
+        });
       }
     }
 
