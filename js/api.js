@@ -24,7 +24,7 @@
   async function getApiBaseUrl() {
     if (resolvedApiBaseUrl) return resolvedApiBaseUrl;
 
-    const configuredUrl = 'https://al-matin-siatma-production.up.railway.app/api';
+    const configuredUrl = window.SIATMA_API_BASE_URL;
     if (typeof configuredUrl === 'string' && configuredUrl.trim()) {
       resolvedApiBaseUrl = normalizeApiBaseUrl(configuredUrl.trim());
       return resolvedApiBaseUrl;
