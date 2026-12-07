@@ -77,46 +77,42 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
         <section class="mb-6"><h2 class="text-2xl font-bold">Selamat datang, Bu Guru</h2><p class="mt-1 text-text-muted dark:text-slate-400">Semoga hari Anda menyenangkan.</p></section>
 
         <section class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><div class="rounded-xl bg-primary/10 p-3 text-primary w-fit"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 18.75h15V6.75h-15v12Zm3-9h1.5m-1.5 3h1.5m3-3h1.5m-1.5 3h1.5m3-3h1.5m-1.5 3h1.5M7.5 18.75V15h3v3m3 0v-5.25h3v5.25"/></svg></div><p class="mt-5 text-sm text-text-muted dark:text-slate-400">Kelas yang Diampu</p><p id="assigned-class-stat" class="mt-1 text-3xl font-bold">TK A</p></article>
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><div class="rounded-xl bg-secondary/10 p-3 text-secondary w-fit"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.125-.95M15 19.128v-.003c0-1.054-.252-2.06-.7-2.94M9 19.128a9.38 9.38 0 0 1-2.625.372 9.337 9.337 0 0 1-4.125-.95M9 19.128v-.003c0-1.054.252-2.06.7-2.94M12 12a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z"/></svg></div><p class="mt-5 text-sm text-text-muted dark:text-slate-400">Jumlah Siswa</p><p id="assigned-student-count" class="mt-1 text-3xl font-bold">20</p></article>
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><div class="rounded-xl bg-accent/10 p-3 text-accent w-fit"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m9 12.75 2.25 2.25L15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><p class="mt-5 text-sm text-text-muted dark:text-slate-400">Kehadiran Hari Ini</p><p id="today-attendance-count" class="mt-1 text-3xl font-bold">18</p></article>
+          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><div class="rounded-xl bg-primary/10 p-3 text-primary w-fit"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 18.75h15V6.75h-15v12Zm3-9h1.5m-1.5 3h1.5m3-3h1.5m-1.5 3h1.5m3-3h1.5m-1.5 3h1.5M7.5 18.75V15h3v3m3 0v-5.25h3v5.25"/></svg></div><p class="mt-5 text-sm text-text-muted dark:text-slate-400">Kelas yang Diampu</p><p id="assigned-class-name" class="mt-1 text-3xl font-bold">Memuat...</p></article>
+          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><div class="rounded-xl bg-secondary/10 p-3 text-secondary w-fit"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.125-.95M15 19.128v-.003c0-1.054-.252-2.06-.7-2.94M9 19.128a9.38 9.38 0 0 1-2.625.372 9.337 9.337 0 0 1-4.125-.95M9 19.128v-.003c0-1.054.252-2.06.7-2.94M12 12a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z"/></svg></div><p class="mt-5 text-sm text-text-muted dark:text-slate-400">Jumlah Siswa</p><p id="assigned-student-count" class="mt-1 text-3xl font-bold">-</p></article>
+          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><div class="rounded-xl bg-accent/10 p-3 text-accent w-fit"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m9 12.75 2.25 2.25L15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><p class="mt-5 text-sm text-text-muted dark:text-slate-400">Kehadiran Hari Ini</p><p id="teacher-attendance-count" class="mt-1 text-3xl font-bold">-</p></article>
         </section>
 
         <section class="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm lg:col-span-2 transition hover:shadow-md">
-            <div class="flex items-center justify-between"><h3 class="text-lg font-semibold">Kelas Hari Ini</h3><span id="today-class-name" class="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">TK A</span></div>
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted dark:text-slate-400"><span id="today-class-student-count">20 siswa</span><span id="today-class-date">Senin, 24 September 2026</span></div>
-            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div class="rounded-xl bg-green-50 p-4"><p class="text-sm text-green-700">Hadir</p><p id="today-attendance-hadir" class="mt-1 text-2xl font-bold text-green-700">18</p></div>
-              <div class="rounded-xl bg-blue-50 p-4"><p class="text-sm text-blue-700">Izin</p><p id="today-attendance-izin" class="mt-1 text-2xl font-bold text-blue-700">1</p></div>
-              <div class="rounded-xl bg-yellow-50 p-4"><p class="text-sm text-yellow-700">Sakit</p><p id="today-attendance-sakit" class="mt-1 text-2xl font-bold text-yellow-700">1</p></div>
-              <div class="rounded-xl bg-red-50 p-4"><p class="text-sm text-red-700">Alpa</p><p id="today-attendance-alpa" class="mt-1 text-2xl font-bold text-red-700">0</p></div>
+            <div class="flex items-center justify-between"><h3 class="text-lg font-semibold">Kelas Hari Ini</h3><span id="today-class-name" class="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">Memuat...</span></div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted dark:text-slate-400"><span id="today-class-student-count">-</span><span id="today-class-date">-</span></div>
+            <div id="teacher-attendance-summary" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div class="rounded-xl bg-green-50 p-4"><p class="text-sm text-green-700">Hadir</p><p id="today-attendance-hadir" class="mt-1 text-2xl font-bold text-green-700">-</p></div>
+              <div class="rounded-xl bg-blue-50 p-4"><p class="text-sm text-blue-700">Izin</p><p id="today-attendance-izin" class="mt-1 text-2xl font-bold text-blue-700">-</p></div>
+              <div class="rounded-xl bg-yellow-50 p-4"><p class="text-sm text-yellow-700">Sakit</p><p id="today-attendance-sakit" class="mt-1 text-2xl font-bold text-yellow-700">-</p></div>
+              <div class="rounded-xl bg-red-50 p-4"><p class="text-sm text-red-700">Alpa</p><p id="today-attendance-alpa" class="mt-1 text-2xl font-bold text-red-700">-</p></div>
             </div>
             <a id="today-attendance-link" href="absensi.html" class="mt-4 block w-full rounded-lg bg-primary py-3 text-center text-sm font-semibold text-white transition hover:bg-primary-dark">Mulai Absensi</a>
           </article>
 
           <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md">
             <div class="mb-5 flex items-center justify-between"><h3 class="text-lg font-semibold">Pengumuman Terbaru</h3><span class="rounded-full bg-accent/10 px-2 py-1 text-xs font-medium text-accent">3 baru</span></div>
-            <div class="divide-y divide-slate-100">
-              <div class="py-4 first:pt-0"><p class="text-sm font-semibold">Jadwal kegiatan akhir semester</p><p class="mt-1 text-xs text-text-muted dark:text-slate-400">24 September 2026 · Semua kelas</p></div>
-              <div class="py-4"><p class="text-sm font-semibold">Pemberitahuan pemeriksaan kesehatan</p><p class="mt-1 text-xs text-text-muted dark:text-slate-400">23 September 2026 · Orang tua siswa</p></div>
-              <div class="py-4"><p class="text-sm font-semibold">Libur nasional bulan Oktober</p><p class="mt-1 text-xs text-text-muted dark:text-slate-400">22 September 2026 · Semua kelas</p></div>
-            </div>
+            <div id="teacher-announcements" class="divide-y divide-slate-100"></div>
             <a href="pengumuman.html" class="mt-3 inline-flex text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat semua <span class="ml-1">→</span></a>
           </article>
         </section>
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -124,42 +120,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function () {
-        var user = SIATMA_AUTH.getCurrentUser();
-        var teacher = user ? SIATMA_DATA.teachers.find(function (item) { return item.nama === user.nama; }) : null;
-        var assignedClass = teacher ? teacher.kelas : 'TK A';
-        var students = SIATMA_DATA.students.filter(function (student) { return student.kelas === assignedClass; });
-
-        document.getElementById('assigned-class-stat').textContent = assignedClass;
-        document.getElementById('assigned-student-count').textContent = students.length;
-
-        var today = new Date();
-        var todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-        var todayRecords = SIATMA_DATA.attendance.filter(function (attendance) {
-          return attendance.tanggal === todayStr && students.some(function (student) { return student.id === attendance.studentId; });
-        });
-        var hadir = todayRecords.filter(function (attendance) { return attendance.status === 'Hadir'; }).length;
-        document.getElementById('today-attendance-count').textContent = hadir;
-
-        document.getElementById('today-class-name').textContent = assignedClass;
-        document.getElementById('today-class-student-count').textContent = students.length + ' siswa';
-        document.getElementById('today-class-date').textContent = SIATMA_UI.formatDate(today, 'long');
-
-        var counts = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
-        todayRecords.forEach(function (record) { if (counts[record.status] !== undefined) counts[record.status] += 1; });
-        Object.keys(counts).forEach(function (status) {
-          document.getElementById('today-attendance-' + status.toLowerCase()).textContent = counts[status];
-        });
-
-        document.getElementById('today-attendance-link').href = 'absensi.html?kelas=' + encodeURIComponent(assignedClass);
-      })();
-      });
-    </script>
-      <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
+    <script src="../js/dashboard.js"></script>
+    <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

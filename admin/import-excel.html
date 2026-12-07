@@ -77,8 +77,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -102,6 +102,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
             <p id="selected-file" class="mt-2 hidden text-sm font-medium text-primary"></p>
           </label>
         </section>
+        <p id="import-data-status" class="mt-3 text-sm text-text-muted dark:text-slate-400" role="status">Memuat daftar siswa dan kelas dari server...</p>
 
         <section id="import-preview" class="mt-4 hidden overflow-hidden rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
           <h2 class="mb-5 text-lg font-semibold">Preview Data</h2>
@@ -129,219 +130,16 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
     <script src="../js/pwa-install.js"></script>
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
+    <script src="../js/student-import.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function() {
-      var fileInput = document.getElementById('excel-file');
-      var selectedFile = document.getElementById('selected-file');
-      var preview = document.getElementById('import-preview');
-      var previewBody = document.getElementById('import-preview-body');
-      var summary = document.getElementById('validation-summary');
-      var importButton = document.getElementById('import-button');
-      var rows = [];
-      var validRows = [];
-      var counts = { valid: 0, duplicate: 0, incomplete: 0 };
 
-      try {
-        var savedStudents = JSON.parse(localStorage.getItem('siatma_students_extra') || '[]');
-        savedStudents.forEach(function(savedStudent) {
-          if (!SIATMA_DATA.students.some(function(student) { return student.id === savedStudent.id || student.nis === savedStudent.nis; })) {
-            SIATMA_DATA.students.push(savedStudent);
-          }
-        });
-      } catch (error) {
-        SIATMA_TOAST.error('Gagal memuat data siswa tersimpan');
-      }
-
-      function escapeHtml(value) {
-        return String(value == null ? '' : value)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
-
-      function updateSteps() {
-        document.getElementById('step-upload').className = 'flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-white';
-        document.getElementById('step-upload-label').className = 'text-sm font-medium text-secondary';
-        document.getElementById('step-preview').className = 'flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white';
-        document.getElementById('step-preview-label').className = 'text-sm font-medium text-primary';
-      }
-
-      function normalizeRow(row) {
-        var normalized = {};
-        Object.keys(row).forEach(function(key) {
-          normalized[key.toLowerCase().replace(/[^a-z0-9]/g, '')] = row[key];
-        });
-        return {
-          nis: String(normalized.nis || '').trim(),
-          nik: String(normalized.nik || '').trim(),
-          nama: String(normalized.nama || normalized.namalengkap || normalized.namasiswa || '').trim(),
-          kelas: String(normalized.kelas || '').trim(),
-          jenisKelamin: String(normalized.jeniskelamin || '').trim(),
-          tahunAjaran: String(normalized.tahunajaran || '').trim(),
-          namaAyah: String(normalized.namaayah || '').trim(),
-          namaIbu: String(normalized.namaibu || '').trim(),
-          nomorHP: String(normalized.nomorhp || normalized.telepon || '').trim(),
-          email: String(normalized.email || '').trim()
-        };
-      }
-
-      function validateRows(importRows) {
-        counts = { valid: 0, duplicate: 0, incomplete: 0 };
-        validRows = [];
-        var seenNis = new Set();
-        var existingNis = new Set(SIATMA_DATA.students.map(function(student) { return String(student.nis); }));
-        rows = importRows.map(normalizeRow).map(function(student) {
-          var status;
-          if (!student.nis || !student.nama || !/^\d{16}$/.test(student.nik)) {
-            status = 'incomplete';
-          } else if (existingNis.has(student.nis) || seenNis.has(student.nis)) {
-            status = 'duplicate';
-          } else {
-            status = 'valid';
-            validRows.push(student);
-          }
-          if (student.nis) seenNis.add(student.nis);
-          counts[status] += 1;
-          return { student: student, status: status };
-        });
-
-        var badgeInfo = {
-          valid: ['Valid', 'bg-green-100 text-green-700'],
-          duplicate: ['Duplikat', 'bg-yellow-100 text-yellow-700'],
-          incomplete: ['Tidak Lengkap', 'bg-red-100 text-red-700']
-        };
-        previewBody.innerHTML = rows.map(function(row) {
-          var badge = badgeInfo[row.status];
-          return '<tr><td class="px-4 py-3">' + escapeHtml(row.student.nis || '-') +
-            '</td><td class="px-4 py-3 font-medium">' + escapeHtml(row.student.nama || '-') +
-            '</td><td class="px-4 py-3">' + escapeHtml(row.student.kelas || '-') +
-            '</td><td class="px-4 py-3"><span class="rounded-full px-2 py-1 text-xs ' + badge[1] + '">' + badge[0] + '</span></td></tr>';
-        }).join('');
-        document.getElementById('valid-count').textContent = counts.valid;
-        document.getElementById('duplicate-count').textContent = counts.duplicate;
-        document.getElementById('incomplete-count').textContent = counts.incomplete;
-        preview.classList.remove('hidden');
-        summary.classList.remove('hidden');
-        importButton.disabled = false;
-      }
-
-      function resetPreview() {
-        rows = [];
-        validRows = [];
-        counts = { valid: 0, duplicate: 0, incomplete: 0 };
-        previewBody.innerHTML = '';
-        preview.classList.add('hidden');
-        summary.classList.add('hidden');
-        importButton.disabled = true;
-        importButton.textContent = 'Import Data';
-        selectedFile.classList.add('hidden');
-      }
-
-      fileInput.addEventListener('change', function(event) {
-        var file = event.target.files[0];
-        if (!file) return;
-        resetPreview();
-        if (!/\.xlsx?$/i.test(file.name)) {
-          SIATMA_TOAST.error('Pilih file dengan format .xlsx atau .xls');
-          fileInput.value = '';
-          importButton.disabled = true;
-          return;
-        }
-        if (file.size > 5 * 1024 * 1024) {
-          SIATMA_TOAST.error('Ukuran file maksimal 5MB');
-          fileInput.value = '';
-          importButton.disabled = true;
-          return;
-        }
-
-        selectedFile.textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
-        selectedFile.classList.remove('hidden');
-        updateSteps();
-        var reader = new FileReader();
-        reader.onload = function(loadEvent) {
-          try {
-            var workbook = XLSX.read(loadEvent.target.result, { type: 'array' });
-            var firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-            validateRows(XLSX.utils.sheet_to_json(firstSheet, { defval: '' }));
-          } catch (error) {
-            SIATMA_TOAST.error('File Excel tidak dapat dibaca');
-            importButton.disabled = true;
-          }
-        };
-        reader.onerror = function() {
-          SIATMA_TOAST.error('Gagal membaca file Excel');
-          importButton.disabled = true;
-        };
-        reader.readAsArrayBuffer(file);
-      });
-
-      importButton.addEventListener('click', function() {
-        if (importButton.disabled) return;
-        importButton.disabled = true;
-        importButton.textContent = 'Mengimpor...';
-
-        window.setTimeout(function() {
-          try {
-            var extras = JSON.parse(localStorage.getItem('siatma_students_extra') || '[]');
-            var nextId = SIATMA_DATA.students.reduce(function(maxId, student) {
-              return Math.max(maxId, student.id);
-            }, 0);
-            var imported = validRows.map(function(row, index) {
-              return {
-                id: nextId + index + 1,
-                nis: row.nis,
-                nik: row.nik,
-                nama: row.nama,
-                namaPanggilan: '',
-                tempatLahir: '',
-                tanggalLahir: '',
-                jenisKelamin: row.jenisKelamin || '-',
-                alamat: '',
-                kelas: row.kelas,
-                tahunAjaran: row.tahunAjaran,
-                status: 'Aktif',
-                namaAyah: row.namaAyah,
-                namaIbu: row.namaIbu,
-                nomorHP: row.nomorHP,
-                email: row.email
-              };
-            });
-            localStorage.setItem('siatma_students_extra', JSON.stringify(extras.concat(imported)));
-            SIATMA_DATA.students.push.apply(SIATMA_DATA.students, imported);
-          } catch (error) {
-            if (error.name === 'QuotaExceededError') {
-              SIATMA_TOAST.error('Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.');
-            } else {
-              SIATMA_TOAST.error('Gagal menyimpan data: ' + error.message);
-            }
-            importButton.disabled = false;
-            importButton.textContent = 'Import Data';
-            return;
-          }
-
-          SIATMA_TOAST.success('Data berhasil diimport (' + counts.valid + ' valid, ' + counts.duplicate + ' duplikat, ' + counts.incomplete + ' tidak lengkap)');
-          window.setTimeout(function() {
-            window.location.href = 'data-siswa.html';
-          }, 500);
-        }, 1000);
-      });
-    })();
-      });
-    </script>
       <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

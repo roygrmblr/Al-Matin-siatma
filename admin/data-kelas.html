@@ -76,8 +76,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -90,11 +90,44 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           <a href="tambah-kelas.html" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">+ Tambah Kelas</a>
         </div>
 
-        <section id="class-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></section>
+        <section class="overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-left text-sm">
+              <thead class="bg-bg dark:bg-slate-900 text-xs font-medium uppercase tracking-wide text-text-muted dark:text-slate-400">
+                <tr>
+                  <th class="px-6 py-4">Nama Kelas</th><th class="px-6 py-4">Jenjang</th>
+                  <th class="px-6 py-4">Guru Pengampu</th><th class="px-6 py-4">Jumlah Siswa</th>
+                  <th class="px-6 py-4">Tahun Ajaran</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="classes-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <div id="class-edit-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="class-edit-title">
+      <form id="class-edit-form" class="w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-800">
+        <div class="mb-5 flex items-center justify-between">
+          <h2 id="class-edit-title" class="text-xl font-semibold">Edit Data Kelas</h2>
+          <button type="button" data-close-class-modal class="rounded-lg px-3 py-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Tutup">×</button>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label for="class-edit-name" class="mb-1 block text-sm font-medium">Nama Kelas</label><input id="class-edit-name" required class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="class-edit-level" class="mb-1 block text-sm font-medium">Jenjang</label><input id="class-edit-level" required class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="class-edit-year" class="mb-1 block text-sm font-medium">Tahun Ajaran</label><input id="class-edit-year" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="class-edit-teacher" class="mb-1 block text-sm font-medium">Guru Pengampu</label><select id="class-edit-teacher" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900"></select></div>
+          <div><label for="class-edit-status" class="mb-1 block text-sm font-medium">Status</label><select id="class-edit-status" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900"><option>Aktif</option><option>Draft</option></select></div>
+        </div>
+        <div class="mt-6 flex justify-end gap-2">
+          <button type="button" data-close-class-modal class="rounded-lg border border-slate-300 px-4 py-2 text-sm dark:border-slate-600">Batal</button>
+          <button type="submit" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -108,60 +141,147 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         else callback();
       })(function () {
 (function () {
-        var grid = document.getElementById('class-grid');
+        var tbody = document.getElementById('classes-table-body');
         var search = document.getElementById('class-search');
+        var classes = [];
+        var availableTeachers = [];
+        var editModal = document.getElementById('class-edit-modal');
+        var editForm = document.getElementById('class-edit-form');
+        var editTeacher = document.getElementById('class-edit-teacher');
         function escapeHtml(value) {
           return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
         }
 
-        try {
-          var extras = JSON.parse(localStorage.getItem('siatma_classes_extra') || '[]');
-          extras.forEach(function (extraClass) {
-            var existingIndex = SIATMA_DATA.classes.findIndex(function (item) {
-              return String(item.id) === String(extraClass.id) ||
-                item.nama.trim().toLowerCase() === extraClass.nama.trim().toLowerCase();
-            });
-            if (existingIndex >= 0) SIATMA_DATA.classes[existingIndex] = extraClass;
-            else SIATMA_DATA.classes.push(extraClass);
-          });
-        } catch (error) {
-          SIATMA_TOAST.error('Gagal memuat data kelas tersimpan');
-        }
-
         function renderClasses() {
           var query = search.value.trim().toLowerCase();
-          var classes = SIATMA_DATA.classes.filter(function (item) {
-            return !query || item.nama.toLowerCase().includes(query) || (item.guru || '').toLowerCase().includes(query);
+          // Filter kelas yang dimuat dari API berdasarkan nama, jenjang, pengampu, tahun, dan status.
+          var filteredClasses = classes.filter(function (item) {
+            var searchableText = [item.nama, item.level, item.guru, item.jumlahSiswa, item.tahunAjaran, item.status]
+              .map(function (value) { return String(value == null ? '' : value); })
+              .join(' ')
+              .toLowerCase();
+            return !query || searchableText.includes(query);
           });
-          if (!classes.length) {
-            grid.innerHTML = SIATMA_UI.emptyState({
-              title: 'Kelas tidak ditemukan',
-              description: query ? 'Coba kata kunci pencarian lain.' : 'Belum ada data kelas.'
-            });
+          if (!filteredClasses.length) {
+            tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-text-muted">' +
+              (query ? 'Kelas tidak ditemukan. Coba ubah kata kunci pencarian.' : 'Belum ada data kelas.') +
+              '</td></tr>';
             return;
           }
 
-          grid.innerHTML = classes.map(function (kelas) {
-            var statusClasses = kelas.status === 'Aktif' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700';
-            return '<article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md">' +
-              '<div class="mb-5 flex items-start justify-between">' +
-                '<svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 21V9.75L12 3l7.5 6.75V21M8.25 21v-6.75h7.5V21M8.25 9.75h.008v.008H8.25V9.75Zm3.75 0h.008v.008H12V9.75Zm3.75 0h.008v.008h-.008V9.75Z"/></svg>' +
-                '<span class="rounded-full ' + statusClasses + ' px-2 py-1 text-xs">' + escapeHtml(kelas.status) + '</span>' +
-              '</div>' +
-              '<h2 class="text-xl font-bold">' + escapeHtml(kelas.nama) + '</h2>' +
-              '<p class="mt-1 text-sm text-text-muted dark:text-slate-400">' + (kelas.guru ? 'Ibu ' + escapeHtml(kelas.guru) : 'Belum ada guru pengampu') + '</p>' +
-              '<div class="mt-5 space-y-3 text-sm">' +
-                '<div class="flex items-center justify-between"><span class="text-text-muted dark:text-slate-400">Jumlah siswa</span><span class="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">' + (Number(kelas.jumlahSiswa) || 0) + ' siswa</span></div>' +
-                '<div class="flex items-center justify-between"><span class="text-text-muted dark:text-slate-400">Tahun ajaran</span><span>' + escapeHtml(kelas.tahunAjaran) + '</span></div>' +
-              '</div>' +
-              '<a href="detail-kelas.html?id=' + encodeURIComponent(kelas.id) + '" class="mt-3 block w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-center text-sm font-medium transition hover:border-primary hover:text-primary">Lihat Detail</a>' +
-            '</article>';
+          tbody.innerHTML = filteredClasses.map(function (kelas) {
+            var statusClass = kelas.status === 'Aktif'
+              ? 'bg-green-100 text-green-700'
+              : 'bg-gray-100 text-gray-700';
+            return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-700">' +
+              '<td class="px-6 py-4 font-medium">' + escapeHtml(kelas.nama) + '</td>' +
+              '<td class="px-6 py-4">' + escapeHtml(kelas.level) + '</td>' +
+              '<td class="px-6 py-4">' + escapeHtml(kelas.guru || 'Belum ditentukan') + '</td>' +
+              '<td class="px-6 py-4">' + (Number(kelas.jumlahSiswa) || 0) + '</td>' +
+              '<td class="px-6 py-4">' + escapeHtml(kelas.tahunAjaran) + '</td>' +
+              '<td class="px-6 py-4"><span class="rounded-full px-2 py-1 text-xs ' + statusClass + '">' + escapeHtml(kelas.status) + '</span></td>' +
+              '<td class="px-6 py-4 text-center"><div class="flex justify-center gap-3"><button type="button" data-edit-class="' + escapeHtml(kelas.id) + '" class="font-medium text-secondary hover:underline">Edit</button><button type="button" data-delete-class="' + escapeHtml(kelas.id) + '" class="font-medium text-red-600 hover:underline">Hapus</button></div></td>' +
+              '</tr>';
           }).join('');
         }
 
+        async function loadClasses() {
+          // Ambil kelas beserta pengampu dan jumlah siswa yang dihitung backend.
+          tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center">Memuat data kelas...</td></tr>';
+          try {
+            var results = await Promise.all([window.getClasses(), window.getTeachers()]);
+            availableTeachers = results[1];
+            editTeacher.innerHTML = '<option value="">Tanpa guru pengampu</option>' + availableTeachers.map(function(teacher) {
+              return '<option value="' + escapeHtml(teacher.id) + '">' + escapeHtml(teacher.name) + '</option>';
+            }).join('');
+            classes = results[0].map(function(item) {
+              return {
+                id: item.id,
+                teacher_id: item.teacher_id,
+                nama: item.name,
+                level: item.level,
+                guru: item.teacher_name || '',
+                jumlahSiswa: Number(item.student_count) || 0,
+                tahunAjaran: item.academic_year || '-',
+                status: item.status
+              };
+            });
+            renderClasses();
+          } catch (error) {
+            tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-red-600" role="alert">' +
+              escapeHtml(error.message) + '</td></tr>';
+            SIATMA_TOAST.error('Gagal memuat data kelas: ' + error.message);
+          }
+        }
+
+        function closeEditModal() {
+          editModal.classList.add('hidden');
+          editModal.classList.remove('flex');
+        }
+
+        tbody.addEventListener('click', function(event) {
+          var editButton = event.target.closest('[data-edit-class]');
+          if (editButton) {
+            var schoolClass = classes.find(function(item) {
+              return String(item.id) === editButton.dataset.editClass;
+            });
+            if (!schoolClass) return;
+            editForm.dataset.classId = String(schoolClass.id);
+            document.getElementById('class-edit-name').value = schoolClass.nama;
+            document.getElementById('class-edit-level').value = schoolClass.level;
+            document.getElementById('class-edit-year').value = schoolClass.tahunAjaran === '-' ? '' : schoolClass.tahunAjaran;
+            document.getElementById('class-edit-status').value = schoolClass.status;
+            editTeacher.value = schoolClass.teacher_id == null ? '' : String(schoolClass.teacher_id);
+            editModal.classList.remove('hidden');
+            editModal.classList.add('flex');
+            return;
+          }
+
+          var deleteButton = event.target.closest('[data-delete-class]');
+          if (!deleteButton) return;
+          var classId = deleteButton.dataset.deleteClass;
+          var classToDelete = classes.find(function(item) { return String(item.id) === classId; });
+          if (!classToDelete || !window.confirm('Hapus kelas ' + classToDelete.nama + '?')) return;
+          window.deleteClass(classId).then(function() {
+            SIATMA_TOAST.success('Data kelas berhasil dihapus');
+            return loadClasses();
+          }).catch(function(error) {
+            SIATMA_TOAST.error('Gagal menghapus kelas: ' + error.message);
+          });
+        });
+
+        editForm.addEventListener('submit', async function(event) {
+          event.preventDefault();
+          var submitButton = editForm.querySelector('button[type="submit"]');
+          submitButton.disabled = true;
+          try {
+            await window.updateClass(editForm.dataset.classId, {
+              name: document.getElementById('class-edit-name').value.trim(),
+              level: document.getElementById('class-edit-level').value.trim(),
+              academic_year: document.getElementById('class-edit-year').value.trim(),
+              status: document.getElementById('class-edit-status').value,
+              teacher_id: editTeacher.value ? Number(editTeacher.value) : null
+            });
+            closeEditModal();
+            SIATMA_TOAST.success('Data kelas berhasil diperbarui');
+            await loadClasses();
+          } catch (error) {
+            SIATMA_TOAST.error('Gagal memperbarui kelas: ' + error.message);
+          } finally {
+            submitButton.disabled = false;
+          }
+        });
+
+        editModal.querySelectorAll('[data-close-class-modal]').forEach(function(button) {
+          button.addEventListener('click', closeEditModal);
+        });
+        editModal.addEventListener('click', function(event) {
+          if (event.target === editModal) closeEditModal();
+        });
+
         search.addEventListener('input', renderClasses);
-        renderClasses();
+        loadClasses();
       })();
       });
     </script>

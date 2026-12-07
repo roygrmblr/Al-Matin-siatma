@@ -46,9 +46,11 @@
     ],
     guru: [
       { key: 'dashboard', label: 'Dashboard', href: 'dashboard.html', icon: 'dashboard' },
+      { key: 'data-siswa', label: 'Data Siswa', href: 'data-siswa.html', icon: 'students' },
       { key: 'absensi', label: 'Absensi', href: 'absensi.html', icon: 'attendance' },
       { key: 'perkembangan-siswa', label: 'Perkembangan Siswa', href: 'perkembangan.html', icon: 'development' },
       { key: 'pengumuman', label: 'Pengumuman', href: 'pengumuman.html', icon: 'announcements' },
+      { key: 'laporan', label: 'Laporan', href: 'laporan.html', icon: 'report' },
       { key: 'pengaturan', label: 'Pengaturan', href: 'pengaturan.html', icon: 'settings' },
     ],
     orangtua: [
@@ -89,7 +91,7 @@
       '<aside id="sidebar" class="fixed inset-y-0 left-0 z-30 flex h-screen w-64 -translate-x-full transform flex-col border-r border-slate-200 bg-white transition-transform duration-300 ease-in-out md:translate-x-0 dark:bg-slate-800 dark:border-slate-700" aria-label="Navigasi ' +
       escapeHtml(roleLabel) +
       '">' +
-      '<div class="flex items-center gap-3 border-b border-slate-200 px-6 py-5"><img src="' + assetPrefix + 'assets/logo-tk.png" alt="Logo RA Al-Matin" class="h-9 w-9 rounded-lg object-contain" /><div><p class="text-lg font-bold tracking-tight">SIATMA</p><p class="text-[10px] font-medium uppercase tracking-wider text-text-muted">TK Al-Matin</p></div></div>' +
+      '<div class="flex items-center gap-3 border-b border-slate-200 px-6 py-5"><img src="' + assetPrefix + 'assets/logo-tk.png" alt="Logo RA Al-Matin" class="h-9 w-9 rounded-lg object-contain" /><div><p class="text-lg font-bold tracking-tight">SIATMA</p><p data-school-name class="text-[10px] font-medium uppercase tracking-wider text-text-muted">TK Al-Matin</p></div></div>' +
       '<nav class="flex-1 overflow-y-auto py-4" aria-label="Menu ' +
       escapeHtml(roleLabel) +
       '">' +
@@ -132,11 +134,7 @@
       : null;
     var displayName = user && user.nama ? user.nama : 'Pengguna';
     var initial = displayName.charAt(0).toUpperCase();
-    var announcements = window.SIATMA_DATA && window.SIATMA_DATA.announcements;
-    // Badge menghitung pengumuman aktif saja; kalau datanya belum tersedia, jumlahnya dibuat 0.
-    var notificationCount = Array.isArray(announcements)
-      ? announcements.filter(function (announcement) { return announcement.status === 'Aktif'; }).length
-      : 0;
+    var notificationCount = 0;
 
     return (
       '<header id="header" class="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">' +
@@ -144,11 +142,15 @@
       escapeHtml(title) +
       '</h1><p class="mt-0.5 truncate text-sm text-text-muted">' +
       escapeHtml(breadcrumb) +
-      '</p></div></div><div class="flex items-center gap-2 md:gap-5"><div class="relative"><label for="header-search" class="sr-only">Cari</label><svg class="pointer-events-none absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted md:left-3 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.2-4.2m0 0A7.5 7.5 0 1 0 6.194 6.194a7.5 7.5 0 0 0 10.606 10.606Z"/></svg><input id="header-search" type="search" placeholder="Cari..." class="w-20 rounded-lg border border-slate-200 bg-bg py-2 pl-7 pr-2 text-xs outline-none placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 sm:w-36 sm:pl-9 sm:text-sm sm:pr-3 md:w-56 md:pl-10 md:pr-4" /></div><button id="themeToggle" type="button" class="rounded-lg p-2 text-text-muted transition hover:bg-bg hover:text-primary" aria-label="Aktifkan mode gelap"><svg class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21m9-9h-2.25M5.25 12H3m15.364 6.364-1.591-1.591M7.227 7.227 5.636 5.636m12.728 0-1.591 1.591M7.227 16.773l-1.591 1.591M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"/></svg><svg class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button><button id="notificationButton" type="button" class="relative text-text-muted transition hover:text-primary" aria-label="Notifikasi">' +
+      '</p></div></div>' +
+      '<div class="flex shrink-0 items-center gap-2 md:gap-5">' +
+      '<button id="themeToggle" type="button" class="rounded-lg p-2 text-text-muted transition hover:bg-bg hover:text-primary" aria-label="Aktifkan mode gelap"><svg class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21m9-9h-2.25M5.25 12H3m15.364 6.364-1.591-1.591M7.227 7.227 5.636 5.636m12.728 0-1.591 1.591M7.227 16.773l-1.591 1.591M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"/></svg><svg class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button>' +
+      '<button id="notificationButton" type="button" class="relative text-text-muted transition hover:text-primary" aria-label="Notifikasi">' +
       MENU_ICONS.notification +
       '<span class="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white' +
       (notificationCount === 0 ? ' hidden' : '') +
-      '">' + notificationCount + '</span></button><div class="relative"><button id="profileMenuButton" type="button" aria-label="Profil ' +
+      '">' + notificationCount + '</span></button>' +
+      '<div class="relative"><button id="profileMenuButton" type="button" aria-label="Profil ' +
       escapeHtml(displayName) +
       '" aria-expanded="false" aria-controls="profileMenu"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">' +
       escapeHtml(initial) +
@@ -286,38 +288,6 @@
       });
     }
 
-    var headerSearch = document.getElementById('header-search');
-    if (headerSearch) {
-      if (role === 'guru' || role === 'orangtua') {
-        var main = document.querySelector('main');
-        if (main) {
-          var searchEmptyState = document.createElement('p');
-          searchEmptyState.id = 'header-search-empty';
-          searchEmptyState.className = 'hidden py-6 text-center text-sm text-text-muted';
-          searchEmptyState.textContent = 'Tidak ada hasil yang cocok.';
-          main.appendChild(searchEmptyState);
-          headerSearch.addEventListener('input', function () {
-            var query = headerSearch.value.trim().toLocaleLowerCase();
-            var searchableItems = main.querySelectorAll('article, tbody tr');
-            var visibleCount = 0;
-            searchableItems.forEach(function (item) {
-              var matches = !query || item.textContent.toLocaleLowerCase().includes(query);
-              item.classList.toggle('hidden', !matches);
-              if (matches) visibleCount += 1;
-            });
-            searchEmptyState.classList.toggle('hidden', !query || visibleCount > 0);
-          });
-        }
-      }
-      headerSearch.addEventListener('keydown', function (event) {
-        if (event.key !== 'Enter') return;
-        var query = headerSearch.value.trim();
-        if (!query) return;
-        event.preventDefault();
-        if (role === 'admin') window.location.href = 'data-siswa.html?q=' + encodeURIComponent(query);
-      });
-    }
-
     var profileMenuButton = document.getElementById('profileMenuButton');
     var profileMenu = document.getElementById('profileMenu');
     if (profileMenuButton && profileMenu) {
@@ -369,6 +339,42 @@
     var user = window.SIATMA_AUTH && window.SIATMA_AUTH.requireAuth
       ? window.SIATMA_AUTH.requireAuth(role)
       : null;
+
+    if (user && typeof window.getSettings === 'function') {
+      window.getSettings().then(function (settings) {
+        if (!settings) return;
+        if (settings.school_name) {
+          document.querySelectorAll('[data-school-name]').forEach(function (element) {
+            element.textContent = settings.school_name;
+          });
+        }
+        if (settings.school_address) {
+          document.querySelectorAll('[data-school-address]').forEach(function (element) {
+            element.textContent = settings.school_address;
+          });
+        }
+      }).catch(function (error) {
+        if (window.console && window.console.error) {
+          window.console.error('Gagal memuat nama sekolah untuk layout:', error);
+        }
+      });
+    }
+
+    if (user && typeof window.getAnnouncements === 'function') {
+      window.getAnnouncements().then(function (announcements) {
+        var badge = document.querySelector('#notificationButton span');
+        if (!badge || !Array.isArray(announcements)) return;
+        var count = announcements.filter(function (announcement) {
+          return announcement.status === 'Aktif';
+        }).length;
+        badge.textContent = String(count);
+        badge.classList.toggle('hidden', count === 0);
+      }).catch(function (error) {
+        if (window.console && window.console.error) {
+          window.console.error('Gagal memuat jumlah pengumuman:', error);
+        }
+      });
+    }
 
     return user;
   }

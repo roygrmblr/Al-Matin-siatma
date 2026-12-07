@@ -81,8 +81,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -98,7 +98,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
               <div><label for="tanggal-lahir" class="mb-1 block text-sm font-medium">Tanggal Lahir</label><input id="tanggal-lahir" name="tanggal_lahir" type="date" class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-primary" /></div>
               <fieldset><legend class="mb-2 block text-sm font-medium">Jenis Kelamin</legend><div class="flex gap-5 pt-1"><label class="flex items-center gap-2 text-sm"><input type="radio" name="jenis_kelamin" value="Laki-laki" class="h-4 w-4 accent-primary" />Laki-laki</label><label class="flex items-center gap-2 text-sm"><input type="radio" name="jenis_kelamin" value="Perempuan" class="h-4 w-4 accent-primary" />Perempuan</label></div></fieldset>
               <div class="md:col-span-2"><label for="alamat-siswa" class="mb-1 block text-sm font-medium">Alamat</label><textarea id="alamat-siswa" name="alamat_siswa" rows="3" class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-primary"></textarea></div>
-              <div><label for="kelas" class="mb-1 block text-sm font-medium">Kelas</label><select id="kelas" name="kelas" class="w-full rounded-lg border border-gray-300 bg-white dark:bg-slate-800 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-primary"><option value="">Pilih kelas</option><option>TK A</option><option>TK B</option><option>Kelompok Bermain</option></select></div>
+              <div><label for="kelas" class="mb-1 block text-sm font-medium">Kelas</label><select id="kelas" name="kelas" required class="w-full rounded-lg border border-gray-300 bg-white dark:bg-slate-800 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-primary"><option value="">Memuat kelas...</option></select></div>
               <div><label for="tahun-ajaran" class="mb-1 block text-sm font-medium">Tahun Ajaran</label><select id="tahun-ajaran" name="tahun_ajaran" class="w-full rounded-lg border border-gray-300 bg-white dark:bg-slate-800 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-primary"><option value="">Pilih tahun ajaran</option><option>2025/2026</option><option>2026/2027</option></select></div>
               <div><label for="status" class="mb-1 block text-sm font-medium">Status</label><select id="status" name="status" class="w-full rounded-lg border border-gray-300 bg-white dark:bg-slate-800 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-primary"><option>Aktif</option><option>Tidak Aktif</option></select></div>
             </div>
@@ -140,7 +140,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -175,61 +175,25 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         photoPreview.appendChild(image);
       }
 
-      try {
-        var extraStudents = JSON.parse(localStorage.getItem('siatma_students_extra') || '[]');
-        extraStudents.forEach(function(extraStudent) {
-          var extraIndex = SIATMA_DATA.students.findIndex(function(student) {
-            return student.id === extraStudent.id || student.nis === extraStudent.nis;
-          });
-          if (extraIndex >= 0) SIATMA_DATA.students[extraIndex] = extraStudent;
-          else SIATMA_DATA.students.push(extraStudent);
-        });
-        var statusOverrides = JSON.parse(localStorage.getItem('siatma_students_override') || '[]');
-        statusOverrides.forEach(function(override) {
-          var student = SIATMA_DATA.students.find(function(item) { return item.id === override.id; });
-          if (student) student.status = override.status;
-        });
-      } catch (err) {
-        SIATMA_TOAST.error('Gagal memuat data siswa tersimpan');
-      }
-
-      var editingStudent = editId
-        ? SIATMA_DATA.students.find(function(student) { return student.id === Number(editId); })
-        : null;
-      var submitButtons = form.querySelectorAll('button[type="submit"]');
-
-      if (editId && !editingStudent) {
-        SIATMA_TOAST.error('Data siswa tidak ditemukan');
+      if (editId) {
+        SIATMA_TOAST.error('Mode edit belum tersedia melalui API.');
         return;
       }
 
-      if (editingStudent) {
-        document.title = 'Edit Data Siswa | SIATMA';
-        document.querySelector('#header h1').textContent = 'Edit Data Siswa';
-        document.querySelector('#header p').textContent = 'Home / Data Siswa / Edit';
-        document.querySelector('main section h2').textContent = 'Edit Data Siswa';
-        form.querySelector('#nis').value = editingStudent.nis || '';
-        form.querySelector('#nik').value = editingStudent.nik || '';
-        form.querySelector('#nama-lengkap').value = editingStudent.nama || '';
-        form.querySelector('#nama-panggilan').value = editingStudent.namaPanggilan || '';
-        form.querySelector('#tempat-lahir').value = editingStudent.tempatLahir || '';
-        form.querySelector('#tanggal-lahir').value = editingStudent.tanggalLahir || '';
-        form.querySelectorAll('input[name="jenis_kelamin"]').forEach(function(radio) {
-          radio.checked = radio.value === editingStudent.jenisKelamin;
-        });
-        form.querySelector('#alamat-siswa').value = editingStudent.alamat || '';
-        form.querySelector('#kelas').value = editingStudent.kelas || '';
-        form.querySelector('#tahun-ajaran').value = editingStudent.tahunAjaran || '';
-        form.querySelector('#status').value = editingStudent.status || 'Aktif';
-        form.querySelector('#nama-ayah').value = editingStudent.namaAyah || '';
-        form.querySelector('#nama-ibu').value = editingStudent.namaIbu || '';
-        form.querySelector('#nomor-hp').value = editingStudent.nomorHP || '';
-        form.querySelector('#email').value = editingStudent.email || '';
-        photoDataUrl = editingStudent.foto || '';
-        setPhotoPreview(photoDataUrl);
-        submitButtons[0].hidden = true;
-        submitButtons[1].textContent = 'Update';
-      }
+      var classLoadError = null;
+      var classesReady = window.getClasses().then(function(classes) {
+        var select = form.querySelector('#kelas');
+        select.innerHTML = '<option value="">Pilih kelas</option>' + classes.map(function(schoolClass) {
+          var safeName = String(schoolClass.name).replace(/[&<>"']/g, function(character) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[character];
+          });
+          return '<option value="' + Number(schoolClass.id) + '">' + safeName + '</option>';
+        }).join('');
+      }).catch(function(error) {
+        classLoadError = error;
+        form.querySelector('#kelas').innerHTML = '<option value="">Kelas gagal dimuat</option>';
+        SIATMA_TOAST.error('Gagal memuat pilihan kelas: ' + error.message);
+      });
 
       photoInput.addEventListener('change', function (event) {
         var file = event.target.files && event.target.files[0];
@@ -290,7 +254,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         setPhotoPreview('');
       });
 
-      form.addEventListener('submit', function(e) {
+      form.addEventListener('submit', async function(e) {
         e.preventDefault();
         if (photoReadPending) {
           SIATMA_TOAST.error('Tunggu sampai foto selesai diproses');
@@ -316,79 +280,40 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           return;
         }
 
-        var existing = SIATMA_DATA.students.find(function(s) {
-          return String(s.nis || '').trim().toLowerCase() === nis.trim().toLowerCase() &&
-            (!editingStudent || s.id !== editingStudent.id);
-        });
-        if (existing) {
-          SIATMA_TOAST.error('Siswa dengan NIS ' + nis + ' sudah terdaftar');
-          return;
-        }
-
-        var newStudent = {
-          id: editingStudent ? editingStudent.id : SIATMA_DATA.students.reduce(function(maxId, student) {
-            return Math.max(maxId, student.id);
-          }, 0) + 1,
-          nis: nis,
-          nik: nik,
-          nama: nama,
-          namaPanggilan: form.querySelector('#nama-panggilan').value,
-          tempatLahir: form.querySelector('#tempat-lahir').value,
-          tanggalLahir: form.querySelector('#tanggal-lahir').value,
-          jenisKelamin: form.querySelector('input[name="jenis_kelamin"]:checked')?.value || '-',
-          alamat: form.querySelector('#alamat-siswa').value,
-          kelas: form.querySelector('#kelas').value,
-          tahunAjaran: form.querySelector('#tahun-ajaran').value,
-          status: form.querySelector('#status').value,
-          namaAyah: form.querySelector('#nama-ayah').value,
-          namaIbu: form.querySelector('#nama-ibu').value,
-          nomorHP: form.querySelector('#nomor-hp').value,
-          email: form.querySelector('#email').value,
-          foto: photoDataUrl || (editingStudent && editingStudent.foto) || ''
-        };
-
         try {
-          var extraStudents = JSON.parse(localStorage.getItem('siatma_students_extra') || '[]');
-          var extraIndex = extraStudents.findIndex(function(student) { return student.id === newStudent.id; });
-          if (extraIndex >= 0) extraStudents[extraIndex] = newStudent;
-          else extraStudents.push(newStudent);
-          localStorage.setItem('siatma_students_extra', JSON.stringify(extraStudents));
-          if (editingStudent) {
-            var overrides = JSON.parse(localStorage.getItem('siatma_students_override') || '[]');
-            var overrideIndex = overrides.findIndex(function(override) { return override.id === newStudent.id; });
-            if (overrideIndex >= 0) {
-              overrides[overrideIndex].status = newStudent.status;
-              localStorage.setItem('siatma_students_override', JSON.stringify(overrides));
-            }
-          }
-        } catch (err) {
-          if (err.name === 'QuotaExceededError') {
-            SIATMA_TOAST.error('Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.');
-          } else {
-            SIATMA_TOAST.error('Gagal menyimpan data: ' + err.message);
-          }
+          await classesReady;
+          if (classLoadError) throw classLoadError;
+          var selectedGender = form.querySelector('input[name="jenis_kelamin"]:checked');
+          await window.createStudent({
+            nis: nis,
+            name: nama,
+            class_id: Number(form.querySelector('#kelas').value),
+            nik: nik,
+            nickname: form.querySelector('#nama-panggilan').value.trim() || null,
+            birth_place: form.querySelector('#tempat-lahir').value.trim() || null,
+            birth_date: form.querySelector('#tanggal-lahir').value || null,
+            gender: selectedGender ? selectedGender.value : null,
+            address: form.querySelector('#alamat-siswa').value.trim() || null,
+            academic_year: form.querySelector('#tahun-ajaran').value || null,
+            status: form.querySelector('#status').value,
+            father_name: form.querySelector('#nama-ayah').value.trim() || null,
+            mother_name: form.querySelector('#nama-ibu').value.trim() || null,
+            parent_phone: form.querySelector('#nomor-hp').value.trim() || null,
+            parent_email: form.querySelector('#email').value.trim() || null,
+            parent_address: form.querySelector('#alamat-orang-tua').value.trim() || null,
+            photo: photoDataUrl || null
+          });
+        } catch (error) {
+          SIATMA_TOAST.error('Gagal menyimpan data siswa: ' + error.message);
           return;
         }
 
-        if (editingStudent) {
-          var studentIndex = SIATMA_DATA.students.findIndex(function(student) { return student.id === editingStudent.id; });
-          if (studentIndex < 0) {
-            SIATMA_TOAST.error('Data siswa tidak ditemukan');
-            return;
-          }
-          SIATMA_DATA.students[studentIndex] = newStudent;
-          SIATMA_TOAST.success('Data siswa berhasil diperbarui');
-          return;
-        }
-
-        SIATMA_DATA.students.push(newStudent);
-        SIATMA_TOAST.success('Data siswa berhasil disimpan');
-
+        SIATMA_TOAST.success('Data siswa berhasil disimpan ke database');
         var action = e.submitter ? e.submitter.value : 'save';
         if (action === 'save-and-add') {
           form.reset();
         } else {
-          setTimeout(function() {
+          window.setTimeout(function() {
             window.location.href = 'data-siswa.html';
           }, 1000);
         }

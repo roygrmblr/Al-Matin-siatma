@@ -76,57 +76,40 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
-        <section class="mb-4 flex flex-wrap items-center gap-6 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-          <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-primary/10 text-2xl font-bold text-primary">AP</div>
-          <div>
-            <h2 class="text-2xl font-bold">Aisyah Putri</h2>
-            <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-muted dark:text-slate-400">
-              <span>NIS 2024002</span><span>Kelas TK A</span><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span>
-            </div>
-          </div>
+        <section class="mb-4 flex flex-wrap items-center gap-6 rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800">
+          <div id="child-avatar" class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-primary/10 text-2xl font-bold text-primary">-</div>
+          <div><h2 id="child-name" class="text-2xl font-bold">Memuat data anak...</h2><div class="mt-2 flex flex-wrap gap-4 text-sm text-text-muted dark:text-slate-400"><span id="child-nis"></span><span id="child-class"></span><span id="child-status"></span></div><select id="profile-child-select" class="mt-3 hidden rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" aria-label="Pilih anak"></select></div>
         </section>
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <section class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-            <h2 class="mb-5 text-lg font-semibold">Data Anak</h2>
-            <dl class="space-y-4">
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">NIS</dt><dd class="mt-1 font-medium">2024002</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">NIK</dt><dd class="mt-1 font-medium">3273011202210002</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Nama Lengkap</dt><dd class="mt-1 font-medium">Aisyah Putri</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Nama Panggilan</dt><dd class="mt-1 font-medium">Aisyah</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Tempat Lahir</dt><dd class="mt-1 font-medium">Jakarta</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Tanggal Lahir</dt><dd class="mt-1 font-medium">22 Februari 2021</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Jenis Kelamin</dt><dd class="mt-1 font-medium">Perempuan</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Alamat</dt><dd class="mt-1 font-medium">Jl. Melati No. 12, Jakarta</dd></div>
-            </dl>
-          </section>
-
-          <section class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-            <h2 class="mb-5 text-lg font-semibold">Data Orang Tua</h2>
-            <dl class="space-y-4">
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Nama Ayah</dt><dd class="mt-1 font-medium">Budi Putra</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Nama Ibu</dt><dd class="mt-1 font-medium">Siti Rahma</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Nomor HP</dt><dd class="mt-1 font-medium">081234567890</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Email</dt><dd class="mt-1 font-medium">orangtua@almatin.sch.id</dd></div>
-              <div><dt class="text-sm text-text-muted dark:text-slate-400">Alamat</dt><dd class="mt-1 font-medium">Jl. Melati No. 12, Jakarta</dd></div>
-            </dl>
-          </section>
+          <section class="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800"><h2 class="mb-5 text-lg font-semibold">Data Anak</h2><dl class="space-y-4">
+            <div><dt class="text-sm text-text-muted">NIS</dt><dd id="student-nis" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">NIK</dt><dd id="student-nik" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Nama Lengkap</dt><dd id="student-name" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Nama Panggilan</dt><dd id="student-nickname" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Tempat Lahir</dt><dd id="student-birth-place" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Tanggal Lahir</dt><dd id="student-birth-date" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Jenis Kelamin</dt><dd id="student-gender" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Alamat</dt><dd id="student-address" class="mt-1 font-medium">-</dd></div>
+          </dl></section>
+          <section class="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800"><h2 class="mb-5 text-lg font-semibold">Data Orang Tua</h2><dl class="space-y-4">
+            <div><dt class="text-sm text-text-muted">Nama Ayah</dt><dd id="parent-father" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Nama Ibu</dt><dd id="parent-mother" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Nomor HP</dt><dd id="parent-phone" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Email</dt><dd id="parent-email" class="mt-1 font-medium">-</dd></div>
+            <div><dt class="text-sm text-text-muted">Alamat</dt><dd id="parent-address" class="mt-1 font-medium">-</dd></div>
+          </dl></section>
         </div>
-
-        <section class="mt-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-          <h2 class="mb-5 text-lg font-semibold">Info Sekolah</h2>
-          <dl class="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
-            <div><dt class="text-sm text-text-muted dark:text-slate-400">Nama Sekolah</dt><dd class="mt-1 font-medium">TK Al-Matin</dd></div>
-            <div><dt class="text-sm text-text-muted dark:text-slate-400">Tahun Ajaran</dt><dd class="mt-1 font-medium">2025/2026</dd></div>
-            <div><dt class="text-sm text-text-muted dark:text-slate-400">Wali Kelas</dt><dd class="mt-1 font-medium">Ibu Siti Aminah</dd></div>
-            <div><dt class="text-sm text-text-muted dark:text-slate-400">Nomor HP Wali Kelas</dt><dd class="mt-1 font-medium">081234567890</dd></div>
-          </dl>
-        </section>
+        <section class="mt-4 rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800"><h2 class="mb-5 text-lg font-semibold">Info Sekolah</h2><dl class="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
+          <div><dt class="text-sm text-text-muted">Nama Sekolah</dt><dd id="school-name" class="mt-1 font-medium">-</dd></div>
+          <div><dt class="text-sm text-text-muted">Tahun Ajaran</dt><dd id="school-year" class="mt-1 font-medium">-</dd></div>
+          <div><dt class="text-sm text-text-muted">Wali Kelas</dt><dd id="class-teacher" class="mt-1 font-medium">-</dd></div>
+        </dl></section>
               <footer class="mt-8 border-t border-slate-200 dark:border-slate-700 pt-4 pb-2">
           <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-text-muted dark:text-slate-400">
             <img src="../assets/logo-tk.png" alt="RA Al-Matin" class="h-6 w-auto" />
@@ -139,66 +122,16 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
+    <script src="../js/parent-profile.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function () {
-        var main = document.querySelector('main');
-        var initialContent = main.innerHTML;
-        main.innerHTML = SIATMA_UI.loadingState('Memuat data...');
-        window.setTimeout(function () {
-        main.innerHTML = initialContent;
-        var user = SIATMA_AUTH.getCurrentUser();
-        var studentId = user && user.studentId ? user.studentId : 2;
-        var student = SIATMA.getStudentById(studentId);
-        if (!student) {
-          main.innerHTML = SIATMA_UI.emptyState({ title: 'Data anak tidak ditemukan' });
-          return;
-        }
 
-        var header = main.querySelector('section');
-        header.querySelector('.rounded-full').textContent = student.nama.trim().split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join('').toUpperCase();
-        header.querySelector('h2').textContent = student.nama;
-        header.querySelectorAll('span')[0].textContent = 'NIS ' + student.nis;
-        header.querySelectorAll('span')[1].textContent = 'Kelas ' + student.kelas;
-        header.querySelectorAll('span')[2].textContent = student.status;
-
-        var values = {
-          'NIS': student.nis, 'NIK': student.nik, 'Nama Lengkap': student.nama,
-          'Nama Panggilan': student.namaPanggilan, 'Tempat Lahir': student.tempatLahir,
-          'Tanggal Lahir': SIATMA_UI.formatDate(student.tanggalLahir, 'long'),
-          'Jenis Kelamin': student.jenisKelamin, 'Alamat': student.alamat,
-          'Nama Ayah': student.namaAyah, 'Nama Ibu': student.namaIbu,
-          'Nomor HP': student.nomorHP, 'Email': student.email,
-          'Tahun Ajaran': student.tahunAjaran
-        };
-        main.querySelectorAll('dt').forEach(function (label) {
-          var value = values[label.textContent.trim()];
-          if (value === undefined) return;
-          var output = label.parentElement.querySelector('dd');
-          if (output) output.textContent = value || '-';
-        });
-        var classTeacher = SIATMA_DATA.classes.find(function (item) { return item.nama === student.kelas; });
-        var schoolValues = main.querySelectorAll('section:last-child dd');
-        if (schoolValues[2] && classTeacher) schoolValues[2].textContent = 'Ibu ' + classTeacher.guru;
-        if (schoolValues[3] && classTeacher) {
-          var teacher = SIATMA_DATA.teachers.find(function (item) { return item.nama === classTeacher.guru; });
-          schoolValues[3].textContent = teacher ? teacher.nomorHP : '-';
-        }
-        }, 300);
-      })();
-      });
-    </script>
           <script src="../js/network-status.js"></script>
-          <script src="../js/pwa-install.js"></script>
+
     <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

@@ -1,0 +1,4 @@
+# Jangan ikut menyimpan konfigurasi rahasia dan dependency lokal.
+.env
+node_modules/
+npm-debug.log*

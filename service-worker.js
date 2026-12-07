@@ -1,7 +1,7 @@
 'use strict';
 
 // Naikkan versi setiap ada perubahan aset agar browser membangun cache baru.
-var CACHE_NAME = 'siatma-static-v14';
+var CACHE_NAME = 'siatma-static-v16';
 // Daftarkan file penting supaya halaman dan fitur utama tetap bisa dibuka saat offline.
 var STATIC_ASSETS = [
   './',
@@ -12,13 +12,22 @@ var STATIC_ASSETS = [
   './assets/logo-unpam.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './js/data.js',
+  './js/api.js',
   './js/auth.js',
   './js/layout.js',
   './js/ui-helpers.js',
   './js/toast.js',
   './js/network-status.js',
   './js/pwa-install.js',
+  './js/class-detail.js',
+  './js/development-management.js',
+  './js/parent-attendance.js',
+  './js/parent-profile.js',
+  './js/student-detail.js',
+  './js/student-import.js',
+  './js/teacher-assessment.js',
+  './js/teacher-detail.js',
+  './js/teacher-students.js',
   './admin/dashboard.html',
   './admin/data-siswa.html',
   './admin/data-guru.html',
@@ -37,6 +46,7 @@ var STATIC_ASSETS = [
   './admin/detail-kelas.html',
   './admin/import-excel.html',
   './guru/dashboard.html',
+  './guru/data-siswa.html',
   './guru/absensi.html',
   './guru/pengumuman.html',
   './guru/perkembangan.html',
@@ -85,6 +95,7 @@ self.addEventListener('fetch', function (event) {
   var request = event.request;
   // Lewati request non-GET dan lintas origin; service worker ini hanya mengelola aset lokal yang aman di-cache.
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  if (new URL(request.url).pathname === '/api/config') return;
 
   event.respondWith(
     // Coba jaringan dulu agar data terbaru dipakai, simpan respons sukses ke cache, lalu pakai cache kalau offline.

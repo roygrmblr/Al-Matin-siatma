@@ -37,7 +37,11 @@
     var toast = document.createElement('div');
     toast.className = 'pointer-events-auto flex items-start gap-3 rounded-xl border ' + (toneClasses[type] || toneClasses.info) + ' px-4 py-3 shadow-lg transition-all duration-300 opacity-0 translate-x-full';
     toast.setAttribute('role', 'alert');
-    toast.innerHTML = (icons[type] || icons.info) + '<p class="text-sm font-medium">' + message + '</p>';
+    toast.innerHTML = icons[type] || icons.info;
+    var messageElement = document.createElement('p');
+    messageElement.className = 'text-sm font-medium';
+    messageElement.textContent = String(message == null ? '' : message);
+    toast.appendChild(messageElement);
 
     container.appendChild(toast);
 

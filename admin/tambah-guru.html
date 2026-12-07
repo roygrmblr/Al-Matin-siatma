@@ -73,8 +73,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -84,9 +84,10 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
             <div class="grid gap-4 md:grid-cols-2">
               <div><label for="nip" class="mb-1 block text-sm font-medium">NIP <span class="text-red-500">*</span></label><input id="nip" name="nip" type="text" required class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
               <div><label for="nama-guru" class="mb-1 block text-sm font-medium">Nama Guru <span class="text-red-500">*</span></label><input id="nama-guru" name="nama" type="text" required class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-              <div><label for="email-guru" class="mb-1 block text-sm font-medium">Email</label><input id="email-guru" name="email" type="email" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
+              <div><label for="email-guru" class="mb-1 block text-sm font-medium">Email <span class="text-red-500">*</span></label><input id="email-guru" name="email" type="email" required class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
+              <div><label for="password-guru" class="mb-1 block text-sm font-medium">Password Akun <span class="text-red-500">*</span></label><input id="password-guru" name="password" type="password" minlength="8" required class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
               <div><label for="nomor-hp-guru" class="mb-1 block text-sm font-medium">Nomor HP</label><input id="nomor-hp-guru" name="nomorHP" type="tel" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-              <div><label for="kelas-guru" class="mb-1 block text-sm font-medium">Kelas</label><select id="kelas-guru" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>TK A</option><option>TK B</option><option>Kelompok Bermain</option><option>TK A Sore</option><option>TK B Sore</option></select></div>
+              <div><label for="kelas-guru" class="mb-1 block text-sm font-medium">Kelas</label><select id="kelas-guru" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option value="">Tanpa kelas pengampu</option></select></div>
               <div><label for="status-guru" class="mb-1 block text-sm font-medium">Status</label><select id="status-guru" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Aktif</option><option>Tidak Aktif</option></select></div>
             </div>
           </section>
@@ -97,7 +98,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         </form>
       </main>
     </div>
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -113,115 +114,64 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
 (function() {
       var form = document.querySelector('form[action="#"]');
       var editId = new URLSearchParams(window.location.search).get('id');
-
-      try {
-        var extraTeachers = JSON.parse(localStorage.getItem('siatma_teachers_extra') || '[]');
-        extraTeachers.forEach(function(extraTeacher) {
-          var extraIndex = SIATMA_DATA.teachers.findIndex(function(teacher) {
-            return teacher.id === extraTeacher.id || teacher.nip === extraTeacher.nip;
-          });
-          if (extraIndex >= 0) SIATMA_DATA.teachers[extraIndex] = extraTeacher;
-          else SIATMA_DATA.teachers.push(extraTeacher);
-        });
-        var statusOverrides = JSON.parse(localStorage.getItem('siatma_teachers_override') || '[]');
-        statusOverrides.forEach(function(override) {
-          var teacher = SIATMA_DATA.teachers.find(function(item) { return item.id === override.id; });
-          if (teacher) teacher.status = override.status;
-        });
-      } catch (error) {
-        SIATMA_TOAST.error('Gagal memuat data guru tersimpan');
-      }
-
-      var editingTeacher = editId
-        ? SIATMA_DATA.teachers.find(function(teacher) { return teacher.id === Number(editId); })
-        : null;
-
-      if (editId && !editingTeacher) {
-        SIATMA_TOAST.error('Data guru tidak ditemukan');
+      if (editId) {
+        SIATMA_TOAST.error('Mode edit belum tersedia melalui API.');
         return;
       }
 
-      if (editingTeacher) {
-        document.title = 'Edit Data Guru | SIATMA';
-        document.querySelector('#header h1').textContent = 'Edit Data Guru';
-        document.querySelector('#header p').textContent = 'Home / Data Guru / Edit';
-        document.querySelector('main section h2').textContent = 'Edit Data Guru';
-        form.querySelector('#nip').value = editingTeacher.nip || '';
-        form.querySelector('#nama-guru').value = editingTeacher.nama || '';
-        form.querySelector('#email-guru').value = editingTeacher.email || '';
-        form.querySelector('#nomor-hp-guru').value = editingTeacher.nomorHP || '';
-        form.querySelector('#kelas-guru').value = editingTeacher.kelas || '';
-        form.querySelector('#status-guru').value = editingTeacher.status || 'Aktif';
-        form.querySelector('button[type="submit"]').textContent = 'Update';
-      }
+      var classLoadError = null;
+      var classesReady = window.getClasses().then(function(classes) {
+        var select = form.querySelector('#kelas-guru');
+        select.innerHTML = '<option value="">Tanpa kelas pengampu</option>' + classes.map(function(schoolClass) {
+          var safeName = String(schoolClass.name).replace(/[&<>"']/g, function(character) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[character];
+          });
+          return '<option value="' + Number(schoolClass.id) + '">' + safeName + '</option>';
+        }).join('');
+      }).catch(function(error) {
+        classLoadError = error;
+        form.querySelector('#kelas-guru').innerHTML = '<option value="">Kelas gagal dimuat</option>';
+        SIATMA_TOAST.error('Gagal memuat pilihan kelas: ' + error.message);
+      });
 
-      form.addEventListener('submit', function(event) {
+      form.addEventListener('submit', async function(event) {
         event.preventDefault();
         var nip = form.querySelector('#nip').value.trim();
         var nama = form.querySelector('#nama-guru').value.trim();
-        if (!nip || !nama) {
-          SIATMA_TOAST.error('NIP dan Nama Guru wajib diisi');
+        var email = form.querySelector('#email-guru').value.trim();
+        var password = form.querySelector('#password-guru').value;
+        if (!nip || !nama || !email || !password) {
+          SIATMA_TOAST.error('NIP, nama, email, dan password wajib diisi');
           return;
         }
 
-        var duplicate = SIATMA_DATA.teachers.find(function(teacher) {
-          return String(teacher.nip || '').trim().toLowerCase() === nip.trim().toLowerCase() &&
-            (!editingTeacher || teacher.id !== editingTeacher.id);
-        });
-        if (duplicate) {
-          SIATMA_TOAST.error('Guru dengan NIP ' + nip + ' sudah terdaftar');
+        await classesReady;
+        if (classLoadError) {
+          SIATMA_TOAST.error('Guru tidak dapat disimpan sebelum daftar kelas berhasil dimuat.');
           return;
         }
 
-        var teacherData = {
-          id: editingTeacher ? editingTeacher.id : SIATMA_DATA.teachers.reduce(function(maxId, teacher) {
-            return Math.max(maxId, teacher.id);
-          }, 0) + 1,
-          nip: nip,
-          nama: nama,
-          email: form.querySelector('#email-guru').value.trim(),
-          nomorHP: form.querySelector('#nomor-hp-guru').value.trim(),
-          kelas: form.querySelector('#kelas-guru').value,
-          status: form.querySelector('#status-guru').value
-        };
-
+        var submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
         try {
-          var extras = JSON.parse(localStorage.getItem('siatma_teachers_extra') || '[]');
-          var extraIndex = extras.findIndex(function(teacher) { return teacher.id === teacherData.id; });
-          if (extraIndex >= 0) extras[extraIndex] = teacherData;
-          else extras.push(teacherData);
-          localStorage.setItem('siatma_teachers_extra', JSON.stringify(extras));
-          var overrides = JSON.parse(localStorage.getItem('siatma_teachers_override') || '[]');
-          var overrideIndex = overrides.findIndex(function(override) { return override.id === teacherData.id; });
-          if (overrideIndex >= 0) {
-            overrides[overrideIndex].status = teacherData.status;
-            localStorage.setItem('siatma_teachers_override', JSON.stringify(overrides));
-          }
+          await window.createTeacher({
+            nip: nip,
+            name: nama,
+            email: email,
+            password: password,
+            phone: form.querySelector('#nomor-hp-guru').value.trim(),
+            class_id: form.querySelector('#kelas-guru').value
+              ? Number(form.querySelector('#kelas-guru').value)
+              : null,
+            status: form.querySelector('#status-guru').value
+          });
         } catch (error) {
-          if (error.name === 'QuotaExceededError') {
-            SIATMA_TOAST.error('Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.');
-          } else {
-            SIATMA_TOAST.error('Gagal menyimpan data: ' + error.message);
-          }
+          SIATMA_TOAST.error('Gagal menyimpan data guru: ' + error.message);
+          submitButton.disabled = false;
           return;
         }
 
-        if (editingTeacher) {
-          var teacherIndex = SIATMA_DATA.teachers.findIndex(function(teacher) { return teacher.id === editingTeacher.id; });
-          if (teacherIndex < 0) {
-            SIATMA_TOAST.error('Data guru tidak ditemukan');
-            return;
-          }
-          SIATMA_DATA.teachers[teacherIndex] = teacherData;
-          SIATMA_TOAST.success('Data guru berhasil diperbarui');
-          window.setTimeout(function() {
-            window.location.href = 'data-guru.html';
-          }, 1000);
-          return;
-        }
-
-        SIATMA_DATA.teachers.push(teacherData);
-        SIATMA_TOAST.success('Data guru berhasil disimpan');
+        SIATMA_TOAST.success('Data guru berhasil disimpan ke database');
         window.setTimeout(function() {
           window.location.href = 'data-guru.html';
         }, 1000);

@@ -76,8 +76,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -85,7 +85,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           <div class="flex flex-wrap items-end gap-3">
             <div class="min-w-44 flex-1">
               <label for="class-filter" class="mb-1.5 block text-sm font-medium">Kelas</label>
-              <select id="class-filter" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>TK A</option><option>TK B</option></select>
+              <select id="class-filter" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" disabled><option value="">Memuat kelas...</option></select>
             </div>
             <div class="min-w-52 flex-1">
               <label for="student-filter" class="mb-1.5 block text-sm font-medium">Siswa</label>
@@ -93,7 +93,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
             </div>
             <div class="min-w-44 flex-1">
               <label for="month-filter" class="mb-1.5 block text-sm font-medium">Bulan</label>
-              <input id="month-filter" type="month" value="2026-09" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+              <input id="month-filter" type="month" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
             </div>
             <button id="show-developments" type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Tampilkan</button>
           </div>
@@ -104,34 +104,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           <p id="development-student-heading" class="mt-1 text-sm text-text-muted dark:text-slate-400"></p>
 
           <div id="development-list" class="relative mt-6 space-y-6 before:absolute before:bottom-4 before:left-2 before:top-4 before:w-px before:bg-slate-200">
-            <article class="relative pl-8">
-              <span class="absolute left-0 top-1.5 h-4 w-4 rounded-full border-4 border-white bg-primary shadow-sm"></span>
-              <div class="rounded-lg border-l-4 border-primary bg-bg dark:bg-slate-900 p-4">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"><span class="font-semibold">24 September 2026</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Kategori: Sosial</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Guru: Ibu Siti</span></div>
-                <p class="mt-2 text-sm leading-6">Aisyah mampu berinteraksi dengan teman sekelas dengan baik.</p>
-              </div>
-            </article>
-            <article class="relative pl-8">
-              <span class="absolute left-0 top-1.5 h-4 w-4 rounded-full border-4 border-white bg-secondary shadow-sm"></span>
-              <div class="rounded-lg border-l-4 border-primary bg-bg dark:bg-slate-900 p-4">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"><span class="font-semibold">20 September 2026</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Kategori: Motorik</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Guru: Ibu Siti</span></div>
-                <p class="mt-2 text-sm leading-6">Aisyah sudah bisa menggambar bentuk sederhana.</p>
-              </div>
-            </article>
-            <article class="relative pl-8">
-              <span class="absolute left-0 top-1.5 h-4 w-4 rounded-full border-4 border-white bg-accent shadow-sm"></span>
-              <div class="rounded-lg border-l-4 border-primary bg-bg dark:bg-slate-900 p-4">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"><span class="font-semibold">15 September 2026</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Kategori: Bahasa</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Guru: Ibu Siti</span></div>
-                <p class="mt-2 text-sm leading-6">Aisyah aktif bertanya dan menjawab pertanyaan.</p>
-              </div>
-            </article>
-            <article class="relative pl-8">
-              <span class="absolute left-0 top-1.5 h-4 w-4 rounded-full border-4 border-white bg-purple-500 shadow-sm"></span>
-              <div class="rounded-lg border-l-4 border-primary bg-bg dark:bg-slate-900 p-4">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"><span class="font-semibold">10 September 2026</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Kategori: Kognitif</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Guru: Ibu Siti</span></div>
-                <p class="mt-2 text-sm leading-6">Aisyah mampu menyusun puzzle dengan baik.</p>
-              </div>
-            </article>
+            <p class="py-6 text-center text-sm text-slate-500">Memuat catatan perkembangan...</p>
           </div>
         </section>
 
@@ -146,7 +119,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
               <label for="teacher-note" class="mb-1.5 block text-sm font-medium">Catatan Guru</label>
               <textarea id="teacher-note" rows="4" placeholder="Tulis catatan perkembangan siswa..." class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none placeholder:text-text-muted dark:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
             </div>
-            <button type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Simpan Catatan</button>
+            <button id="save-development" type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Simpan Catatan</button>
           </div>
         </section>
 
@@ -180,7 +153,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -188,98 +161,9 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
     <script src="../js/apresiasi.js"></script>
+    <script src="../js/development-management.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function() {
-      var studentFilter = document.getElementById('student-filter');
-      var classFilter = document.getElementById('class-filter');
-      var timeline = document.getElementById('development-list');
-      var showButton = document.getElementById('show-developments');
-      var currentUser = SIATMA_AUTH.getCurrentUser();
-      var assignedTeacher = currentUser && currentUser.nama;
-      function escapeHtml(value) {
-        return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-      }
-      studentFilter.innerHTML = SIATMA_DATA.students.map(function(student) {
-        return '<option value="' + student.id + '">' + escapeHtml(student.nama) + '</option>';
-      }).join('');
-      var defaultStudent = SIATMA_DATA.students.find(function(student) {
-        return student.kelas === classFilter.value;
-      });
-      if (defaultStudent) studentFilter.value = String(defaultStudent.id);
 
-      function renderDevelopments() {
-        var studentId = Number(studentFilter.value);
-        var student = SIATMA.getStudentById(studentId);
-        var notes = SIATMA.getDevelopmentsByStudent(studentId).slice().sort(function(a, b) {
-          return b.tanggal.localeCompare(a.tanggal);
-        });
-        document.getElementById('development-student-heading').textContent = student ? student.nama + ' — ' + student.kelas : '';
-        timeline.innerHTML = notes.length ? notes.map(function(note, index) {
-          return '<article class="relative pl-8"><span class="absolute left-0 top-1.5 h-4 w-4 rounded-full border-4 border-white ' + ['bg-primary', 'bg-secondary', 'bg-accent', 'bg-purple-500'][index % 4] + ' shadow-sm"></span><div class="rounded-lg border-l-4 border-primary bg-bg dark:bg-slate-900 p-4"><div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"><span class="font-semibold">' + SIATMA_UI.formatDate(note.tanggal, 'short') + '</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Kategori: ' + escapeHtml(note.kategori) + '</span><span class="text-text-muted dark:text-slate-400">|</span><span class="text-text-muted dark:text-slate-400">Guru: ' + escapeHtml(note.guru || '-') + '</span></div><p class="mt-2 text-sm leading-6">' + escapeHtml(note.catatan) + '</p></div></article>';
-        }).join('') : SIATMA_UI.emptyState({ title: 'Belum ada catatan perkembangan', description: 'Catatan untuk siswa ini akan tampil di sini.' });
-      }
-
-      classFilter.addEventListener('change', function() {
-        var firstStudent = SIATMA_DATA.students.find(function(student) { return student.kelas === classFilter.value; });
-        studentFilter.innerHTML = SIATMA_DATA.students.filter(function(student) {
-          return student.kelas === classFilter.value;
-        }).map(function(student) {
-          return '<option value="' + student.id + '">' + escapeHtml(student.nama) + '</option>';
-        }).join('');
-        if (firstStudent) studentFilter.value = String(firstStudent.id);
-        renderDevelopments();
-      });
-      studentFilter.addEventListener('change', renderDevelopments);
-      showButton.addEventListener('click', renderDevelopments);
-      renderDevelopments();
-
-      document.querySelectorAll('button').forEach(function(button) {
-        if (button.textContent.trim() !== 'Simpan Catatan') return;
-        button.addEventListener('click', function() {
-        var kategori = document.getElementById('note-category').value;
-        var catatan = document.getElementById('teacher-note').value.trim();
-
-        if (!catatan) {
-          SIATMA_TOAST.error('Catatan tidak boleh kosong');
-          return;
-        }
-
-        try {
-          var existing = JSON.parse(localStorage.getItem('siatma_developments_extra') || '[]');
-          var development = {
-            id: Date.now(),
-            studentId: Number(studentFilter.value),
-            tanggal: new Date().toISOString().split('T')[0],
-            kategori: kategori,
-            catatan: catatan,
-            guru: assignedTeacher || 'Admin'
-          };
-          existing.push(development);
-          localStorage.setItem('siatma_developments_extra', JSON.stringify(existing));
-          SIATMA_DATA.developments.push(development);
-        } catch (err) {
-          if (err.name === 'QuotaExceededError') {
-            SIATMA_TOAST.error('Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.');
-          } else {
-            SIATMA_TOAST.error('Gagal menyimpan data: ' + err.message);
-          }
-          return;
-        }
-
-        SIATMA_TOAST.success('Catatan perkembangan berhasil disimpan');
-        document.getElementById('teacher-note').value = '';
-        renderDevelopments();
-        });
-      });
-    })();
-      });
-    </script>
       <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

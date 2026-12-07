@@ -23,59 +23,45 @@
     window.location.href = getPagePrefix() + path;
   }
 
-  function login(username, password, remember) {
-    var users = window.SIATMA_DATA && window.SIATMA_DATA.users;
-    var user = users
-      ? users.find(function (item) {
-          return item.username === username && item.password === password;
-        })
-      : null;
-
-    if (!user) {
-      return { success: false, message: 'Username atau password salah' };
-    }
-
-    // Jangan simpan password di storage sesi; halaman lain hanya perlu identitas dan role user.
-    var storedUser = Object.assign({}, user);
-    delete storedUser.password;
+  // Login melalui backend dan simpan hanya identitas publik pengguna, bukan kredensialnya.
+  async function login(email, password) {
     try {
-      if (remember) {
-        window.sessionStorage.removeItem(STORAGE_KEY);
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(storedUser));
-        // Pastikan sesi benar-benar tersimpan, karena localStorage bisa gagal tanpa hasil yang bisa dipakai.
-        var verify = window.localStorage.getItem(STORAGE_KEY);
-        if (!verify) {
-          return { success: false, message: 'Gagal menyimpan sesi login.' };
-        }
-      } else {
-        window.localStorage.removeItem(STORAGE_KEY);
-        window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(storedUser));
-      }
+      var response = await window.login(email, password);
+      var storedUser = {
+        id: response.user.id,
+        name: response.user.name,
+        nama: response.user.name,
+        role: response.user.role,
+        email: response.user.email
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(storedUser));
+      window.sessionStorage.removeItem(STORAGE_KEY);
+      return { success: true, role: storedUser.role, user: storedUser };
     } catch (error) {
+      window.localStorage.removeItem('siatma_token');
       var message = error.name === 'QuotaExceededError'
         ? 'Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.'
-        : 'Gagal menyimpan data: ' + error.message;
+        : error.message || 'Login gagal. Silakan coba lagi.';
       return { success: false, message: message };
     }
-
-    return { success: true, role: user.role };
   }
 
   function logout() {
+    window.localStorage.removeItem('siatma_token');
     window.localStorage.removeItem(STORAGE_KEY);
     window.sessionStorage.removeItem(STORAGE_KEY);
     window.location.href = getPagePrefix() + 'index.html';
   }
 
   function getCurrentUser() {
-    var storedUser = window.localStorage.getItem(STORAGE_KEY) || window.sessionStorage.getItem(STORAGE_KEY);
-    if (!storedUser) {
-      return null;
-    }
+    if (!window.localStorage.getItem('siatma_token')) return null;
+    var storedUser = window.localStorage.getItem(STORAGE_KEY);
+    if (!storedUser) return null;
 
     try {
       return JSON.parse(storedUser);
     } catch (error) {
+      window.localStorage.removeItem('siatma_token');
       window.localStorage.removeItem(STORAGE_KEY);
       window.sessionStorage.removeItem(STORAGE_KEY);
       return null;
@@ -133,7 +119,8 @@
     }
   }
 
-  function handleLoginForm(event) {
+  // Validasi input, panggil login backend, lalu arahkan pengguna sesuai role setelah sukses.
+  async function handleLoginForm(event) {
     event.preventDefault();
 
     var form = event.currentTarget;
@@ -142,30 +129,37 @@
       errorElement.textContent = '';
       errorElement.classList.add('hidden');
     }
-    var username = form.elements.username.value.trim();
+    var email = form.elements.email.value.trim();
     var password = form.elements.password.value;
-    // Cek panjang minimum di sisi form sebelum mencocokkan akun agar input kosong atau terlalu pendek ditolak.
-    if (!username || username.length < 3) {
-      showLoginError('Username minimal 3 karakter');
+    if (!email) {
+      showLoginError('Email wajib diisi.');
       return;
     }
-    if (!password || password.length < 6) {
-      showLoginError('Password minimal 6 karakter');
+    if (!password) {
+      showLoginError('Password wajib diisi.');
       return;
     }
-    var remember = form.elements.remember && form.elements.remember.checked;
-    var result = login(username, password, remember);
 
-    if (!result.success) {
-      showLoginError(result.message);
+    var submitButton = form.querySelector('button[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
+    try {
+      var result = await login(email, password);
+      if (!result.success) {
+        showLoginError(result.message);
+        return result;
+      }
+
+      if (window.SIATMA_TOAST) {
+        window.SIATMA_TOAST.success('Login berhasil. Selamat datang!');
+      }
+      window.location.href = getRedirectPath(result.role);
       return result;
+    } catch (error) {
+      showLoginError(error.message || 'Login gagal. Silakan coba kembali.');
+      return null;
+    } finally {
+      if (submitButton) submitButton.disabled = false;
     }
-
-    window.location.href = getRedirectPath(result.role);
-    if (window.SIATMA_TOAST) {
-      window.SIATMA_TOAST.success('Login berhasil. Selamat datang!');
-    }
-    return result;
   }
 
   window.SIATMA_AUTH = {

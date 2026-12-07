@@ -76,90 +76,23 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div></main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
     <script src="../js/pwa-install.js"></script>
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
+    <script src="../js/student-detail.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function () {
-        const main = document.querySelector('main');
-        const content = document.createElement('div');
-        main.appendChild(content);
-        content.innerHTML = SIATMA_UI.loadingState('Memuat data...');
-        window.setTimeout(function () {
-        const id = new URLSearchParams(window.location.search).get('id') || '1';
-        const student = SIATMA.getStudentById(id);
-        const escapeHtml = (value) => String(value == null || value === '' ? '-' : value)
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-        const field = (label, value) => '<div><dt class="text-sm text-text-muted dark:text-slate-400">' + label +
-          '</dt><dd class="mt-1 font-medium">' + escapeHtml(value) + '</dd></div>';
 
-        if (!student) {
-          content.innerHTML = SIATMA_UI.emptyState({ title: 'Siswa tidak ditemukan', description: 'Data siswa yang diminta tidak tersedia.' });
-          return;
-        }
-
-        const attendance = SIATMA.getAttendanceByStudent(student.id).slice().sort((a, b) => b.tanggal.localeCompare(a.tanggal));
-        const attendanceSummary = SIATMA.getAttendanceSummary(student.id);
-        const developments = SIATMA.getDevelopmentsByStudent(student.id).slice().sort((a, b) => b.tanggal.localeCompare(a.tanggal));
-        const initial = student.nama.trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join('').toUpperCase();
-        const statusClass = student.status === 'Aktif' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700';
-        const statusCard = '<span class="rounded-full px-2 py-1 text-xs ' + statusClass + '">' + escapeHtml(student.status) + '</span>';
-        const attendanceRows = attendance.length ? attendance.map((record) =>
-          '<tr><td class="px-6 py-4">' + SIATMA_UI.formatDate(record.tanggal, 'short') +
-          '</td><td class="px-6 py-4">' + escapeHtml(record.status) +
-          '</td><td class="px-6 py-4 text-text-muted dark:text-slate-400">' + escapeHtml(record.catatan) + '</td></tr>'
-        ).join('') : '<tr><td colspan="3" class="p-0">' + SIATMA_UI.emptyState({ title: 'Belum ada riwayat absensi' }) + '</td></tr>';
-        const developmentRows = developments.length ? developments.map((record) =>
-          '<article class="border-b border-slate-100 dark:border-slate-700 py-4 last:border-0"><div class="flex flex-wrap gap-3"><span class="font-medium">' +
-          SIATMA_UI.formatDate(record.tanggal, 'short') + '</span><span class="text-sm text-primary">' +
-          escapeHtml(record.kategori) + '</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">' +
-          escapeHtml(record.catatan) + '</p></article>'
-        ).join('') : SIATMA_UI.emptyState({ title: 'Belum ada catatan perkembangan' });
-
-        content.innerHTML = '<section class="mb-4 flex flex-col items-start justify-between gap-5 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm sm:flex-row sm:items-center"><div class="flex items-center gap-6"><div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-primary/10 text-2xl font-bold text-primary">' + initial + '</div><div><h2 class="text-2xl font-bold">' + escapeHtml(student.nama) + '</h2><div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-muted dark:text-slate-400"><span>NIS ' + escapeHtml(student.nis) + '</span><span>Kelas ' + escapeHtml(student.kelas) + '</span>' + statusCard + '</div></div></div><a href="tambah-siswa.html?id=' + encodeURIComponent(student.id) + '" class="rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-sm">Edit</a></section>' +
-          '<div class="mb-6 overflow-x-auto border-b border-slate-200 dark:border-slate-700"><nav class="flex min-w-max gap-6" aria-label="Tab detail siswa">' +
-          ['profil', 'orang-tua', 'absensi', 'perkembangan'].map((tab, index) => '<button type="button" data-tab="' + tab + '" class="tab-button border-b-2 px-1 pb-3 text-sm ' + (index === 0 ? 'border-primary font-medium text-primary' : 'border-transparent text-text-muted dark:text-slate-400') + '">' + ['Profil', 'Orang Tua', 'Absensi', 'Perkembangan'][index] + '</button>').join('') +
-          '</nav></div><section data-panel="profil" class="grid grid-cols-1 gap-4 md:grid-cols-2"><article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><dl class="space-y-4">' +
-          field('NIS', student.nis) + field('NIK', student.nik) + field('Nama Lengkap', student.nama) + field('Nama Panggilan', student.namaPanggilan) + field('Tempat Lahir', student.tempatLahir) + field('Tanggal Lahir', SIATMA_UI.formatDate(student.tanggalLahir, 'long')) +
-          '</dl></article><article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><dl class="space-y-4">' +
-          field('Jenis Kelamin', student.jenisKelamin) + field('Alamat', student.alamat) + field('Kelas', student.kelas) + field('Tahun Ajaran', student.tahunAjaran) + '<div><dt class="text-sm text-text-muted dark:text-slate-400">Status</dt><dd class="mt-1">' + statusCard + '</dd></div>' +
-          '</dl></article></section><section data-panel="orang-tua" class="hidden grid grid-cols-1 gap-4 md:grid-cols-2"><article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><h3 class="mb-5 text-lg font-semibold">Data Ayah</h3><dl class="space-y-4">' + field('Nama', student.namaAyah) + field('Nomor HP', student.nomorHP) + '</dl></article><article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><h3 class="mb-5 text-lg font-semibold">Data Ibu</h3><dl class="space-y-4">' + field('Nama', student.namaIbu) + field('Nomor HP', student.nomorHP) + field('Email', student.email) + '</dl></article></section><section data-panel="absensi" class="hidden"><div class="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">' +
-          [['Hadir', 'hadir'], ['Sakit', 'sakit'], ['Izin', 'izin'], ['Alpa', 'alpa']].map((item) => '<div class="rounded-2xl bg-white dark:bg-slate-800 p-5 shadow-sm"><p class="text-sm text-text-muted dark:text-slate-400">' + item[0] + '</p><p class="mt-2 text-2xl font-bold">' + attendanceSummary[item[1]] + '</p></div>').join('') +
-          '</div><div class="overflow-x-auto rounded-2xl bg-white dark:bg-slate-800"><table class="min-w-full text-left text-sm"><thead><tr><th class="px-6 py-4">Tanggal</th><th class="px-6 py-4">Status</th><th class="px-6 py-4">Catatan</th></tr></thead><tbody class="divide-y divide-slate-100">' + attendanceRows + '</tbody></table></div></section><section data-panel="perkembangan" class="hidden rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm"><h3 class="mb-4 text-lg font-semibold">Catatan Guru</h3>' + developmentRows + '</section>';
-
-        const tabs = content.querySelectorAll('.tab-button');
-        tabs.forEach((button) => button.addEventListener('click', () => {
-          tabs.forEach((tab) => {
-            const active = tab === button;
-            tab.classList.toggle('border-primary', active);
-            tab.classList.toggle('text-primary', active);
-            tab.classList.toggle('font-medium', active);
-            tab.classList.toggle('border-transparent', !active);
-            tab.classList.toggle('text-text-muted dark:text-slate-400', !active);
-          });
-          content.querySelectorAll('[data-panel]').forEach((panel) => panel.classList.toggle('hidden', panel.dataset.panel !== button.dataset.tab));
-        }));
-          }, 300);
-      })();
-      });
-    </script>
 
       <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>

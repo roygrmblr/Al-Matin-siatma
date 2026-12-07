@@ -57,7 +57,7 @@
         },
       };
     </script>
-    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/toast.js"></script>
     <script src="js/network-status.js"></script>
@@ -179,15 +179,14 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           <form id="loginForm" class="space-y-5" action="#" method="post">
             <div>
               <label for="username" class="mb-2 block text-sm font-semibold text-text dark:text-slate-100">
-                Username/Email
+                Email
               </label>
               <input
                 id="username"
-                name="username"
-                type="text"
-                minlength="3"
-                autocomplete="username"
-                placeholder="Masukkan username atau email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="Masukkan email"
                 class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-3 text-sm text-text dark:text-slate-100 outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
                 required
               />
@@ -241,15 +240,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
               <div id="loginError" class="hidden text-sm text-red-600 dark:text-red-400 font-medium" role="alert"></div>
             </div>
 
-            <div class="flex items-center justify-between gap-4">
-              <label class="flex cursor-pointer items-center gap-2 text-sm text-text-muted dark:text-slate-400">
-                <input
-                  type="checkbox"
-                  name="remember"
-                  class="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-primary accent-primary focus:ring-primary"
-                />
-                <span>Ingat saya</span>
-              </label>
+            <div class="flex justify-end">
               <a
                 id="forgot-password-link"
                 href="#"

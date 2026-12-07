@@ -7,6 +7,8 @@
     <style>
       html.dark { background-color: #0f172a; color: #e2e8f0; }
       html.dark body { background-color: #0f172a; }
+      main { animation: fadeIn .3s ease-in; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     </style>
     <link rel="icon" type="image/png" href="../assets/logo-tk.png" />
     <meta charset="UTF-8" />
@@ -19,370 +21,42 @@
     <script>
       tailwind.config = {
         darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              "dark-surface": "#1E293B",
-              "dark-bg": "#0F172A",
-              "dark-border": "#334155",
-              "dark-text": "#F1F5F9",
-              primary: "#2563EB",
-              "primary-dark": "#1E40AF",
-              secondary: "#10B981",
-              accent: "#F59E0B",
-              bg: "#F8FAFC",
-              card: "#FFFFFF",
-              text: "#1E293B",
-              "text-muted": "#64748B",
-            },
-            fontFamily: { Inter: ["Inter", "sans-serif"] },
-          },
-        },
+        theme: { extend: { colors: { primary: "#2563EB", "primary-dark": "#1E40AF", bg: "#F8FAFC", text: "#1E293B", "text-muted": "#64748B" }, fontFamily: { Inter: ["Inter", "sans-serif"] } } },
       };
     </script>
-      <style>main{animation:fadeIn .3s ease-in}@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}</style>
-  <style>
-html.dark body{background-color:#0f172a!important;color:#e2e8f0!important}
-html.dark .bg-bg{background-color:#0f172a!important}
-html.dark .bg-white,html.dark .bg-card{background-color:#1e293b!important}
-html.dark .bg-slate-50,html.dark .bg-gray-50{background-color:#334155!important}
-html.dark .text-text{color:#f1f5f9!important}
-html.dark .text-text-muted{color:#94a3b8!important}
-html.dark .text-slate-500,html.dark .text-slate-600,html.dark .text-slate-700,html.dark .text-gray-500,html.dark .text-gray-600,html.dark .text-gray-700{color:#cbd5e1!important}
-html.dark .border-slate-100,html.dark .border-slate-200,html.dark .border-slate-300,html.dark .divide-slate-100>:not([hidden])~:not([hidden]){border-color:#334155!important}
-html.dark input:not([type=radio]):not([type=checkbox]),html.dark select,html.dark textarea{background-color:#1e293b;color:#f1f5f9;border-color:#475569}
-html.dark input::placeholder,html.dark textarea::placeholder{color:#94a3b8}
-html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
-</style>
-      <style id="global-print-styles">
-      @media print {
-        #sidebar, #header, .no-print, footer { display: none !important; }
-        .ml-64, .ml-0 { margin-left: 0 !important; }
-        body { background: white !important; color: black !important; }
-        main { padding: 0 !important; }
-        .print-header { display: flex !important; }
-      }
-      .print-header { display: none; }
-    </style>
   </head>
-
-   <body class="min-h-screen bg-bg dark:bg-slate-900 font-Inter text-text dark:text-slate-100 antialiased">
+  <body class="min-h-screen bg-bg font-Inter text-text antialiased dark:bg-slate-900 dark:text-slate-100">
     <div id="sidebar"></div>
-
     <div class="ml-64">
       <div id="header"></div>
-
-      <main class="min-h-screen bg-bg dark:bg-slate-900 p-6">
-        <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
-          <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
-          <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
-          </div>
-          <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
-        </div>
-        <nav class="mb-6 flex gap-6 border-b border-slate-200 dark:border-slate-700" aria-label="Tab pengaturan">
-          <button type="button" data-tab="profil" class="settings-tab border-b-2 border-primary px-1 pb-3 text-sm font-medium text-primary" aria-selected="true">Profil</button>
-          <button type="button" data-tab="akun" class="settings-tab px-1 pb-3 text-sm text-text-muted dark:text-slate-400 transition hover:text-primary" aria-selected="false">Akun</button>
-          <button type="button" data-tab="password" class="settings-tab px-1 pb-3 text-sm text-text-muted dark:text-slate-400 transition hover:text-primary" aria-selected="false">Password</button>
-        </nav>
-
-        <section id="tab-profil" class="settings-panel rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-          <div class="mb-6 flex flex-wrap items-center gap-4">
-            <div id="profile-photo-preview" class="flex h-24 w-24 items-center justify-center rounded-full bg-primary/10 text-2xl font-semibold text-primary">GU</div>
-            <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
-            <button id="change-profile-photo" type="button" class="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-text dark:text-slate-100 transition hover:border-primary hover:text-primary">Ganti Foto</button>
-          </div>
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div><label for="profile-name" class="mb-1.5 block text-sm font-medium">Nama Lengkap</label><input id="profile-name" type="text" value="Admin Sekolah" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-            <div><label for="profile-email" class="mb-1.5 block text-sm font-medium">Email</label><input id="profile-email" type="email" value="admin@almatin.sch.id" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-            <div><label for="profile-phone" class="mb-1.5 block text-sm font-medium">Nomor HP</label><input id="profile-phone" type="tel" value="081234567890" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-            <div><label for="profile-role" class="mb-1.5 block text-sm font-medium">Jabatan</label><input id="profile-role" type="text" value="Administrator" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-          </div>
-          <button id="save-profile-changes" type="button" class="mt-6 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Simpan Perubahan</button>
-        </section>
-
-        <section id="tab-akun" class="settings-panel hidden rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-          <div class="max-w-xl space-y-4">
-            <div><label for="account-username" class="mb-1.5 block text-sm font-medium">Username</label><input id="account-username" type="text" value="admin" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-            <div><label for="account-email" class="mb-1.5 block text-sm font-medium">Email</label><input id="account-email" type="email" value="admin@almatin.sch.id" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-            <button type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Simpan</button>
-          </div>
-        </section>
-
-        <section id="tab-password" class="settings-panel hidden rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-          <div class="max-w-xl space-y-4">
-            <div><label for="old-password" class="mb-1.5 block text-sm font-medium">Password Lama</label><input id="old-password" type="password" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-            <div><label for="new-password" class="mb-1.5 block text-sm font-medium">Password Baru</label><input id="new-password" type="password" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-            <div><label for="confirm-password" class="mb-1.5 block text-sm font-medium">Konfirmasi Password Baru</label><input id="confirm-password" type="password" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></div>
-            <button type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Ubah Password</button>
-          </div>
+      <main class="min-h-screen bg-bg p-6 dark:bg-slate-900">
+        <section class="mx-auto max-w-3xl rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800" aria-labelledby="password-settings-title">
+          <h2 id="password-settings-title" class="mb-1 text-lg font-semibold">Ubah Password</h2>
+          <p class="mb-6 text-sm text-text-muted dark:text-slate-400">Gunakan password baru minimal 8 karakter.</p>
+          <form id="password-form" class="max-w-xl space-y-4">
+            <div>
+              <label for="old-password" class="mb-1.5 block text-sm font-medium">Password Lama</label>
+              <input id="old-password" name="oldPassword" type="password" autocomplete="current-password" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label for="new-password" class="mb-1.5 block text-sm font-medium">Password Baru</label>
+              <input id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label for="confirm-password" class="mb-1.5 block text-sm font-medium">Konfirmasi Password Baru</label>
+              <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800" />
+            </div>
+            <button type="submit" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Ubah Password</button>
+          </form>
         </section>
       </main>
     </div>
-
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
-    <script src="../js/network-status.js"></script>
-    <script src="../js/pwa-install.js"></script>
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
-
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-const tabs = document.querySelectorAll(".settings-tab");
-      const panels = document.querySelectorAll(".settings-panel");
-      const photoInput = document.getElementById("profile-photo-input");
-      const photoPreview = document.getElementById("profile-photo-preview");
-      const profileFields = {
-        nama: document.getElementById("profile-name"),
-        email: document.getElementById("profile-email"),
-        nomorHP: document.getElementById("profile-phone"),
-        jabatan: document.getElementById("profile-role")
-      };
-      const accountFields = {
-        username: document.getElementById("account-username"),
-        email: document.getElementById("account-email")
-      };
-      const oldPasswordInput = document.getElementById("old-password");
-      const newPasswordInput = document.getElementById("new-password");
-      const confirmPasswordInput = document.getElementById("confirm-password");
-      let photoDataUrl = "";
-
-      function loadSettings(key) {
-        try {
-          const settings = JSON.parse(localStorage.getItem(key) || "{}");
-          if (!settings || typeof settings !== "object" || Array.isArray(settings)) {
-            throw new TypeError("Format pengaturan tidak valid");
-          }
-          return settings;
-        } catch (error) {
-          SIATMA_TOAST.error("Gagal memuat pengaturan: " + error.message);
-          return {};
-        }
-      }
-
-      function saveSettings(key, values, successMessage) {
-        try {
-          localStorage.setItem(key, JSON.stringify(values));
-          if (successMessage) SIATMA_TOAST.success(successMessage);
-          return true;
-        } catch (error) {
-          if (error.name === "QuotaExceededError") {
-            SIATMA_TOAST.error("Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.");
-          } else {
-            SIATMA_TOAST.error("Gagal menyimpan data: " + error.message);
-          }
-          return false;
-        }
-      }
-
-      function saveUserOverrides() {
-        return saveSettings("siatma_users_override", SIATMA_DATA.users.map((user) => ({
-          role: user.role,
-          username: user.username,
-          email: user.email,
-          password: user.password,
-          nama: user.nama,
-          studentId: user.studentId
-        })));
-      }
-
-      function updateStoredSession(user) {
-        try {
-          const storage = localStorage.getItem("siatma_user") ? localStorage : sessionStorage;
-          storage.setItem("siatma_user", JSON.stringify(user));
-          return true;
-        } catch (error) {
-          SIATMA_TOAST.error("Gagal memperbarui sesi akun: " + error.message);
-          return false;
-        }
-      }
-
-      const savedProfile = loadSettings("siatma_profile");
-      const savedAccount = loadSettings("siatma_account");
-      Object.keys(profileFields).forEach((key) => {
-        if (Object.prototype.hasOwnProperty.call(savedProfile, key)) {
-          profileFields[key].value = savedProfile[key];
-        }
-      });
-      Object.keys(accountFields).forEach((key) => {
-        if (Object.prototype.hasOwnProperty.call(savedAccount, key)) {
-          accountFields[key].value = savedAccount[key];
-        }
-      });
-
-      const currentUser = SIATMA_AUTH.getCurrentUser();
-      const currentAccount = SIATMA_DATA.users.find((user) => currentUser && user.role === currentUser.role);
-      if (!savedAccount.username && currentAccount) accountFields.username.value = currentAccount.username;
-      if (!savedAccount.email && currentAccount) accountFields.email.value = currentAccount.email || "";
-
-      function displayProfilePhoto(dataUrl) {
-        photoDataUrl = dataUrl || "";
-        if (photoDataUrl) {
-          photoPreview.style.backgroundImage = 'url("' + photoDataUrl + '")';
-          photoPreview.style.backgroundSize = "cover";
-          photoPreview.style.backgroundPosition = "center";
-          photoPreview.textContent = "";
-        } else {
-          photoPreview.style.backgroundImage = "";
-          photoPreview.textContent = "GU";
-        }
-      }
-
-      displayProfilePhoto(savedProfile.foto);
-
-      document.getElementById("change-profile-photo").addEventListener("click", () => photoInput.click());
-      photoInput.addEventListener("change", () => {
-        const file = photoInput.files && photoInput.files[0];
-        if (!file) return;
-        if (!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)) {
-          SIATMA_TOAST.error("Pilih file gambar untuk foto profil");
-          photoInput.value = "";
-          return;
-        }
-        if (file.size > 2 * 1024 * 1024) {
-          SIATMA_TOAST.error("Ukuran foto maksimal 2 MB");
-          photoInput.value = "";
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result !== "string") {
-            SIATMA_TOAST.error("Gagal membaca file foto");
-            return;
-          }
-          const image = new Image();
-          image.onload = () => {
-            const scale = Math.min(1, 600 / Math.max(image.width, image.height));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(image.width * scale));
-            canvas.height = Math.max(1, Math.round(image.height * scale));
-            const context = canvas.getContext("2d");
-            if (!context) {
-              SIATMA_TOAST.error("Gagal memproses foto profil");
-              return;
-            }
-            context.drawImage(image, 0, 0, canvas.width, canvas.height);
-            const compressedPhoto = canvas.toDataURL("image/jpeg", 0.75);
-            const updatedProfile = Object.assign({}, loadSettings("siatma_profile"), {
-              foto: compressedPhoto
-            });
-            if (!saveSettings("siatma_profile", updatedProfile, "Foto profil berhasil diperbarui")) return;
-            displayProfilePhoto(compressedPhoto);
-          };
-          image.onerror = () => SIATMA_TOAST.error("Gagal memproses foto profil");
-          image.src = reader.result;
-        };
-        reader.onerror = () => SIATMA_TOAST.error("Gagal membaca file foto");
-        reader.readAsDataURL(file);
-      });
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const selectedTab = tab.dataset.tab;
-
-          tabs.forEach((item) => {
-            const isActive = item === tab;
-            item.classList.toggle("border-b-2", isActive);
-            item.classList.toggle("border-primary", isActive);
-            item.classList.toggle("font-medium", isActive);
-            item.classList.toggle("text-primary", isActive);
-            item.classList.toggle("text-text-muted", !isActive);
-            item.classList.toggle("dark:text-slate-400", !isActive);
-            item.setAttribute("aria-selected", String(isActive));
-          });
-
-          panels.forEach((panel) => {
-            panel.classList.toggle("hidden", panel.id !== `tab-${selectedTab}`);
-          });
-        });
-      });
-
-      document.getElementById("save-profile-changes").addEventListener("click", () => {
-        const profile = Object.assign({}, loadSettings("siatma_profile"), {
-          nama: profileFields.nama.value.trim(),
-          email: profileFields.email.value.trim(),
-          nomorHP: profileFields.nomorHP.value.trim(),
-          jabatan: profileFields.jabatan.value.trim(),
-          foto: photoDataUrl
-        });
-        if (!profile.nama || !profile.email) {
-          SIATMA_TOAST.error("Nama dan email profil wajib diisi");
-          return;
-        }
-        saveSettings("siatma_profile", profile, "Profil berhasil diperbarui");
-      });
-
-      document.querySelector("#tab-akun button").addEventListener("click", () => {
-        const username = accountFields.username.value.trim();
-        const email = accountFields.email.value.trim();
-        const user = SIATMA_DATA.users.find((item) => currentUser && item.role === currentUser.role);
-        if (!user) {
-          SIATMA_TOAST.error("Akun yang sedang digunakan tidak ditemukan");
-          return;
-        }
-        if (username.length < 3 || !email) {
-          SIATMA_TOAST.error("Username minimal 3 karakter dan email wajib diisi");
-          return;
-        }
-        if (SIATMA_DATA.users.some((item) => item !== user && item.username.toLowerCase() === username.toLowerCase())) {
-          SIATMA_TOAST.error("Username sudah digunakan");
-          return;
-        }
-
-        const previousUser = { username: user.username, email: user.email };
-        const previousSession = Object.assign({}, currentUser);
-        user.username = username;
-        user.email = email;
-        currentUser.username = username;
-        currentUser.email = email;
-        if (!saveUserOverrides() || !updateStoredSession(currentUser)) {
-          Object.assign(user, previousUser);
-          Object.assign(currentUser, previousSession);
-          return;
-        }
-        saveSettings("siatma_account", { username: username, email: email }, "Akun berhasil diperbarui");
-      });
-
-      document.querySelector("#tab-password button").addEventListener("click", () => {
-        const oldPassword = oldPasswordInput.value;
-        const newPassword = newPasswordInput.value;
-        const confirmation = confirmPasswordInput.value;
-        if (!oldPassword || !newPassword || !confirmation) {
-          SIATMA_TOAST.error("Semua kolom password wajib diisi");
-          return;
-        }
-        if (newPassword.length < 6) {
-          SIATMA_TOAST.error("Password baru minimal 6 karakter");
-          return;
-        }
-        if (newPassword !== confirmation) {
-          SIATMA_TOAST.error("Konfirmasi password baru tidak cocok");
-          return;
-        }
-        if (!currentUser) {
-          SIATMA_TOAST.error("Akun yang sedang digunakan tidak ditemukan");
-          return;
-        }
-        const result = SIATMA.changeOwnPassword(currentUser.username, oldPassword, newPassword);
-        if (!result.success) {
-          SIATMA_TOAST.error(result.message);
-          return;
-        }
-        SIATMA_TOAST.success("Password berhasil diubah");
-        oldPasswordInput.value = "";
-        newPasswordInput.value = "";
-        confirmPasswordInput.value = "";
-      });
-      });
-    </script>
-
-      <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
+    <script src="../js/settings-page.js"></script>
+    <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../service-worker.js').catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

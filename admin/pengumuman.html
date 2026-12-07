@@ -76,18 +76,14 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
         <div class="mb-6 flex justify-end"><button id="open-modal" type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">+ Buat Pengumuman</button></div>
 
         <section id="announcement-list" class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between gap-3"><h2 class="font-semibold">Kegiatan Maulid Nabi</h2><span class="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Aktif</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">28 September 2026</p><span class="mt-3 inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">Semua Orang Tua</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">Sekolah akan mengadakan kegiatan Maulid Nabi bersama seluruh siswa dan orang tua.</p><button type="button" class="mt-5 text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat Detail →</button></article>
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between gap-3"><h2 class="font-semibold">Libur Semester</h2><span class="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Aktif</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">1-7 Oktober 2026</p><span class="mt-3 inline-flex rounded-full bg-secondary/10 px-2.5 py-1 text-xs font-medium text-secondary">Semua</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">Kegiatan belajar mengajar diliburkan dalam rangka libur semester sesuai kalender akademik.</p><button type="button" class="mt-5 text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat Detail →</button></article>
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between gap-3"><h2 class="font-semibold">Outing Class TK A</h2><span class="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Aktif</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">30 September 2026</p><span class="mt-3 inline-flex rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">TK A</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">Siswa TK A akan mengikuti kegiatan pembelajaran di luar kelas bersama guru pendamping.</p><button type="button" class="mt-5 text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat Detail →</button></article>
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between gap-3"><h2 class="font-semibold">Rapat Orang Tua</h2><span class="rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-text-muted dark:text-slate-400">Draft</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">25 September 2026</p><span class="mt-3 inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">Semua Orang Tua</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">Rapat orang tua akan membahas perkembangan belajar dan agenda kegiatan sekolah.</p><button type="button" class="mt-5 text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat Detail →</button></article>
         </section>
       </main>
     </div>
@@ -119,7 +115,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           <div id="class-field" class="hidden">
             <label for="kelas" class="mb-1 block text-sm font-medium">Kelas</label>
             <select id="kelas" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
-              <option>TK A</option><option>TK B</option><option>Kelompok Bermain</option>
+              <option value="">Pilih kelas</option>
             </select>
           </div>
           <div>
@@ -151,7 +147,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </div>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -159,164 +155,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-const modal = document.getElementById("announcement-modal");
-      const announcementForm = modal.querySelector("form");
-      const announcementList = document.getElementById("announcement-list");
-      const detailModal = document.getElementById("announcement-detail-modal");
-      const openModal = () => {
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-      };
-      const closeModal = () => {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      };
-
-      document.getElementById("open-modal").addEventListener("click", openModal);
-      document.getElementById("close-modal").addEventListener("click", closeModal);
-      document.getElementById("cancel-modal").addEventListener("click", closeModal);
-      modal.addEventListener("click", (event) => {
-        if (event.target === modal) closeModal();
-      });
-
-      document.querySelectorAll('input[name="target"]').forEach((radio) => {
-        radio.addEventListener("change", (event) => {
-          document.getElementById("class-field").classList.toggle("hidden", event.target.value !== "kelas");
-        });
-      });
-
-      const escapeHtml = (value) => String(value == null ? "" : value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-      const targetLabel = (announcement) => {
-        if (announcement.target === "kelas") return announcement.kelas || "Kelas";
-        return { semua: "Semua", guru: "Guru", "orang-tua": "Orang Tua" }[announcement.target] || announcement.target;
-      };
-      const renderAnnouncement = (announcement) => {
-        const target = targetLabel(announcement);
-        return '<article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md">' +
-          '<div class="flex items-start justify-between gap-3"><h2 class="font-semibold">' + escapeHtml(announcement.judul) +
-          '</h2><span class="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700">' + escapeHtml(announcement.status) +
-          '</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">' + escapeHtml(SIATMA_UI.formatDate(announcement.tanggal, "short")) +
-          '</p><span class="mt-3 inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">' + escapeHtml(target) +
-          '</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">' + escapeHtml(announcement.isi) +
-          '</p><button type="button" class="share-wa mt-3 inline-flex items-center gap-2 text-sm font-semibold text-green-600 hover:text-green-700" data-judul="' +
-          escapeHtml(announcement.judul) + '" data-isi="' + escapeHtml(announcement.isi) + '">Bagikan ke WhatsApp</button></article>';
-      };
-      const closeDetailModal = () => {
-        detailModal.classList.add("hidden");
-        detailModal.classList.remove("flex");
-      };
-      document.getElementById("close-detail-modal").addEventListener("click", closeDetailModal);
-      detailModal.addEventListener("click", (event) => {
-        if (event.target === detailModal) closeDetailModal();
-      });
-      const renderAnnouncements = () => {
-        if (!SIATMA_DATA.announcements.length) {
-          announcementList.innerHTML = '<div class="col-span-full">' + SIATMA_UI.emptyState({
-            title: 'Belum ada pengumuman',
-            description: 'Pengumuman akan tampil di sini setelah diterbitkan.'
-          }) + '</div>';
-          return;
-        }
-        announcementList.innerHTML = SIATMA_DATA.announcements.map(renderAnnouncement).join('');
-        Array.from(announcementList.querySelectorAll('article')).forEach((article, index) => {
-          const detailButton = document.createElement('button');
-          detailButton.type = 'button';
-          detailButton.className = 'announcement-detail mt-5 block text-sm font-semibold text-primary transition hover:text-primary-dark';
-          detailButton.textContent = 'Lihat Detail →';
-          detailButton.dataset.announcementIndex = String(index);
-          article.insertBefore(detailButton, article.querySelector('.share-wa'));
-        });
-      };
-
-      try {
-        const savedAnnouncements = JSON.parse(localStorage.getItem("siatma_announcements_extra") || "[]");
-        savedAnnouncements.forEach((announcement) => {
-          if (!SIATMA_DATA.announcements.some((item) => item.id === announcement.id)) {
-            SIATMA_DATA.announcements.push(announcement);
-            announcementList.insertAdjacentHTML("afterbegin", renderAnnouncement(announcement));
-          }
-        });
-      } catch (error) {
-        SIATMA_TOAST.error("Gagal memuat pengumuman tersimpan");
-      }
-      renderAnnouncements();
-      document.addEventListener('click', function (event) {
-        var detailButton = event.target.closest('.announcement-detail');
-        if (detailButton) {
-          var announcement = SIATMA_DATA.announcements[Number(detailButton.dataset.announcementIndex)];
-          if (!announcement) return;
-          document.getElementById('announcement-detail-title').textContent = announcement.judul;
-          document.getElementById('announcement-detail-date').textContent = SIATMA_UI.formatDate(announcement.tanggal, 'short');
-          document.getElementById('announcement-detail-target').textContent = targetLabel(announcement);
-          document.getElementById('announcement-detail-status').textContent = announcement.status;
-          document.getElementById('announcement-detail-content').textContent = announcement.isi;
-          detailModal.classList.remove("hidden");
-          detailModal.classList.add("flex");
-          return;
-        }
-        var btn = event.target.closest('.share-wa');
-        if (!btn) return;
-        var text = '*Pengumuman ' + btn.dataset.judul + '*\n\n' + btn.dataset.isi + '\n\n— SIATMA TK Al-Matin';
-        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-      });
-
-      announcementForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const judul = document.getElementById("judul").value.trim();
-        const isi = document.getElementById("isi").value.trim();
-        const target = announcementForm.querySelector('input[name="target"]:checked').value;
-        const kelas = target === "kelas" ? document.getElementById("kelas").value : "";
-        const tanggal = document.getElementById("tanggal-publikasi").value || new Date().toISOString().split("T")[0];
-        const currentUser = SIATMA_AUTH.getCurrentUser();
-
-        if (!judul || !isi) {
-          SIATMA_TOAST.error("Judul dan isi pengumuman wajib diisi");
-          return;
-        }
-
-        const announcement = {
-          id: Date.now(),
-          judul: judul,
-          isi: isi,
-          tanggal: tanggal,
-          target: target,
-          kelas: kelas,
-          status: "Aktif",
-          author: currentUser ? currentUser.nama : "Admin"
-        };
-
-        try {
-          const extras = JSON.parse(localStorage.getItem("siatma_announcements_extra") || "[]");
-          extras.push(announcement);
-          localStorage.setItem("siatma_announcements_extra", JSON.stringify(extras));
-        } catch (error) {
-          if (error.name === 'QuotaExceededError') {
-            SIATMA_TOAST.error('Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.');
-          } else {
-            SIATMA_TOAST.error('Gagal menyimpan data: ' + error.message);
-          }
-          return;
-        }
-
-        SIATMA_DATA.announcements.push(announcement);
-        renderAnnouncements();
-        closeModal();
-        announcementForm.reset();
-        document.getElementById("class-field").classList.add("hidden");
-        SIATMA_TOAST.success("Pengumuman berhasil dibuat");
-      });
-      });
-    </script>
+    <script src="../js/announcements-admin.js"></script>
 
       <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>

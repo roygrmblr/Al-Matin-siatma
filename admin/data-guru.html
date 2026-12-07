@@ -76,8 +76,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -88,8 +88,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
               <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.2-4.2m0 0A7.5 7.5 0 1 0 6.194 6.194a7.5 7.5 0 0 0 10.606 10.606Z"/></svg>
               <input id="teacher-search" type="search" placeholder="Cari nama atau ID Guru..." class="w-64 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-text-muted dark:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20" />
             </div>
-            <select aria-label="Filter Status" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Status</option><option>Aktif</option><option>Tidak Aktif</option></select>
-            <select aria-label="Filter Kelas" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Kelas</option><option>TK A</option><option>TK B</option><option>Kelompok Bermain</option></select>
+            <select aria-label="Filter Status" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Status</option></select>
+            <select aria-label="Filter Kelas" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Kelas</option></select>
           </div>
           <a href="tambah-guru.html" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">+ Tambah Guru</a>
         </div>
@@ -101,36 +101,43 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
                 <tr><th class="px-6 py-4">ID Guru</th><th class="px-6 py-4">Nama Guru</th><th class="px-6 py-4">Email</th><th class="px-6 py-4">Nomor HP</th><th class="px-6 py-4">Kelas</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-center">Aksi</th></tr>
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="whitespace-nowrap px-6 py-4 text-text-muted dark:text-slate-400">G001</td><td class="whitespace-nowrap px-6 py-4 font-medium">Siti Aminah</td><td class="px-6 py-4">siti@almatin.sch.id</td><td class="px-6 py-4">081234567890</td><td class="px-6 py-4">TK A</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Siti Aminah" class="hover:text-primary">◉</button><button aria-label="Edit Siti Aminah" class="hover:text-primary">✎</button><button aria-label="Nonaktifkan Siti Aminah" class="hover:text-red-500">⊘</button></div></td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 text-text-muted dark:text-slate-400">G002</td><td class="px-6 py-4 font-medium">Rina Wulandari</td><td class="px-6 py-4">rina@almatin.sch.id</td><td class="px-6 py-4">081234567891</td><td class="px-6 py-4">TK B</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Rina Wulandari" class="hover:text-primary">◉</button><button aria-label="Edit Rina Wulandari" class="hover:text-primary">✎</button><button aria-label="Nonaktifkan Rina Wulandari" class="hover:text-red-500">⊘</button></div></td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 text-text-muted dark:text-slate-400">G003</td><td class="px-6 py-4 font-medium">Dewi Lestari</td><td class="px-6 py-4">dewi@almatin.sch.id</td><td class="px-6 py-4">081234567892</td><td class="px-6 py-4">Kelompok Bermain</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Dewi Lestari" class="hover:text-primary">◉</button><button aria-label="Edit Dewi Lestari" class="hover:text-primary">✎</button><button aria-label="Nonaktifkan Dewi Lestari" class="hover:text-red-500">⊘</button></div></td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 text-text-muted dark:text-slate-400">G004</td><td class="px-6 py-4 font-medium">Nur Hidayah</td><td class="px-6 py-4">nur@almatin.sch.id</td><td class="px-6 py-4">081234567893</td><td class="px-6 py-4">TK A</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Nur Hidayah" class="hover:text-primary">◉</button><button aria-label="Edit Nur Hidayah" class="hover:text-primary">✎</button><button aria-label="Nonaktifkan Nur Hidayah" class="hover:text-red-500">⊘</button></div></td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 text-text-muted dark:text-slate-400">G005</td><td class="px-6 py-4 font-medium">Fitri Handayani</td><td class="px-6 py-4">fitri@almatin.sch.id</td><td class="px-6 py-4">081234567894</td><td class="px-6 py-4">TK B</td><td class="px-6 py-4"><span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-700">Tidak Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Fitri Handayani" class="hover:text-primary">◉</button><button aria-label="Edit Fitri Handayani" class="hover:text-primary">✎</button><button aria-label="Aktifkan Fitri Handayani" class="hover:text-secondary">⊘</button></div></td></tr>
-              </tbody>
+</tbody>
             </table>
           </div>
 
-          <div class="space-y-3 p-4 md:hidden">
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Siti Aminah</p><p class="text-xs text-text-muted dark:text-slate-400">G001</p></div><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Email</dt><dd class="break-all">siti@almatin.sch.id</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Nomor HP</dt><dd>081234567890</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK A</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Siti Aminah" class="hover:text-primary">◉ Detail</button><button aria-label="Edit Siti Aminah" class="hover:text-primary">✎ Edit</button><button aria-label="Nonaktifkan Siti Aminah" class="hover:text-red-500">⊘</button></div></article>
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Rina Wulandari</p><p class="text-xs text-text-muted dark:text-slate-400">G002</p></div><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Email</dt><dd class="break-all">rina@almatin.sch.id</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Nomor HP</dt><dd>081234567891</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK B</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Rina Wulandari" class="hover:text-primary">◉ Detail</button><button aria-label="Edit Rina Wulandari" class="hover:text-primary">✎ Edit</button><button aria-label="Nonaktifkan Rina Wulandari" class="hover:text-red-500">⊘</button></div></article>
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Dewi Lestari</p><p class="text-xs text-text-muted dark:text-slate-400">G003</p></div><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Email</dt><dd class="break-all">dewi@almatin.sch.id</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Nomor HP</dt><dd>081234567892</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>Kelompok Bermain</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Dewi Lestari" class="hover:text-primary">◉ Detail</button><button aria-label="Edit Dewi Lestari" class="hover:text-primary">✎ Edit</button><button aria-label="Nonaktifkan Dewi Lestari" class="hover:text-red-500">⊘</button></div></article>
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Nur Hidayah</p><p class="text-xs text-text-muted dark:text-slate-400">G004</p></div><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Email</dt><dd class="break-all">nur@almatin.sch.id</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Nomor HP</dt><dd>081234567893</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK A</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Nur Hidayah" class="hover:text-primary">◉ Detail</button><button aria-label="Edit Nur Hidayah" class="hover:text-primary">✎ Edit</button><button aria-label="Nonaktifkan Nur Hidayah" class="hover:text-red-500">⊘</button></div></article>
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Fitri Handayani</p><p class="text-xs text-text-muted dark:text-slate-400">G005</p></div><span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-700">Tidak Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Email</dt><dd class="break-all">fitri@almatin.sch.id</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Nomor HP</dt><dd>081234567894</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK B</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Fitri Handayani" class="hover:text-primary">◉ Detail</button><button aria-label="Edit Fitri Handayani" class="hover:text-primary">✎ Edit</button><button aria-label="Aktifkan Fitri Handayani" class="hover:text-secondary">⊘</button></div></article>
-          </div>
+          <div id="teachers-mobile-list" class="space-y-3 p-4 md:hidden">
+</div>
         </section>
 
         <div class="mt-4 flex items-center justify-between">
-          <p class="text-sm text-text-muted dark:text-slate-400">Menampilkan 1-5 dari 8 guru</p>
-          <div class="flex items-center gap-1">
-            <button type="button" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-text-muted dark:text-slate-400 transition hover:border-primary hover:text-primary">Prev</button>
-            <button type="button" aria-current="page" class="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white">1</button>
-            <button type="button" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-text-muted dark:text-slate-400 transition hover:border-primary hover:text-primary">Next</button>
-          </div>
+          <p class="text-sm text-text-muted dark:text-slate-400">Memuat data guru...</p>
+          <div class="flex items-center gap-1"></div>
         </div>
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <div id="teacher-edit-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="teacher-edit-title">
+      <form id="teacher-edit-form" class="w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-800">
+        <div class="mb-5 flex items-center justify-between">
+          <h2 id="teacher-edit-title" class="text-xl font-semibold">Edit Data Guru</h2>
+          <button type="button" data-close-teacher-modal class="rounded-lg px-3 py-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Tutup">×</button>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label for="teacher-edit-nip" class="mb-1 block text-sm font-medium">NIP</label><input id="teacher-edit-nip" required class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="teacher-edit-name" class="mb-1 block text-sm font-medium">Nama</label><input id="teacher-edit-name" required class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="teacher-edit-email" class="mb-1 block text-sm font-medium">Email</label><input id="teacher-edit-email" type="email" required class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="teacher-edit-phone" class="mb-1 block text-sm font-medium">Nomor HP</label><input id="teacher-edit-phone" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="teacher-edit-class" class="mb-1 block text-sm font-medium">Kelas</label><select id="teacher-edit-class" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900"></select></div>
+          <div><label for="teacher-edit-status" class="mb-1 block text-sm font-medium">Status</label><select id="teacher-edit-status" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900"><option>Aktif</option><option>Tidak Aktif</option></select></div>
+        </div>
+        <div class="mt-6 flex justify-end gap-2">
+          <button type="button" data-close-teacher-modal class="rounded-lg border border-slate-300 px-4 py-2 text-sm dark:border-slate-600">Batal</button>
+          <button type="submit" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -144,8 +151,10 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         else callback();
       })(function () {
 (function() {
-      var teachers = SIATMA_DATA.teachers;
+      var teachers = [];
+var availableClasses = [];
       var tbody = document.querySelector('tbody');
+      var mobileList = document.getElementById('teachers-mobile-list');
       var searchInput = document.getElementById('teacher-search');
       var filterStatus = document.querySelector('select[aria-label="Filter Status"]');
       var filterKelas = document.querySelector('select[aria-label="Filter Kelas"]');
@@ -154,31 +163,9 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       var currentPage = 1;
       var perPage = 5;
       var filteredTeachers = teachers;
-      var statusOverrides = [];
-
-      try {
-        var extraTeachers = JSON.parse(localStorage.getItem('siatma_teachers_extra') || '[]');
-        extraTeachers.forEach(function(extraTeacher) {
-          var existingIndex = teachers.findIndex(function(teacher) {
-            return teacher.id === extraTeacher.id || teacher.nip === extraTeacher.nip;
-          });
-          if (existingIndex >= 0) teachers[existingIndex] = extraTeacher;
-          else teachers.push(extraTeacher);
-        });
-      } catch (err) {
-        SIATMA_TOAST.error('Gagal memuat data guru tersimpan');
-      }
-
-      try {
-        statusOverrides = JSON.parse(localStorage.getItem('siatma_teachers_override') || '[]');
-        statusOverrides.forEach(function(override) {
-          var teacher = teachers.find(function(item) { return item.id === override.id; });
-          if (teacher) teacher.status = override.status;
-        });
-      } catch (err) {
-        SIATMA_TOAST.error('Gagal memuat status guru tersimpan');
-      }
-
+      var editModal = document.getElementById('teacher-edit-modal');
+      var editForm = document.getElementById('teacher-edit-form');
+      var editClass = document.getElementById('teacher-edit-class');
       function populateFilter(select, placeholder, values) {
         select.innerHTML = '';
         var defaultOption = document.createElement('option');
@@ -192,9 +179,6 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           select.appendChild(option);
         });
       }
-      populateFilter(filterStatus, 'Status', teachers.map(function(teacher) { return teacher.status; }));
-      populateFilter(filterKelas, 'Kelas', teachers.map(function(teacher) { return teacher.kelas; }));
-
       function renderPagination(totalData) {
         var totalPages = Math.ceil(totalData / perPage);
         var startItem = totalData ? (currentPage - 1) * perPage + 1 : 0;
@@ -225,6 +209,11 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         paginationControls.innerHTML = html;
       }
 
+      function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      }
+
       function renderTable(data, page) {
         var totalPages = Math.ceil(data.length / perPage);
         currentPage = Math.min(Math.max(page, 1), Math.max(totalPages, 1));
@@ -235,6 +224,10 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
             title: 'Data guru tidak ditemukan',
             description: 'Coba ubah kata kunci pencarian atau filter.'
           }) + '</td></tr>';
+          mobileList.innerHTML = SIATMA_UI.emptyState({
+            title: 'Data guru tidak ditemukan',
+            description: 'Coba ubah kata kunci pencarian atau filter.'
+          });
           return;
         }
 
@@ -246,26 +239,35 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
             : '<span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-700">Tidak Aktif</span>';
 
           return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-700">' +
-            '<td class="whitespace-nowrap px-6 py-4 text-text-muted dark:text-slate-400">' + teacher.nip + '</td>' +
-            '<td class="whitespace-nowrap px-6 py-4 font-medium">' + teacher.nama + '</td>' +
-            '<td class="px-6 py-4">' + teacher.email + '</td>' +
-            '<td class="px-6 py-4">' + teacher.nomorHP + '</td>' +
-            '<td class="px-6 py-4">' + teacher.kelas + '</td>' +
+            '<td class="whitespace-nowrap px-6 py-4 text-text-muted dark:text-slate-400">' + escapeHtml(teacher.nip) + '</td>' +
+            '<td class="whitespace-nowrap px-6 py-4 font-medium">' + escapeHtml(teacher.nama) + '</td>' +
+            '<td class="px-6 py-4">' + escapeHtml(teacher.email) + '</td>' +
+            '<td class="px-6 py-4">' + escapeHtml(teacher.nomorHP) + '</td>' +
+            '<td class="px-6 py-4">' + escapeHtml(teacher.kelas) + '</td>' +
             '<td class="px-6 py-4">' + statusBadge + '</td>' +
-            '<td class="px-6 py-4"><div class="flex justify-center gap-3 text-text-muted dark:text-slate-400">' +
-            '<a href="detail-guru.html?id=' + teacher.id + '" class="hover:text-primary" aria-label="Detail">◉</a>' +
-            '<a href="tambah-guru.html?id=' + teacher.id + '" class="hover:text-primary" aria-label="Edit">✎</a>' +
-            '<button class="hover:text-red-500" aria-label="' + (teacher.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan') + '" data-id="' + teacher.id + '">⊘</button>' +
-            '</div></td></tr>';
+            '<td class="px-6 py-4 text-center"><div class="flex justify-center gap-3"><a href="detail-guru.html?id=' + encodeURIComponent(teacher.id) + '" class="text-primary hover:underline" aria-label="Detail guru">Lihat</a><button type="button" data-edit-teacher="' + escapeHtml(teacher.id) + '" class="font-medium text-secondary hover:underline">Edit</button><button type="button" data-delete-teacher="' + escapeHtml(teacher.id) + '" class="font-medium text-red-600 hover:underline">Hapus</button></div></td></tr>';
+        }).join('');
+
+        mobileList.innerHTML = pageData.map(function(teacher) {
+          return '<article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">' +
+            '<div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">' + escapeHtml(teacher.nama) + '</p><p class="text-xs text-text-muted dark:text-slate-400">' + escapeHtml(teacher.nip) + '</p></div>' +
+            '<span class="rounded-full px-2 py-1 text-xs ' + (teacher.status === 'Aktif' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700') + '">' + escapeHtml(teacher.status) + '</span></div>' +
+            '<dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Email</dt><dd>' + escapeHtml(teacher.email) + '</dd></div>' +
+            '<div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>' + escapeHtml(teacher.kelas) + '</dd></div></dl><div class="mt-4 flex gap-4"><a href="detail-guru.html?id=' + encodeURIComponent(teacher.id) + '" class="text-primary">Lihat</a><button type="button" data-edit-teacher="' + escapeHtml(teacher.id) + '" class="font-medium text-secondary">Edit</button><button type="button" data-delete-teacher="' + escapeHtml(teacher.id) + '" class="font-medium text-red-600">Hapus</button></div></article>';
         }).join('');
       }
 
       function applyFilter() {
-        var q = (searchInput.value || '').toLowerCase();
+        var q = (searchInput.value || '').trim().toLowerCase();
         var status = filterStatus.value;
         var kelas = filterKelas.value;
+        // Cari Guru lintas nama, NIP, email, telepon, kelas, dan status pada data API yang sudah dimuat.
         var filtered = teachers.filter(function(teacher) {
-          var matchQ = !q || teacher.nama.toLowerCase().includes(q) || teacher.nip.toLowerCase().includes(q);
+          var searchableText = [teacher.nama, teacher.nip, teacher.email, teacher.nomorHP, teacher.kelas, teacher.status]
+            .map(function(value) { return String(value == null ? '' : value); })
+            .join(' ')
+            .toLowerCase();
+          var matchQ = !q || searchableText.includes(q);
           var matchStatus = !status || status === 'Status' || teacher.status === status;
           var matchKelas = !kelas || kelas === 'Kelas' || teacher.kelas === kelas;
           return matchQ && matchStatus && matchKelas;
@@ -285,44 +287,112 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         currentPage = Number(button.dataset.page);
         renderTable(filteredTeachers, currentPage);
       });
-      tbody.addEventListener('click', function(event) {
-        var button = event.target.closest('button[data-id]');
-        if (!button) return;
-        var id = Number(button.dataset.id);
-        SIATMA_UI.confirm('Yakin ingin mengubah status guru ini?', function() {
-          var teacher = teachers.find(function(item) { return item.id === id; });
-          if (!teacher) return;
-
-          var oldStatus = teacher.status;
-          teacher.status = oldStatus === 'Aktif' ? 'Tidak Aktif' : 'Aktif';
-          var nextOverrides = statusOverrides.map(function(override) {
-            return { id: override.id, status: override.status };
+      async function loadTeachers() {
+        // Data guru dikelola backend; list profil yang belum lengkap tetap ditampilkan.
+        tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center">Memuat data guru...</td></tr>';
+        mobileList.innerHTML = '<p class="py-8 text-center">Memuat data guru...</p>';
+        try {
+          var results = await Promise.all([window.getTeachers(), window.getClasses()]);
+          availableClasses = results[1];
+          teachers = results[0].map(function(teacher) {
+            return {
+              id: teacher.id,
+              nip: teacher.nip || '-',
+              nama: teacher.name,
+              email: teacher.email,
+              phone: teacher.phone || '',
+              nomorHP: teacher.phone || '-',
+              class_id: teacher.class_id,
+              kelas: teacher.class_name || '-',
+              status: teacher.status || 'Aktif'
+            };
           });
-          var overrideIndex = nextOverrides.findIndex(function(override) { return override.id === id; });
-          if (overrideIndex >= 0) nextOverrides[overrideIndex].status = teacher.status;
-          else nextOverrides.push({ id: id, status: teacher.status });
+          editClass.innerHTML = '<option value="">Tanpa kelas</option>' + availableClasses.map(function(schoolClass) {
+            return '<option value="' + escapeHtml(schoolClass.id) + '">' + escapeHtml(schoolClass.name) + '</option>';
+          }).join('');
+          populateFilter(filterStatus, 'Status', teachers.map(function(teacher) { return teacher.status; }));
+          populateFilter(filterKelas, 'Kelas', teachers.map(function(teacher) { return teacher.kelas; }));
+          applyFilter();
+        } catch (error) {
+          var message = escapeHtml(error.message);
+          tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-red-600">' + message + '</td></tr>';
+          mobileList.innerHTML = '<p class="text-center text-red-600">' + message + '</p>';
+          SIATMA_TOAST.error('Gagal memuat data guru: ' + error.message);
+        }
+      }
 
-          try {
-            localStorage.setItem('siatma_teachers_override', JSON.stringify(nextOverrides));
-          } catch (err) {
-            teacher.status = oldStatus;
-            if (err.name === 'QuotaExceededError') {
-              SIATMA_TOAST.error('Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.');
-            } else {
-              SIATMA_TOAST.error('Gagal menyimpan data: ' + err.message);
-            }
-            return;
-          }
+      function closeEditModal() {
+        editModal.classList.add('hidden');
+        editModal.classList.remove('flex');
+      }
 
-          statusOverrides = nextOverrides;
-          tbody.innerHTML = '<tr><td colspan="7" class="p-0">' + SIATMA_UI.skeletonTable(5, 7) + '</td></tr>';
-          window.setTimeout(applyFilter, 300);
-          SIATMA_TOAST.success('Status guru berhasil diubah');
+      function handleTeacherAction(event) {
+        var editButton = event.target.closest('[data-edit-teacher]');
+        if (editButton) {
+          var teacher = teachers.find(function(item) {
+            return String(item.id) === editButton.dataset.editTeacher;
+          });
+          if (!teacher) return;
+          editForm.dataset.teacherId = String(teacher.id);
+          document.getElementById('teacher-edit-nip').value = teacher.nip === '-' ? '' : teacher.nip;
+          document.getElementById('teacher-edit-name').value = teacher.nama;
+          document.getElementById('teacher-edit-email').value = teacher.email;
+          document.getElementById('teacher-edit-phone').value = teacher.phone;
+          editClass.value = teacher.class_id == null ? '' : String(teacher.class_id);
+          document.getElementById('teacher-edit-status').value = teacher.status;
+          editModal.classList.remove('hidden');
+          editModal.classList.add('flex');
+          return;
+        }
+
+        var deleteButton = event.target.closest('[data-delete-teacher]');
+        if (!deleteButton) return;
+        var teacherId = deleteButton.dataset.deleteTeacher;
+        var teacherToDelete = teachers.find(function(item) {
+          return String(item.id) === teacherId;
         });
+        if (!teacherToDelete || !window.confirm('Hapus akun guru ' + teacherToDelete.nama + '? Kelas yang diampu akan menjadi tidak memiliki guru.')) return;
+        window.deleteTeacher(teacherId).then(function() {
+          SIATMA_TOAST.success('Data guru berhasil dihapus');
+          return loadTeachers();
+        }).catch(function(error) {
+          SIATMA_TOAST.error('Gagal menghapus data guru: ' + error.message);
+        });
+      }
+
+      editForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        var submitButton = editForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        try {
+          await window.updateTeacher(editForm.dataset.teacherId, {
+            nip: document.getElementById('teacher-edit-nip').value.trim(),
+            name: document.getElementById('teacher-edit-name').value.trim(),
+            email: document.getElementById('teacher-edit-email').value.trim(),
+            phone: document.getElementById('teacher-edit-phone').value.trim(),
+            status: document.getElementById('teacher-edit-status').value,
+            class_id: editClass.value ? Number(editClass.value) : null
+          });
+          closeEditModal();
+          SIATMA_TOAST.success('Data guru berhasil diperbarui');
+          await loadTeachers();
+        } catch (error) {
+          SIATMA_TOAST.error('Gagal memperbarui data guru: ' + error.message);
+        } finally {
+          submitButton.disabled = false;
+        }
       });
 
-      tbody.innerHTML = '<tr><td colspan="7" class="p-0">' + SIATMA_UI.skeletonTable(5, 7) + '</td></tr>';
-      window.setTimeout(applyFilter, 300);
+      editModal.querySelectorAll('[data-close-teacher-modal]').forEach(function(button) {
+        button.addEventListener('click', closeEditModal);
+      });
+      editModal.addEventListener('click', function(event) {
+        if (event.target === editModal) closeEditModal();
+      });
+      tbody.addEventListener('click', handleTeacherAction);
+      mobileList.addEventListener('click', handleTeacherAction);
+
+      loadTeachers();
     })();
       });
     </script>

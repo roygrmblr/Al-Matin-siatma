@@ -76,8 +76,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -88,9 +88,9 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
               <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.2-4.2m0 0A7.5 7.5 0 1 0 6.194 6.194a7.5 7.5 0 0 0 10.606 10.606Z"/></svg>
               <input id="student-search" type="search" placeholder="Cari nama atau NIS..." class="w-64 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-text-muted dark:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20" />
             </div>
-            <select aria-label="Filter Kelas" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Kelas</option><option>TK A</option><option>TK B</option></select>
-            <select aria-label="Filter Status" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Status</option><option>Aktif</option><option>Tidak Aktif</option></select>
-            <select aria-label="Filter Tahun Ajaran" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Tahun Ajaran</option><option>2026/2027</option><option>2025/2026</option></select>
+            <select aria-label="Filter Kelas" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Kelas</option></select>
+            <select aria-label="Filter Status" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Status</option></select>
+            <select aria-label="Filter Tahun Ajaran" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-text-muted dark:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option>Tahun Ajaran</option></select>
           </div>
           <div class="flex flex-wrap gap-2">
             <a href="tambah-siswa.html" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">+ Tambah Siswa</a>
@@ -107,43 +107,42 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
                   <th class="px-6 py-4">NIS</th><th class="px-6 py-4">Nama Siswa</th><th class="px-6 py-4">Jenis Kelamin</th><th class="px-6 py-4">Kelas</th><th class="px-6 py-4">Orang Tua</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 text-sm">
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="whitespace-nowrap px-6 py-4 text-text-muted dark:text-slate-400">2024001</td><td class="whitespace-nowrap px-6 py-4 font-medium">Andi Pratama</td><td class="px-6 py-4">Laki-laki</td><td class="px-6 py-4">TK A</td><td class="px-6 py-4">Budi Pratama</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-2"><button class="text-text-muted dark:text-slate-400 hover:text-primary" aria-label="Detail Andi"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></button><button class="text-text-muted dark:text-slate-400 hover:text-primary" aria-label="Edit Andi"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L9.832 16.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.895.895-2.685a4.5 4.5 0 0 1 1.13-1.897L16.862 4.487Z"/></svg></button><button class="text-text-muted dark:text-slate-400 hover:text-red-500" aria-label="Nonaktifkan Andi"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5m9.75-2.25a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg></button></div></td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 text-text-muted dark:text-slate-400">2024002</td><td class="px-6 py-4 font-medium">Aisyah Putri</td><td class="px-6 py-4">Perempuan</td><td class="px-6 py-4">TK A</td><td class="px-6 py-4">Siti Rahma</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-2 text-text-muted dark:text-slate-400"><button aria-label="Detail Aisyah" class="hover:text-primary">◉</button><button aria-label="Edit Aisyah" class="hover:text-primary">✎</button><button aria-label="Nonaktifkan Aisyah" class="hover:text-red-500">⊘</button></div></td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 text-text-muted dark:text-slate-400">2024003</td><td class="px-6 py-4 font-medium">Budi Saputra</td><td class="px-6 py-4">Laki-laki</td><td class="px-6 py-4">TK B</td><td class="px-6 py-4">Rina Saputra</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-2 text-text-muted dark:text-slate-400"><button aria-label="Detail Budi" class="hover:text-primary">◉</button><button aria-label="Edit Budi" class="hover:text-primary">✎</button><button aria-label="Nonaktifkan Budi" class="hover:text-red-500">⊘</button></div></td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 text-text-muted dark:text-slate-400">2024004</td><td class="px-6 py-4 font-medium">Citra Dewi</td><td class="px-6 py-4">Perempuan</td><td class="px-6 py-4">TK B</td><td class="px-6 py-4">Ahmad Dewi</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-2 text-text-muted dark:text-slate-400"><button aria-label="Detail Citra" class="hover:text-primary">◉</button><button aria-label="Edit Citra" class="hover:text-primary">✎</button><button aria-label="Nonaktifkan Citra" class="hover:text-red-500">⊘</button></div></td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 text-text-muted dark:text-slate-400">2024005</td><td class="px-6 py-4 font-medium">Dinda Ayu</td><td class="px-6 py-4">Perempuan</td><td class="px-6 py-4">TK A</td><td class="px-6 py-4">Sari Ayu</td><td class="px-6 py-4"><span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-700">Tidak Aktif</span></td><td class="px-6 py-4"><div class="flex justify-center gap-2 text-text-muted dark:text-slate-400"><button aria-label="Detail Dinda" class="hover:text-primary">◉</button><button aria-label="Edit Dinda" class="hover:text-primary">✎</button><button aria-label="Aktifkan Dinda" class="hover:text-secondary">⊘</button></div></td></tr>
-              </tbody>
+              <tbody id="students-table-body" class="divide-y divide-slate-100 text-sm">
+</tbody>
             </table>
           </div>
 
-          <div class="space-y-3 p-4 md:hidden">
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
-              <div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Andi Pratama</p><p class="text-xs text-text-muted dark:text-slate-400">NIS 2024001</p></div><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></div>
-              <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Jenis Kelamin</dt><dd>Laki-laki</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK A</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Orang Tua</dt><dd>Budi Pratama</dd></div></dl>
-              <div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button aria-label="Detail Andi" class="hover:text-primary">◉ Detail</button><button aria-label="Edit Andi" class="hover:text-primary">✎ Edit</button><button aria-label="Nonaktifkan Andi" class="hover:text-red-500">⊘</button></div>
-            </article>
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Aisyah Putri</p><p class="text-xs text-text-muted dark:text-slate-400">NIS 2024002</p></div><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Jenis Kelamin</dt><dd>Perempuan</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK A</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Orang Tua</dt><dd>Siti Rahma</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button class="hover:text-primary">◉ Detail</button><button class="hover:text-primary">✎ Edit</button><button class="hover:text-red-500">⊘</button></div></article>
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Budi Saputra</p><p class="text-xs text-text-muted dark:text-slate-400">NIS 2024003</p></div><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Jenis Kelamin</dt><dd>Laki-laki</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK B</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Orang Tua</dt><dd>Rina Saputra</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button class="hover:text-primary">◉ Detail</button><button class="hover:text-primary">✎ Edit</button><button class="hover:text-red-500">⊘</button></div></article>
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Citra Dewi</p><p class="text-xs text-text-muted dark:text-slate-400">NIS 2024004</p></div><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Jenis Kelamin</dt><dd>Perempuan</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK B</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Orang Tua</dt><dd>Ahmad Dewi</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button class="hover:text-primary">◉ Detail</button><button class="hover:text-primary">✎ Edit</button><button class="hover:text-red-500">⊘</button></div></article>
-            <article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4"><div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">Dinda Ayu</p><p class="text-xs text-text-muted dark:text-slate-400">NIS 2024005</p></div><span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-700">Tidak Aktif</span></div><dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Jenis Kelamin</dt><dd>Perempuan</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>TK A</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Orang Tua</dt><dd>Sari Ayu</dd></div></dl><div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3 text-text-muted dark:text-slate-400"><button class="hover:text-primary">◉ Detail</button><button class="hover:text-primary">✎ Edit</button><button class="hover:text-secondary">⊘</button></div></article>
-          </div>
+          <div id="students-mobile-list" class="space-y-3 p-4 md:hidden">
+</div>
         </section>
 
         <div class="mt-4 flex flex-col items-center justify-between gap-3 text-sm text-text-muted dark:text-slate-400 sm:flex-row">
-          <p>Menampilkan 1-5 dari 85 siswa</p>
-          <div class="flex items-center gap-1">
-            <button type="button" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-text-muted dark:text-slate-400 transition hover:border-primary hover:text-primary">Prev</button>
-            <button type="button" class="rounded-lg bg-primary px-3 py-2 font-medium text-white">1</button>
-            <button type="button" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 transition hover:border-primary hover:text-primary">2</button>
-            <button type="button" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 transition hover:border-primary hover:text-primary">3</button>
-            <button type="button" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-text-muted dark:text-slate-400 transition hover:border-primary hover:text-primary">Next</button>
-          </div>
+          <p>Memuat data siswa...</p>
+          <div class="flex items-center gap-1"></div>
         </div>
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <div id="student-edit-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="student-edit-title">
+      <form id="student-edit-form" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-800">
+        <div class="mb-5 flex items-center justify-between">
+          <h2 id="student-edit-title" class="text-xl font-semibold">Edit Data Siswa</h2>
+          <button type="button" data-close-student-modal class="rounded-lg px-3 py-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Tutup">×</button>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label for="student-edit-nis" class="mb-1 block text-sm font-medium">NIS</label><input id="student-edit-nis" required pattern="[0-9]{7,}" title="NIS minimal 7 digit angka" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="student-edit-name" class="mb-1 block text-sm font-medium">Nama</label><input id="student-edit-name" required class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900" /></div>
+          <div><label for="student-edit-class" class="mb-1 block text-sm font-medium">Kelas</label><select id="student-edit-class" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900"></select></div>
+          <div><label for="student-edit-status" class="mb-1 block text-sm font-medium">Status</label><select id="student-edit-status" class="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-600 dark:bg-slate-900"><option>Aktif</option><option>Tidak Aktif</option></select></div>
+        </div>
+        <div class="mt-6 flex justify-end gap-2">
+          <button type="button" data-close-student-modal class="rounded-lg border border-slate-300 px-4 py-2 text-sm dark:border-slate-600">Batal</button>
+          <button type="submit" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -157,8 +156,10 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         else callback();
       })(function () {
 (function() {
-      var students = SIATMA_DATA.students;
-      var tbody = document.querySelector('tbody');
+      var students = [];
+var availableClasses = [];
+      var tbody = document.getElementById('students-table-body');
+      var mobileList = document.getElementById('students-mobile-list');
       var searchInput = document.getElementById('student-search');
       var filterKelas = document.querySelector('select[aria-label="Filter Kelas"]');
       var filterStatus = document.querySelector('select[aria-label="Filter Status"]');
@@ -170,32 +171,10 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       var filteredStudents = students;
       var importButton = document.getElementById('import-excel-button');
       var exportButton = document.getElementById('export-students-button');
+      var editModal = document.getElementById('student-edit-modal');
+      var editForm = document.getElementById('student-edit-form');
+      var editClass = document.getElementById('student-edit-class');
       var searchQuery = new URLSearchParams(window.location.search).get('q');
-      var statusOverrides = [];
-
-      try {
-        var extraStudents = JSON.parse(localStorage.getItem('siatma_students_extra') || '[]');
-        extraStudents.forEach(function(extraStudent) {
-          var existingIndex = students.findIndex(function(student) {
-            return student.id === extraStudent.id || student.nis === extraStudent.nis;
-          });
-          if (existingIndex >= 0) students[existingIndex] = extraStudent;
-          else students.push(extraStudent);
-        });
-      } catch (err) {
-        SIATMA_TOAST.error('Gagal memuat data siswa tersimpan');
-      }
-
-      try {
-        statusOverrides = JSON.parse(localStorage.getItem('siatma_students_override') || '[]');
-        statusOverrides.forEach(function(override) {
-          var student = students.find(function(item) { return item.id === override.id; });
-          if (student) student.status = override.status;
-        });
-      } catch (err) {
-        SIATMA_TOAST.error('Gagal memuat status siswa tersimpan');
-      }
-
       function populateFilter(select, placeholder, values) {
         select.innerHTML = '';
         var defaultOption = document.createElement('option');
@@ -209,10 +188,6 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           select.appendChild(option);
         });
       }
-      populateFilter(filterKelas, 'Kelas', students.map(function(student) { return student.kelas; }));
-      populateFilter(filterStatus, 'Status', students.map(function(student) { return student.status; }));
-      populateFilter(filterTahun, 'Tahun Ajaran', students.map(function(student) { return student.tahunAjaran; }));
-
       if (searchQuery) searchInput.value = searchQuery;
 
       importButton.addEventListener('click', function () {
@@ -222,7 +197,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       exportButton.addEventListener('click', function () {
         var headers = ['NIS', 'Nama Siswa', 'Jenis Kelamin', 'Kelas', 'Orang Tua', 'Status'];
         var rows = filteredStudents.map(function (student) {
-          return [student.nis, student.nama, student.jenisKelamin, student.kelas, student.namaAyah, student.status];
+          return [student.nis, student.nama, student.jenisKelamin, student.kelas, student.namaOrangTua, student.status];
         });
         function escapeCSV(value) {
           var str = String(value == null ? '' : value);
@@ -283,6 +258,10 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
             title: 'Data siswa tidak ditemukan',
             description: 'Coba ubah kata kunci pencarian atau filter.'
           }) + '</td></tr>';
+          mobileList.innerHTML = SIATMA_UI.emptyState({
+            title: 'Data siswa tidak ditemukan',
+            description: 'Coba ubah kata kunci pencarian atau filter.'
+          });
           return;
         }
 
@@ -294,28 +273,81 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
             : '<span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-700">Tidak Aktif</span>';
 
           return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-700">' +
-            '<td class="whitespace-nowrap px-6 py-4 text-text-muted dark:text-slate-400">' + s.nis + '</td>' +
-            '<td class="whitespace-nowrap px-6 py-4 font-medium">' + s.nama + '</td>' +
-            '<td class="px-6 py-4">' + s.jenisKelamin + '</td>' +
-            '<td class="px-6 py-4">' + s.kelas + '</td>' +
-            '<td class="px-6 py-4">' + s.namaAyah + '</td>' +
+            '<td class="whitespace-nowrap px-6 py-4 text-text-muted dark:text-slate-400">' + escapeHtml(s.nis) + '</td>' +
+            '<td class="whitespace-nowrap px-6 py-4 font-medium">' + escapeHtml(s.nama) + '</td>' +
+            '<td class="px-6 py-4">' + escapeHtml(s.jenisKelamin) + '</td>' +
+            '<td class="px-6 py-4">' + escapeHtml(s.kelas) + '</td>' +
+            '<td class="px-6 py-4">' + escapeHtml(s.namaOrangTua) + '</td>' +
             '<td class="px-6 py-4">' + statusBadge + '</td>' +
-            '<td class="px-6 py-4"><div class="flex justify-center gap-2 text-text-muted dark:text-slate-400">' +
-            '<a href="detail-siswa.html?id=' + s.id + '" class="hover:text-primary" aria-label="Detail">◉</a>' +
-            '<a href="tambah-siswa.html?id=' + s.id + '" class="hover:text-primary" aria-label="Edit">✎</a>' +
-            '<button class="hover:text-red-500" aria-label="' + (s.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan') + '" data-id="' + s.id + '">⊘</button>' +
-            '</div></td></tr>';
+            '<td class="px-6 py-4 text-center"><div class="flex justify-center gap-3"><a href="detail-siswa.html?id=' + encodeURIComponent(s.id) + '" class="text-primary hover:underline" aria-label="Detail siswa">Lihat</a><button type="button" data-edit-student="' + escapeHtml(s.id) + '" class="font-medium text-secondary hover:underline">Edit</button><button type="button" data-delete-student="' + escapeHtml(s.id) + '" class="font-medium text-red-600 hover:underline">Hapus</button></div></td></tr>';
+        }).join('');
+
+        mobileList.innerHTML = pageData.map(function(s) {
+          return '<article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">' +
+            '<div class="mb-3 flex items-start justify-between"><div><p class="font-semibold">' + escapeHtml(s.nama) + '</p><p class="text-xs text-text-muted dark:text-slate-400">NIS ' + escapeHtml(s.nis) + '</p></div>' +
+            '<span class="rounded-full px-2 py-1 text-xs ' + (s.status === 'Aktif' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700') + '">' + escapeHtml(s.status) + '</span></div>' +
+            '<dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt class="text-xs text-text-muted dark:text-slate-400">Jenis Kelamin</dt><dd>' + escapeHtml(s.jenisKelamin) + '</dd></div><div><dt class="text-xs text-text-muted dark:text-slate-400">Kelas</dt><dd>' + escapeHtml(s.kelas) + '</dd></div>' +
+            '<div><dt class="text-xs text-text-muted dark:text-slate-400">Orang Tua</dt><dd>' + escapeHtml(s.namaOrangTua) + '</dd></div></dl><div class="mt-4 flex gap-4"><a href="detail-siswa.html?id=' + encodeURIComponent(s.id) + '" class="text-primary">Lihat</a><button type="button" data-edit-student="' + escapeHtml(s.id) + '" class="font-medium text-secondary">Edit</button><button type="button" data-delete-student="' + escapeHtml(s.id) + '" class="font-medium text-red-600">Hapus</button></div></article>';
         }).join('');
       }
 
+      function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      }
+
+      async function loadStudents() {
+        // Tampilkan indikator saat data diambil dari backend.
+        tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center">Memuat data siswa...</td></tr>';
+        mobileList.innerHTML = '<p class="py-8 text-center">Memuat data siswa...</p>';
+        try {
+          var results = await Promise.all([window.getStudents(), window.getClasses()]);
+          availableClasses = results[1];
+          var classNames = {};
+          results[1].forEach(function(schoolClass) {
+            classNames[String(schoolClass.id)] = schoolClass.name;
+          });
+          students = results[0].map(function(student) {
+            return {
+              id: student.id,
+              class_id: student.class_id,
+              nis: student.nis,
+              nama: student.name,
+              jenisKelamin: student.gender || '-',
+              kelas: student.class_name || classNames[String(student.class_id)] || '-',
+              namaOrangTua: student.parent_name || '-',
+              status: student.status || 'Aktif',
+              tahunAjaran: student.academic_year || ''
+            };
+          });
+          filteredStudents = students;
+          populateFilter(filterKelas, 'Kelas', results[1].map(function(schoolClass) { return schoolClass.name; }));
+          editClass.innerHTML = '<option value="">Tanpa kelas</option>' + availableClasses.map(function(schoolClass) {
+            return '<option value="' + escapeHtml(schoolClass.id) + '">' + escapeHtml(schoolClass.name) + '</option>';
+          }).join('');
+          populateFilter(filterStatus, 'Status', students.map(function(student) { return student.status; }));
+          populateFilter(filterTahun, 'Tahun Ajaran', students.map(function(student) { return student.tahunAjaran; }));
+          applyFilter();
+        } catch (error) {
+          tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-red-600">' + escapeHtml(error.message) + '</td></tr>';
+          mobileList.innerHTML = '<p class="text-center text-red-600">' + escapeHtml(error.message) + '</p>';
+          SIATMA_TOAST.error('Gagal memuat data siswa: ' + error.message);
+        }
+      }
+
       function applyFilter() {
-        var q = (searchInput.value || '').toLowerCase();
+        var q = (searchInput.value || '').trim().toLowerCase();
         var kelas = filterKelas.value;
         var status = filterStatus.value;
         var tahun = filterTahun.value;
 
+        // Pencarian menggabungkan kolom identitas siswa yang sudah tersedia di array hasil API.
         var filtered = students.filter(function(s) {
-          var matchQ = !q || s.nama.toLowerCase().includes(q) || s.nis.includes(q);
+          var searchableText = [s.nama, s.nis, s.jenisKelamin, s.kelas, s.namaOrangTua, s.status, s.tahunAjaran]
+            .map(function(value) { return String(value == null ? '' : value); })
+            .join(' ')
+            .toLowerCase();
+          var matchQ = !q || searchableText.includes(q);
           var matchKelas = !kelas || kelas === 'Kelas' || s.kelas === kelas;
           var matchStatus = !status || status === 'Status' || s.status === status;
           var matchTahun = !tahun || tahun === 'Tahun Ajaran' || s.tahunAjaran === tahun;
@@ -326,6 +358,73 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         currentPage = 1;
         renderTable(filteredStudents, currentPage);
       }
+
+      function closeEditModal() {
+        editModal.classList.add('hidden');
+        editModal.classList.remove('flex');
+      }
+
+      function handleStudentAction(event) {
+        var editButton = event.target.closest('[data-edit-student]');
+        if (editButton) {
+          var student = students.find(function(item) {
+            return String(item.id) === editButton.dataset.editStudent;
+          });
+          if (!student) return;
+          editForm.dataset.studentId = String(student.id);
+          document.getElementById('student-edit-nis').value = student.nis;
+          document.getElementById('student-edit-name').value = student.nama;
+          editClass.value = student.class_id == null ? '' : String(student.class_id);
+          document.getElementById('student-edit-status').value = student.status;
+          editModal.classList.remove('hidden');
+          editModal.classList.add('flex');
+          return;
+        }
+
+        var deleteButton = event.target.closest('[data-delete-student]');
+        if (!deleteButton) return;
+        var studentId = deleteButton.dataset.deleteStudent;
+        var studentToDelete = students.find(function(item) {
+          return String(item.id) === studentId;
+        });
+        if (!studentToDelete || !window.confirm('Hapus data siswa ' + studentToDelete.nama + '? Riwayat absensi dan penilaian terkait juga akan terhapus.')) return;
+        window.deleteStudent(studentId).then(function() {
+          SIATMA_TOAST.success('Data siswa berhasil dihapus');
+          return loadStudents();
+        }).catch(function(error) {
+          SIATMA_TOAST.error('Gagal menghapus data siswa: ' + error.message);
+        });
+      }
+
+      editForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        var submitButton = editForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        try {
+          await window.updateStudent(editForm.dataset.studentId, {
+            nis: document.getElementById('student-edit-nis').value.trim(),
+            name: document.getElementById('student-edit-name').value.trim(),
+            class_id: editClass.value ? Number(editClass.value) : null,
+            status: document.getElementById('student-edit-status').value
+          });
+          closeEditModal();
+          SIATMA_TOAST.success('Data siswa berhasil diperbarui');
+          await loadStudents();
+        } catch (error) {
+          SIATMA_TOAST.error('Gagal memperbarui data siswa: ' + error.message);
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      editModal.querySelectorAll('[data-close-student-modal]').forEach(function(button) {
+        button.addEventListener('click', closeEditModal);
+      });
+      editModal.addEventListener('click', function(event) {
+        if (event.target === editModal) closeEditModal();
+      });
+      tbody.addEventListener('click', handleStudentAction);
+      mobileList.addEventListener('click', handleStudentAction);
 
       searchInput.addEventListener('input', applyFilter);
       filterKelas.addEventListener('change', applyFilter);
@@ -338,44 +437,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         renderTable(filteredStudents, currentPage);
       });
 
-      // Handle nonaktifkan
-      tbody.addEventListener('click', function(e) {
-        var btn = e.target.closest('button[data-id]');
-        if (!btn) return;
-        var id = Number(btn.dataset.id);
-        SIATMA_UI.confirm('Yakin ingin menonaktifkan siswa ini?', function() {
-          var student = students.find(function(item) { return item.id === id; });
-          if (!student) return;
-
-          var oldStatus = student.status;
-          student.status = oldStatus === 'Aktif' ? 'Tidak Aktif' : 'Aktif';
-          var nextOverrides = statusOverrides.map(function(override) {
-            return { id: override.id, status: override.status };
-          });
-          var overrideIndex = nextOverrides.findIndex(function(override) { return override.id === id; });
-          if (overrideIndex >= 0) nextOverrides[overrideIndex].status = student.status;
-          else nextOverrides.push({ id: id, status: student.status });
-
-          try {
-            localStorage.setItem('siatma_students_override', JSON.stringify(nextOverrides));
-          } catch (err) {
-            student.status = oldStatus;
-            if (err.name === 'QuotaExceededError') {
-              SIATMA_TOAST.error('Penyimpanan browser penuh. Hapus data lama atau gunakan mode incognito.');
-            } else {
-              SIATMA_TOAST.error('Gagal menyimpan data: ' + err.message);
-            }
-            return;
-          }
-
-          statusOverrides = nextOverrides;
-          applyFilter();
-          SIATMA_TOAST.success('Status siswa berhasil diubah');
-        });
-      });
-
-      tbody.innerHTML = '<tr><td colspan="7" class="p-0">' + SIATMA_UI.skeletonTable(5, 7) + '</td></tr>';
-      window.setTimeout(applyFilter, 300);
+      loadStudents();
     })();
       });
     </script>

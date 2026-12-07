@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#2563EB" />
+    <script>try{if(localStorage.getItem('siatma_theme')==='dark')document.documentElement.classList.add('dark')}catch(error){console.error('Gagal memuat preferensi tema',error)}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan | SIATMA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{Inter:["Inter","sans-serif"]},colors:{primary:"#2563EB","primary-dark":"#1E40AF",bg:"#F8FAFC",text:"#1E293B","text-muted":"#64748B"}}}}</script>
+    <style>
+      @media print {
+        @page { size: A4 landscape; margin: 1.5cm; }
+        #sidebar, #header, .sidebar, .navbar, .no-print, footer { display: none !important; }
+        .ml-64, .ml-0 { margin-left: 0 !important; }
+        body { background: white !important; color: black !important; }
+        main { padding: 0 !important; }
+        .overflow-hidden { overflow: visible !important; }
+        .overflow-x-auto { overflow: visible !important; }
+        table { width: 100% !important; min-width: 0 !important; page-break-inside: auto; }
+        tr, th, td { page-break-inside: avoid; break-inside: avoid; }
+        thead { display: table-header-group; }
+        .print-only { display: flex !important; }
+        .print-double-rule { display: block !important; }
+        .print-signature { display: block !important; page-break-inside: avoid; break-inside: avoid; }
+      }
+      .print-only { display: none; }
+      .print-double-rule { display: none; border-top: 4px double #000; }
+      .print-signature { display: none; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-bg font-Inter text-text antialiased dark:bg-slate-900 dark:text-slate-100">
+    <div id="sidebar"></div>
+    <div class="ml-64">
+      <div id="header"></div>
+      <main class="min-h-screen bg-bg p-6 dark:bg-slate-900">
+        <div id="print-header" class="print-only items-center gap-4 pb-4">
+          <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
+          <div class="flex-1">
+            <h1 id="print-school-name" class="text-xl font-bold">SIATMA</h1>
+            <p id="print-school-address" class="text-sm"></p>
+            <h2 id="print-title" class="mt-3 text-base font-semibold">Laporan Akademik</h2>
+            <p id="print-period" class="mt-1 text-sm"></p>
+          </div>
+        </div>
+        <div class="print-double-rule mb-6"></div>
+        <h1 class="no-print mb-5 text-2xl font-bold">Laporan Kelas</h1>
+        <form id="report-filter" class="no-print mb-4 flex flex-wrap items-end gap-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-800">
+          <div class="min-w-48 flex-1"><label for="report-type" class="mb-1.5 block text-sm font-medium">Jenis Laporan</label><select id="report-type" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"><option value="siswa">Data Siswa</option><option value="absensi">Rekap Absensi</option><option value="guru">Data Guru</option><option value="kelas">Data Kelas</option><option value="penilaian">Penilaian</option></select></div>
+          <div id="period-filter" class="min-w-44 flex-1"><label for="report-period" class="mb-1.5 block text-sm font-medium">Periode</label><select id="report-period" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"></select></div>
+          <div id="class-filter" class="min-w-44 flex-1"><label for="class-select" class="mb-1.5 block text-sm font-medium">Filter Kelas</label><select id="class-select" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"><option value="">Memuat kelas...</option></select></div>
+          <button type="submit" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark">Tampilkan</button>
+        </form>
+        <p id="report-status" class="no-print mb-4 text-sm text-slate-500" role="status">Memuat data laporan...</p>
+        <section class="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-800">
+          <div class="no-print border-b border-slate-100 p-6 dark:border-slate-700"><h2 class="text-lg font-semibold">Preview Laporan</h2><p class="mt-1 text-sm text-text-muted dark:text-slate-400">Data dari database</p></div>
+          <div class="overflow-x-auto"><table id="report-table" class="min-w-full text-left text-sm"><thead id="report-head" class="bg-bg text-xs uppercase tracking-wide text-text-muted dark:bg-slate-900 dark:text-slate-400"></thead><tbody id="report-body" class="divide-y divide-slate-100 dark:divide-slate-700"><tr><td class="px-4 py-8 text-center text-slate-500">Memuat...</td></tr></tbody></table></div>
+        </section>
+        <div id="print-signature" class="print-signature mt-12 text-right">
+          <p>Jakarta, <span id="print-date"></span></p>
+          <p>Mengetahui,</p>
+          <p>Kepala Sekolah</p>
+          <div class="h-20"></div>
+          <p id="print-principal-name" class="font-semibold underline"></p>
+        </div>
+        <div class="no-print mt-4 flex justify-end gap-3">
+          <button id="export-excel" type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium dark:border-slate-600 dark:bg-slate-800">Export Excel</button>
+          <button id="print-report" type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium dark:border-slate-600 dark:bg-slate-800">Cetak PDF</button>
+        </div>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/toast.js"></script>
+    <script src="../js/network-status.js"></script>
+    <script src="../js/pwa-install.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/report.js"></script>
+    <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../service-worker.js').catch(function(error){console.error('Service worker registration failed:',error)})}</script>
+  </body>
+</html>

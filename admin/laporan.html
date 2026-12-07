@@ -40,20 +40,29 @@
         },
       };
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
       @media print {
         @page { size: A4 landscape; margin: 1.5cm; }
-        #sidebar, #header, .no-print, footer { display: none !important; }
+        #sidebar, #header, .sidebar, .navbar, .no-print, footer { display: none !important; }
         .ml-64, .ml-0 { margin-left: 0 !important; }
         body { background: white !important; color: black !important; }
         main { padding: 0 !important; }
         .rounded-2xl { border-radius: 0 !important; box-shadow: none !important; }
-        table { page-break-inside: auto; }
-        tr { page-break-inside: avoid; page-break-after: auto; }
+        .overflow-hidden { overflow: visible !important; }
+        .overflow-x-auto { overflow: visible !important; }
+        table { width: 100% !important; min-width: 0 !important; page-break-inside: auto; }
+        tr, th, td { page-break-inside: avoid; break-inside: avoid; }
+        tr { page-break-after: auto; }
         thead { display: table-header-group; }
         .bg-bg, .bg-white, .dark\:bg-slate-800 { background: white !important; }
-        #print-header { display: flex !important; }
+        .print-only { display: flex !important; }
+        .print-double-rule { display: block !important; }
+        .print-signature { display: block !important; page-break-inside: avoid; break-inside: avoid; }
       }
+      .print-only { display: none; }
+      .print-double-rule { display: none; border-top: 4px double #000; }
+      .print-signature { display: none; }
     </style>
       <style>main{animation:fadeIn .3s ease-in}@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}</style>
   <style>
@@ -69,8 +78,6 @@ html.dark input:not([type=radio]):not([type=checkbox]),html.dark select,html.dar
 html.dark input::placeholder,html.dark textarea::placeholder{color:#94a3b8}
 html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
 </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
       <style id="global-print-styles">
       @media print {
         #sidebar, #header, .no-print, footer { display: none !important; }
@@ -90,90 +97,43 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       <div id="header"></div>
 
       <main class="min-h-screen bg-bg dark:bg-slate-900 p-6">
-        <div id="print-header" class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
+        <h1 class="no-print mb-5 text-2xl font-bold">Laporan Akademik</h1>
+        <div id="print-header" class="print-only print-header items-center gap-4 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
-          <div class="flex-1"><h1 class="text-xl font-bold">TK AL-MATIN</h1><p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p><p id="print-period" class="mt-1 text-sm">Laporan Absensi</p></div>
-          <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
-        </div>
-        <section class="no-print mb-4 rounded-2xl bg-white dark:bg-slate-800 p-4 shadow-sm">
-          <div class="flex flex-wrap items-end gap-3">
-            <div class="min-w-48 flex-1">
-              <label for="report-type" class="mb-1.5 block text-sm font-medium">Jenis Laporan</label>
-              <select id="report-type" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
-                <option>Laporan Data Siswa</option><option selected>Rekap Absensi</option><option>Data Guru</option><option>Data Kelas</option>
-              </select>
-            </div>
-            <div class="min-w-44 flex-1">
-              <label for="report-period" class="mb-1.5 block text-sm font-medium">Periode</label>
-              <select id="report-period" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
-                <option selected>Bulan Ini</option><option>3 Bulan Terakhir</option><option>Semester</option><option>Tahun Ajaran</option>
-              </select>
-            </div>
-            <div class="min-w-44 flex-1">
-              <label for="report-class" class="mb-1.5 block text-sm font-medium">Kelas</label>
-              <select id="report-class" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
-                <option selected>Semua</option><option>TK A</option><option>TK B</option><option>Kelompok Bermain</option>
-              </select>
-            </div>
-            <button id="show-report" type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Tampilkan</button>
+          <div class="flex-1">
+            <h1 id="print-school-name" class="text-xl font-bold">SIATMA</h1>
+            <p id="print-school-address" class="text-sm"></p>
+            <h2 id="print-title" class="mt-3 text-base font-semibold">Laporan Akademik</h2>
+            <p id="print-period" class="mt-1 text-sm"></p>
           </div>
-        </section>
-
-        <div class="grid gap-4 lg:grid-cols-3">
-          <section class="overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-sm lg:col-span-2">
-            <div class="border-b border-slate-100 dark:border-slate-700 p-6">
-              <h2 class="text-lg font-semibold">Preview Laporan</h2>
-              <p id="report-preview-subtitle" class="mt-1 text-sm text-text-muted dark:text-slate-400">Rekap Absensi - September 2026</p>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="min-w-full text-left text-sm">
-                <thead class="bg-bg dark:bg-slate-900 text-xs font-medium uppercase tracking-wide text-text-muted dark:text-slate-400">
-                  <tr><th class="px-6 py-4">Nama</th><th class="px-6 py-4 text-center">Hadir</th><th class="px-6 py-4 text-center">Sakit</th><th class="px-6 py-4 text-center">Izin</th><th class="px-6 py-4 text-center">Alpa</th><th class="px-6 py-4 text-right">% Kehadiran</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="whitespace-nowrap px-6 py-4 font-medium">Andi Pratama</td><td class="px-6 py-4 text-center">20</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-center">1</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-right font-medium text-secondary">95%</td></tr>
-                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 font-medium">Aisyah Putri</td><td class="px-6 py-4 text-center">21</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-right font-medium text-secondary">100%</td></tr>
-                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 font-medium">Budi Saputra</td><td class="px-6 py-4 text-center">18</td><td class="px-6 py-4 text-center">1</td><td class="px-6 py-4 text-center">2</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-right font-medium text-secondary">86%</td></tr>
-                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 font-medium">Citra Dewi</td><td class="px-6 py-4 text-center">21</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-right font-medium text-secondary">100%</td></tr>
-                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4 font-medium">Dinda Ayu</td><td class="px-6 py-4 text-center">19</td><td class="px-6 py-4 text-center">1</td><td class="px-6 py-4 text-center">1</td><td class="px-6 py-4 text-center">0</td><td class="px-6 py-4 text-right font-medium text-secondary">90%</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="no-print rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-            <h2 class="mb-4 text-lg font-semibold">Aksi</h2>
-            <button id="export-pdf" type="button" class="mb-2 flex w-full items-center justify-center gap-2 rounded-lg bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-600"><span aria-hidden="true">↓</span>Export PDF</button>
-            <button id="export-excel" type="button" class="mb-2 flex w-full items-center justify-center gap-2 rounded-lg bg-green-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-600"><span aria-hidden="true">↓</span>Export Excel</button>
-            <button id="print-report" type="button" class="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-text dark:text-slate-100 transition hover:border-primary hover:text-primary"><span aria-hidden="true">⎙</span>Print</button>
-          </section>
         </div>
-
-        <section class="no-print mt-4">
-          <h2 class="mb-3 text-lg font-semibold">Laporan Tersedia</h2>
-          <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <button type="button" data-report-type="Laporan Data Siswa" class="report-type-card flex cursor-pointer flex-col items-center rounded-xl bg-white dark:bg-slate-800 p-4 text-center shadow-sm transition hover:shadow-md">
-              <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.125-.95M15 19.128v-.003c0-1.054-.252-2.06-.7-2.94M9 19.128a9.38 9.38 0 0 1-2.625.372 9.337 9.337 0 0 1-4.125-.95M9 19.128v-.003c0-1.054.252-2.06.7-2.94M12 12a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z"/></svg></span>
-              <span class="text-sm font-medium">Laporan Data Siswa</span>
-            </button>
-            <button type="button" data-report-type="Rekap Absensi" class="report-type-card flex cursor-pointer flex-col items-center rounded-xl bg-white dark:bg-slate-800 p-4 text-center shadow-sm transition hover:shadow-md">
-              <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-secondary/10 text-secondary"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3.75h10.5A1.75 1.75 0 0 1 19 5.5v13a1.75 1.75 0 0 1-1.75 1.75H6.75A1.75 1.75 0 0 1 5 18.5v-13a1.75 1.75 0 0 1 1.75-1.75ZM8.25 7.5h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"/></svg></span>
-              <span class="text-sm font-medium">Rekap Absensi</span>
-            </button>
-            <button type="button" data-report-type="Data Guru" class="report-type-card flex cursor-pointer flex-col items-center rounded-xl bg-white dark:bg-slate-800 p-4 text-center shadow-sm transition hover:shadow-md">
-              <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-accent/10 text-accent"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg></span>
-              <span class="text-sm font-medium">Data Guru</span>
-            </button>
-            <button type="button" data-report-type="Data Kelas" class="report-type-card flex cursor-pointer flex-col items-center rounded-xl bg-white dark:bg-slate-800 p-4 text-center shadow-sm transition hover:shadow-md">
-              <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-purple-100 text-purple-600"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 21V9.75L12 3l7.5 6.75V21M8.25 21v-6.75h7.5V21M8.25 9.75h.008v.008H8.25V9.75Zm3.75 0h.008v.008H12V9.75Zm3.75 0h.008v.008h-.008V9.75Z"/></svg></span>
-              <span class="text-sm font-medium">Data Kelas</span>
-            </button>
-          </div>
+        <div class="print-double-rule mb-6"></div>
+        <form id="report-filter" class="no-print mb-4 flex flex-wrap items-end gap-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-800">
+          <div class="min-w-48 flex-1"><label for="report-type" class="mb-1.5 block text-sm font-medium">Jenis Laporan</label><select id="report-type" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"><option value="siswa">Data Siswa</option><option value="absensi">Rekap Absensi</option><option value="guru">Data Guru</option><option value="kelas">Data Kelas</option><option value="penilaian">Penilaian</option></select></div>
+          <div id="period-filter" class="min-w-44 flex-1"><label for="report-period" class="mb-1.5 block text-sm font-medium">Periode</label><select id="report-period" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"></select></div>
+          <div id="class-filter" class="min-w-44 flex-1"><label for="class-select" class="mb-1.5 block text-sm font-medium">Filter Kelas</label><select id="class-select" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"><option value="">Memuat kelas...</option></select></div>
+          <button type="submit" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark">Tampilkan</button>
+        </form>
+        <p id="report-status" class="no-print mb-4 text-sm text-slate-500" role="status">Memuat data laporan...</p>
+        <section class="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-800">
+          <div class="no-print border-b border-slate-100 p-6 dark:border-slate-700"><h2 class="text-lg font-semibold">Preview Laporan</h2><p class="mt-1 text-sm text-text-muted dark:text-slate-400">Data dari database</p></div>
+          <div class="overflow-x-auto"><table id="report-table" class="min-w-full text-left text-sm"><thead id="report-head" class="bg-bg text-xs uppercase tracking-wide text-text-muted dark:bg-slate-900 dark:text-slate-400"></thead><tbody id="report-body" class="divide-y divide-slate-100 dark:divide-slate-700"><tr><td class="px-4 py-8 text-center text-slate-500">Memuat...</td></tr></tbody></table></div>
         </section>
+        <div id="print-signature" class="print-signature mt-12 text-right">
+          <p>Jakarta, <span id="print-date"></span></p>
+          <p>Mengetahui,</p>
+          <p>Kepala Sekolah</p>
+          <div class="h-20"></div>
+          <p id="print-principal-name" class="font-semibold underline"></p>
+        </div>
+        <div class="no-print mt-4 flex justify-end gap-3">
+          <button id="export-excel" type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium dark:border-slate-600 dark:bg-slate-800">Export Excel</button>
+          <button id="print-report" type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium dark:border-slate-600 dark:bg-slate-800">Cetak PDF</button>
+        </div>
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -181,201 +141,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function() {
-      var classSelect = document.getElementById('report-class');
-      var showButton = document.getElementById('show-report');
-      var periodSelect = document.getElementById('report-period');
-      var typeSelect = document.getElementById('report-type');
-      var tbody = document.querySelector('table tbody');
-      var thead = document.querySelector('table thead');
-      var printPeriod = document.getElementById('print-period');
-      var previewSubtitle = document.getElementById('report-preview-subtitle');
-
-      function escapeHtml(value) {
-        return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-      }
-
-      classSelect.innerHTML = '<option value="Semua">Semua</option>' +
-        Array.from(new Set(SIATMA_DATA.classes.map(function(kelas) { return kelas.nama; }))).map(function(name) {
-          return '<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + '</option>';
-        }).join('');
-
-      function getPeriodRange() {
-        var period = periodSelect.value;
-        var today = new Date();
-        var end = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 23, 59, 59, 999);
-        var start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-        if (period === 'Bulan Ini') start.setDate(1);
-        else if (period === '3 Bulan Terakhir') start.setMonth(today.getMonth() - 3);
-        else if (period === 'Semester') start.setMonth(today.getMonth() - 6);
-        else if (period === 'Tahun Ajaran') start.setMonth(today.getMonth() - 12);
-        return { start: start, end: end };
-      }
-
-      function renderTable(headers, rows) {
-        thead.innerHTML = '<tr>' + headers.map(function(header) {
-          return '<th class="px-6 py-4">' + escapeHtml(header) + '</th>';
-        }).join('') + '</tr>';
-        if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="' + headers.length + '" class="p-0">' + SIATMA_UI.emptyState({
-            title: 'Data tidak ditemukan',
-            description: 'Tidak ada data yang sesuai dengan filter.'
-          }) + '</td></tr>';
-          return;
-        }
-        tbody.innerHTML = rows.map(function(row) {
-          return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-700">' + row.map(function(value) {
-            return '<td class="px-6 py-4">' + escapeHtml(value) + '</td>';
-          }).join('') + '</tr>';
-        }).join('');
-      }
-
-      function renderAttendanceReport(students) {
-        var range = getPeriodRange();
-        var rows = students.map(function(student) {
-          var studentAttendance = SIATMA_DATA.attendance.filter(function(record) {
-            if (record.studentId !== student.id) return false;
-            var parts = record.tanggal.split('-').map(Number);
-            var date = new Date(parts[0], parts[1] - 1, parts[2]);
-            return date >= range.start && date <= range.end;
-          });
-          var counts = { Hadir: 0, Sakit: 0, Izin: 0, Alpa: 0 };
-          studentAttendance.forEach(function(record) {
-            var status = record.status.charAt(0).toUpperCase() + record.status.slice(1).toLowerCase();
-            if (Object.prototype.hasOwnProperty.call(counts, status)) counts[status] += 1;
-          });
-          var attendanceRate = studentAttendance.length
-            ? Math.round(counts.Hadir / studentAttendance.length * 100)
-            : 0;
-
-          return [student.nama, counts.Hadir, counts.Sakit, counts.Izin, counts.Alpa, attendanceRate + '%'];
-        });
-        renderTable(['Nama', 'Hadir', 'Sakit', 'Izin', 'Alpa', '% Kehadiran'], rows);
-      }
-
-      function renderCurrentReport() {
-        var selectedClass = classSelect.value;
-        var reportType = typeSelect.value;
-        var selectedStudents = SIATMA_DATA.students.filter(function(student) {
-          return selectedClass === 'Semua' || student.kelas === selectedClass;
-        });
-        var selectedTeachers = SIATMA_DATA.teachers.filter(function(teacher) {
-          return selectedClass === 'Semua' || teacher.kelas === selectedClass;
-        });
-        var selectedClasses = SIATMA_DATA.classes.filter(function(kelas) {
-          return selectedClass === 'Semua' || kelas.nama === selectedClass;
-        });
-
-        if (reportType === 'Rekap Absensi') {
-          renderAttendanceReport(selectedStudents);
-        } else if (reportType === 'Laporan Data Siswa') {
-          renderTable(['NIS', 'Nama Siswa', 'Kelas', 'Status'], selectedStudents.map(function(student) {
-            return [student.nis, student.nama, student.kelas, student.status];
-          }));
-        } else if (reportType === 'Data Guru') {
-          renderTable(['ID Guru', 'Nama Guru', 'Email', 'Kelas', 'Status'], selectedTeachers.map(function(teacher) {
-            return [teacher.nip, teacher.nama, teacher.email, teacher.kelas, teacher.status];
-          }));
-        } else {
-          renderTable(['Kelas', 'Guru Pengampu', 'Jumlah Siswa', 'Status'], selectedClasses.map(function(kelas) {
-            var studentsInClass = SIATMA_DATA.students.filter(function(student) { return student.kelas === kelas.nama; }).length;
-            return [kelas.nama, kelas.guru || 'Belum ditentukan', studentsInClass, kelas.status];
-          }));
-        }
-        var summary = reportType + ' - ' + periodSelect.value + ' - Kelas ' + selectedClass;
-        printPeriod.textContent = summary;
-        previewSubtitle.textContent = summary;
-      }
-
-      document.querySelectorAll('.report-type-card').forEach(function(card) {
-        card.addEventListener('click', function() {
-          typeSelect.value = card.dataset.reportType;
-          renderCurrentReport();
-        });
-      });
-      showButton.addEventListener('click', renderCurrentReport);
-      typeSelect.addEventListener('change', renderCurrentReport);
-      classSelect.addEventListener('change', renderCurrentReport);
-      periodSelect.addEventListener('change', renderCurrentReport);
-      window.addEventListener('beforeprint', renderCurrentReport);
-      document.getElementById('print-report').addEventListener('click', function () {
-        renderCurrentReport();
-        window.print();
-      });
-      renderCurrentReport();
-    })();
-      });
-    </script>
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function() {
-      var reportTable = document.querySelector('table');
-      var exportExcel = document.getElementById('export-excel');
-      var exportPdf = document.getElementById('export-pdf');
-      var typeSelect = document.getElementById('report-type');
-
-      exportExcel.addEventListener('click', function() {
-        function escapeCSV(value) {
-          var str = String(value == null ? '' : value);
-          if (/^[=+\-@]/.test(str)) str = "'" + str;
-          return '"' + str.replace(/"/g, '""') + '"';
-        }
-        var rows = Array.from(reportTable.querySelectorAll('tr')).map(function(row) {
-          return Array.from(row.querySelectorAll('th, td')).map(function(cell) {
-            return escapeCSV(cell.textContent.trim());
-          }).join(',');
-        });
-        var csv = '\uFEFF' + rows.join('\r\n');
-        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        var link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = 'laporan-' + typeSelect.value.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + new Date().toISOString().split('T')[0] + '.csv';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(link.href);
-        SIATMA_TOAST.success('Laporan berhasil diexport');
-      });
-
-      exportPdf.addEventListener('click', function () {
-        if (!window.jspdf) {
-          SIATMA_TOAST.error('Library PDF belum siap. Coba lagi.');
-          return;
-        }
-        var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-        doc.setFontSize(16);
-        doc.text('TK Al-Matin', 14, 15);
-        doc.setFontSize(11);
-        doc.text(typeSelect.value + ' — ' + SIATMA_UI.formatDate(new Date(), 'long'), 14, 22);
-
-        doc.autoTable({
-          startY: 28,
-          head: [Array.from(document.querySelectorAll('table thead th')).map(function(cell) { return cell.textContent.trim(); })],
-          body: Array.from(document.querySelectorAll('table tbody tr')).map(function (row) {
-            return Array.from(row.querySelectorAll('td')).map(function (cell) {
-              return cell.textContent.trim();
-            });
-          }),
-          theme: 'grid',
-          styles: { fontSize: 9 },
-          headStyles: { fillColor: [37, 99, 235] }
-        });
-
-        doc.save('laporan-' + typeSelect.value.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + new Date().toISOString().split('T')[0] + '.pdf');
-        SIATMA_TOAST.success('Laporan PDF berhasil diunduh');
-      });
-    })();
-      });
-    </script>
+    <script src="../js/report.js"></script>
     <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../service-worker.js').catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

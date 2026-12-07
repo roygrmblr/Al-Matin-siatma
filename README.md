@@ -97,6 +97,7 @@ siatma/
 │   └── tambah-siswa.html         # Form tambah data siswa
 ├── guru/                         # Halaman guru
 │   ├── absensi.html              # Halaman absensi guru
+│   ├── data-siswa.html           # Data siswa baca-saja untuk guru
 │   └── dashboard.html            # Dashboard guru
 ├── orangtua/                     # Portal orang tua
 │   ├── dashboard.html            # Dashboard orang tua
@@ -105,8 +106,8 @@ siatma/
 │   ├── profil-anak.html          # Profil anak
 │   └── riwayat-absensi.html      # Riwayat kehadiran anak
 ├── js/
-│   ├── auth.js                   # Autentikasi dan sesi demo
-│   ├── data.js                   # Data contoh dan helper data
+│   ├── api.js                    # Request terautentikasi ke backend
+│   ├── auth.js                   # Autentikasi dan sesi pengguna
 │   ├── layout.js                 # Navigasi dan header sesuai role
 │   ├── network-status.js         # Notifikasi status koneksi
 │   └── ui-helpers.js             # Helper tampilan bersama
@@ -155,6 +156,12 @@ http://localhost:8000
 
 Jika port `8000` sedang digunakan, pilih port lain dan sesuaikan alamat yang dibuka. Jalankan melalui server lokal (bukan `file://`) agar navigasi antarhalaman dan resource berjalan sebagaimana mestinya.
 
+### Konfigurasi deployment
+
+- Di Vercel, atur environment variable `SIATMA_API_BASE_URL` ke URL backend production lengkap yang berakhiran `/api`, lalu redeploy.
+- Di backend, atur `CORS_ORIGINS` sebagai daftar origin frontend yang dipisahkan koma (misalnya `https://siatma.vercel.app`). Jangan gunakan `*` di production.
+- Backend lokal dijalankan dari `siatma-backend` dengan `npm start`; nilai `CORS_ORIGINS` lokal terdapat di `siatma-backend/.env.example`.
+
 ## Akun Demo
 
 | Role | Username | Password | Redirect |
@@ -201,38 +208,31 @@ Screenshot aplikasi disimpan di `assets/screenshots/`.
 
 Halaman admin, guru, dan orang tua menyediakan elemen placeholder untuk sidebar dan header. `js/layout.js` memilih menu berdasarkan role, lalu merender sidebar dan header ke elemen tersebut. Setiap halaman menginisialisasi layout dengan konfigurasi seperti role, menu aktif, judul, dan breadcrumb.
 
-### Alur autentikasi demo
+### Alur autentikasi
 
-`js/auth.js` mencocokkan username dan password terhadap data pengguna contoh di `js/data.js`. Sesi demo disimpan di `localStorage` jika opsi “Ingat saya” dipilih, atau di `sessionStorage` untuk sesi sementara. Halaman memeriksa role di sisi klien dan mengarahkan pengguna ke halaman yang sesuai. Mekanisme ini hanya untuk demonstrasi: pemeriksaan di browser tidak aman sebagai perlindungan akses produksi.
+`js/api.js` mengirim kredensial ke endpoint login backend. Backend memvalidasi akun di MySQL dan mengembalikan JWT; `js/auth.js` menyimpan sesi pengguna di browser untuk kebutuhan UI. Endpoint terproteksi memvalidasi JWT dan role kembali di backend, jadi pemeriksaan role di frontend bukan batas keamanan.
 
 ```text
-┌──────────────┐    validasi     ┌────────────────┐
-│ Form Login   │ ──────────────> │ js/data.js     │
-└──────────────┘                 │ akun contoh    │
-        │                        └───────┬────────┘
-        │ berhasil                       │ cocok
-        v                                v
-┌────────────────┐                ┌───────────────────┐
-│ Browser Storage│ <───────────── │ Simpan sesi demo  │
-│ local/session  │                └───────────────────┘
-└───────┬────────┘
-        │ requireAuth(role)
-        v
-┌──────────────────────────┐
-│ Halaman sesuai role      │
-│ Admin / Guru / Orang Tua │
-└──────────────────────────┘
+┌──────────────┐   POST /api/auth/login   ┌────────────────┐
+│ Form Login   │ ───────────────────────> │ Express + MySQL│
+└──────────────┘                          └───────┬────────┘
+        ^                                          │ JWT + profil
+        └──────────────────────────────────────────┘
+        │
+┌───────┴────────┐      Bearer JWT      ┌──────────────────────────┐
+│ Browser session│ ───────────────────> │ API + otorisasi per role │
+└────────────────┘                       └──────────────────────────┘
 ```
 
-### Mock data dan pengembangan backend
+### Data aplikasi
 
-Data contoh beserta helper berada di `js/data.js` dan dipakai oleh halaman front-end sebagai sumber data prototipe. Pada pengembangan berikutnya, helper tersebut dapat diganti atau dihubungkan ke API backend. Untuk penggunaan nyata, autentikasi, otorisasi, validasi, dan penyimpanan data harus ditangani secara aman di server.
+Halaman Admin, Guru, dan Orang Tua memuat data melalui API backend; tidak ada data contoh frontend yang digunakan sebagai fallback. Referensi tabel dan endpoint tersedia di `siatma-backend/database.sql` dan `siatma-backend/routes/`.
 
 ## Roadmap / Future Development
 
-- [ ] Backend API dan database untuk data sekolah, akun, dan sesi.
-- [ ] Autentikasi server, otorisasi per role, serta pencatatan aktivitas.
-- [ ] Import Excel sungguhan dengan parsing, validasi, dan penyimpanan.
+- [x] Backend API dan database untuk data sekolah, akun, dan sesi.
+- [x] Autentikasi server dan otorisasi endpoint per role.
+- [x] Import Excel dengan parsing, validasi, dan penyimpanan melalui API.
 - [ ] Sinkronisasi data lintas perangkat dan strategi pencadangan.
 - [ ] Pengujian otomatis untuk alur utama setiap role.
 - [ ] Peningkatan aksesibilitas dan performa untuk penggunaan harian.

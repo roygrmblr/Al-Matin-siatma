@@ -77,25 +77,31 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
         <section class="mb-6"><h2 class="text-2xl font-bold">Selamat datang, Bapak/Ibu</h2><p class="mt-1 text-text-muted dark:text-slate-400">Pantau perkembangan buah hati Anda.</p></section>
 
         <section class="mb-4 flex flex-col items-start gap-6 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm sm:flex-row sm:items-center">
-          <div id="student-avatar" class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xl font-bold text-primary">AP</div>
-          <div><h2 id="student-name" class="text-xl font-bold">Aisyah Putri</h2><div class="mt-2 flex flex-wrap gap-4 text-sm text-text-muted dark:text-slate-400"><span id="student-class">Kelas TK A</span><span id="student-nis">NIS 2024002</span></div></div>
+          <div id="student-avatar" class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xl font-bold text-primary">-</div>
+          <div><h2 id="student-name" class="text-xl font-bold">Memuat data...</h2><div class="mt-2 flex flex-wrap gap-4 text-sm text-text-muted dark:text-slate-400"><span id="student-class">-</span><span id="student-nis">-</span></div><select id="child-select" class="hidden mt-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" aria-label="Pilih anak"></select></div>
         </section>
 
         <section id="attendance-card" class="mb-4 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 p-6 text-white shadow-sm">
-          <p class="text-sm opacity-90">Kehadiran Hari Ini</p><p id="attendance-status" class="mt-2 text-4xl font-bold">HADIR</p><p id="attendance-date" class="mt-2 text-sm opacity-90">Senin, 24 September 2026</p>
+          <p class="text-sm opacity-90">Kehadiran Hari Ini</p><p id="attendance-status" class="mt-2 text-4xl font-bold">Memuat...</p><p id="attendance-date" class="mt-2 text-sm opacity-90">-</p>
+        </section>
+
+        <section class="mb-4 rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800">
+          <h3 class="text-lg font-semibold">Penilaian Terbaru</h3>
+          <p id="child-latest-score" class="mt-2 text-3xl font-bold">-</p>
+          <p id="child-latest-period" class="mt-1 text-sm text-text-muted dark:text-slate-400">Belum ada data penilaian.</p>
         </section>
 
         <section class="mb-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
           <h3 class="mb-5 text-lg font-semibold">Ringkasan Bulan Ini</h3>
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4"><div class="rounded-xl bg-green-50 p-4"><p class="text-sm text-green-700">Hadir</p><p class="mt-1 text-2xl font-bold text-green-700">18</p></div><div class="rounded-xl bg-yellow-50 p-4"><p class="text-sm text-yellow-700">Sakit</p><p class="mt-1 text-2xl font-bold text-yellow-700">1</p></div><div class="rounded-xl bg-blue-50 p-4"><p class="text-sm text-blue-700">Izin</p><p class="mt-1 text-2xl font-bold text-blue-700">1</p></div><div class="rounded-xl bg-red-50 p-4"><p class="text-sm text-red-700">Alpa</p><p class="mt-1 text-2xl font-bold text-red-700">0</p></div></div>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4"><div class="rounded-xl bg-green-50 p-4"><p class="text-sm text-green-700">Hadir</p><p id="month-hadir" class="mt-1 text-2xl font-bold text-green-700">-</p></div><div class="rounded-xl bg-yellow-50 p-4"><p class="text-sm text-yellow-700">Sakit</p><p id="month-sakit" class="mt-1 text-2xl font-bold text-yellow-700">-</p></div><div class="rounded-xl bg-blue-50 p-4"><p class="text-sm text-blue-700">Izin</p><p id="month-izin" class="mt-1 text-2xl font-bold text-blue-700">-</p></div><div class="rounded-xl bg-red-50 p-4"><p class="text-sm text-red-700">Alpa</p><p id="month-alpa" class="mt-1 text-2xl font-bold text-red-700">-</p></div></div>
         </section>
 
         <section class="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -107,11 +113,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
 
         <section class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
           <h3 class="mb-5 text-lg font-semibold">Pengumuman Terbaru</h3>
-          <div class="divide-y divide-slate-100">
-            <article class="py-4 first:pt-0"><h4 class="text-sm font-semibold">Jadwal kegiatan akhir semester</h4><p class="mt-1 text-xs text-text-muted dark:text-slate-400">24 September 2026</p><p class="mt-2 text-sm text-text-muted dark:text-slate-400">Kegiatan akhir semester akan dilaksanakan sesuai jadwal yang telah dibagikan oleh sekolah.</p></article>
-            <article class="py-4"><h4 class="text-sm font-semibold">Pemberitahuan pemeriksaan kesehatan</h4><p class="mt-1 text-xs text-text-muted dark:text-slate-400">23 September 2026</p><p class="mt-2 text-sm text-text-muted dark:text-slate-400">Mohon memastikan anak hadir untuk mengikuti pemeriksaan kesehatan bersama.</p></article>
-            <article class="py-4 last:pb-0"><h4 class="text-sm font-semibold">Libur nasional bulan Oktober</h4><p class="mt-1 text-xs text-text-muted dark:text-slate-400">22 September 2026</p><p class="mt-2 text-sm text-text-muted dark:text-slate-400">Sekolah akan libur mengikuti kalender nasional pada tanggal yang telah ditentukan.</p></article>
-          </div>
+          <div id="parent-announcements" class="divide-y divide-slate-100"></div>
         </section>
               <footer class="mt-8 border-t border-slate-200 dark:border-slate-700 pt-4 pb-2">
           <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-text-muted dark:text-slate-400">
@@ -125,63 +127,13 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function () {
-        var user = SIATMA_AUTH.getCurrentUser();
-        var studentId = user && user.studentId ? user.studentId : 2;
-        var student = SIATMA.getStudentById(studentId);
-        if (!student) {
-          document.querySelector('main').innerHTML = SIATMA_UI.emptyState({ title: 'Data anak tidak ditemukan' });
-          return;
-        }
-
-        var main = document.querySelector('main');
-        document.getElementById('student-avatar').textContent = student.nama.trim().slice(0, 2).toUpperCase();
-        document.getElementById('student-name').textContent = student.nama;
-        document.getElementById('student-class').textContent = 'Kelas ' + student.kelas;
-        document.getElementById('student-nis').textContent = 'NIS ' + student.nis;
-
-        var records = SIATMA.getAttendanceByStudent(student.id).slice().sort(function (a, b) { return b.tanggal.localeCompare(a.tanggal); });
-        var latest = records[0];
-        var statusCard = document.getElementById('attendance-card');
-        if (statusCard) {
-          var statusColors = {
-            'Hadir': 'from-green-500 to-green-600',
-            'Sakit': 'from-yellow-500 to-yellow-600',
-            'Izin': 'from-blue-500 to-blue-600',
-            'Alpa': 'from-red-500 to-red-600'
-          };
-          var colorClass = latest ? statusColors[latest.status] : 'from-slate-500 to-slate-600';
-          statusCard.className = 'mb-4 rounded-2xl p-6 text-white shadow-sm bg-gradient-to-br ' + (colorClass || 'from-slate-500 to-slate-600');
-          document.getElementById('attendance-status').textContent = latest ? latest.status.toUpperCase() : '-';
-        }
-        var attendanceDate = document.getElementById('attendance-date');
-        if (attendanceDate) {
-          attendanceDate.textContent = latest ? SIATMA_UI.formatDate(latest.tanggal, 'long') : 'Belum ada data kehadiran';
-        }
-
-        var today = new Date();
-        var currentMonth = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
-        var summary = SIATMA.getAttendanceSummary(student.id, currentMonth);
-        var summaryCards = main.querySelectorAll('section.mb-4.rounded-2xl.bg-white .grid > div');
-        ['hadir', 'sakit', 'izin', 'alpa'].forEach(function (key, index) {
-          summaryCards[index].querySelector('.text-2xl').textContent = summary[key];
-        });
-      })();
-      });
-    </script>
-          <script src="../js/network-status.js"></script>
-          <script src="../js/pwa-install.js"></script>
+    <script src="../js/parent-dashboard.js"></script>
     <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

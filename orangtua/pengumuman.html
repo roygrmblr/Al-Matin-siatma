@@ -76,8 +76,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -117,7 +117,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </div>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/ui-helpers.js"></script>
@@ -129,35 +129,24 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         else callback();
       })(function () {
 (function () {
-        var user = SIATMA_AUTH.getCurrentUser();
-        var studentId = user && user.studentId ? user.studentId : 2;
-        var student = SIATMA.getStudentById(studentId);
-        var studentClass = student ? student.kelas : '';
+        var studentClass = '';
         var list = document.getElementById('announcement-list');
         var detailModal = document.getElementById('announcement-detail-modal');
         var filterButtons = document.querySelectorAll('.announcement-filter');
         var activeFilter = 'all';
+        var announcements = [];
 
         function escapeHtml(value) {
           return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
         }
 
-        var announcements = SIATMA_DATA.announcements
-          .filter(function (announcement) {
-            if (announcement.status !== 'Aktif') return false;
-            var target = (announcement.target || '').trim().toLowerCase();
-            var className = studentClass.toLowerCase();
-            return target === 'semua' || target === 'semua orang tua' ||
-              (!!className && target === className);
-          })
-          .sort(function (a, b) { return String(b.tanggal || '').localeCompare(String(a.tanggal || '')); });
-
         function matchesFilter(announcement) {
           if (activeFilter === 'all') return true;
           var target = (announcement.target || '').trim().toLowerCase();
-          if (activeFilter === 'school') return target === 'semua' || target === 'semua orang tua';
-          return !!studentClass && target === studentClass.toLowerCase();
+          if (activeFilter === 'school') return target === 'semua' || target === 'orang-tua';
+          return !!studentClass && target === 'kelas' &&
+            (announcement.kelas || '').trim().toLowerCase() === studentClass.toLowerCase();
         }
 
         function renderAnnouncements() {
@@ -214,7 +203,6 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
             renderAnnouncements();
           });
         });
-        renderAnnouncements();
         document.addEventListener('click', function (event) {
           var detailButton = event.target.closest('.announcement-detail');
           if (detailButton) {
@@ -242,6 +230,23 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         detailModal.addEventListener('click', function (event) {
           if (event.target === detailModal) closeDetailModal();
         });
+
+        Promise.all([window.getStudents(), window.getAnnouncements()])
+          .then(function (results) {
+            var children = Array.isArray(results[0]) ? results[0] : [];
+            var requestedId = new URLSearchParams(window.location.search).get('student_id');
+            var child = children.find(function (item) { return String(item.id) === requestedId; }) || children[0];
+            studentClass = child ? child.class_name || '' : '';
+            announcements = Array.isArray(results[1]) ? results[1] : [];
+            renderAnnouncements();
+          })
+          .catch(function (error) {
+            list.innerHTML = SIATMA_UI.emptyState({
+              title: 'Pengumuman gagal dimuat',
+              description: error.message || 'Silakan coba lagi.'
+            });
+            SIATMA_TOAST.error('Gagal memuat pengumuman: ' + error.message);
+          });
       })();
       });
     </script>

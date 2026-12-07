@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#2563EB" />
+    <script>try{if(localStorage.getItem('siatma_theme')==='dark')document.documentElement.classList.add('dark')}catch(error){console.error('Gagal memuat preferensi tema',error)}</script>
+    <link rel="icon" type="image/png" href="../assets/logo-tk.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Siswa | SIATMA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: { extend: { colors: {
+          primary: '#2563EB', 'primary-dark': '#1E40AF', secondary: '#10B981',
+          accent: '#F59E0B', bg: '#F8FAFC', text: '#1E293B', 'text-muted': '#64748B'
+        }, fontFamily: { Inter: ['Inter', 'sans-serif'] } } }
+      };
+    </script>
+  </head>
+  <body class="min-h-screen bg-bg font-Inter text-text antialiased dark:bg-slate-900 dark:text-slate-100">
+    <div id="sidebar"></div>
+    <div class="ml-64">
+      <div id="header"></div>
+      <main class="min-h-screen bg-bg p-6 dark:bg-slate-900">
+        <section class="mb-4 flex flex-wrap items-end gap-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-800">
+          <div class="min-w-52 flex-1">
+            <label for="student-search" class="mb-1.5 block text-sm font-medium">Cari siswa</label>
+            <input id="student-search" type="search" placeholder="Nama, NIS, orang tua..." class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-900" />
+          </div>
+          <div class="min-w-44">
+            <label for="class-filter" class="mb-1.5 block text-sm font-medium">Kelas</label>
+            <select id="class-filter" disabled class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-900"><option value="">Memuat kelas...</option></select>
+          </div>
+        </section>
+        <section class="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-800">
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-left text-sm">
+              <thead class="bg-bg text-xs font-medium uppercase tracking-wide text-text-muted dark:bg-slate-900 dark:text-slate-400">
+                <tr><th class="px-6 py-4">NIS</th><th class="px-6 py-4">Nama Siswa</th><th class="px-6 py-4">Jenis Kelamin</th><th class="px-6 py-4">Kelas</th><th class="px-6 py-4">Orang Tua</th><th class="px-6 py-4">Status</th></tr>
+              </thead>
+              <tbody id="students-table-body" class="divide-y divide-slate-100"><tr><td colspan="6" class="px-6 py-8 text-center text-slate-500">Memuat data siswa...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <p id="student-count" class="mt-4 text-sm text-text-muted dark:text-slate-400" role="status"></p>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/toast.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/teacher-students.js"></script>
+    <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../service-worker.js').catch(function(error){console.error('Service worker registration failed:',error)})}</script>
+  </body>
+</html>

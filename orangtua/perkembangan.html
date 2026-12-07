@@ -76,23 +76,26 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
         <section class="mb-4 flex items-center gap-4 rounded-2xl bg-white dark:bg-slate-800 p-4 shadow-sm">
-          <div id="child-avatar" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary">AP</div>
+          <div id="child-avatar" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary">-</div>
           <div>
-            <h2 id="child-name" class="text-xl font-bold">Aisyah Putri</h2>
-            <p id="child-class" class="mt-1 text-sm text-text-muted dark:text-slate-400">Kelas TK A</p>
+            <h2 id="child-name" class="text-xl font-bold">Memuat data...</h2>
+            <p id="child-class" class="mt-1 text-sm text-text-muted dark:text-slate-400">-</p>
+            <p id="child-nis" class="mt-1 text-sm text-text-muted dark:text-slate-400"></p>
+            <select id="development-child-select" class="hidden mt-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" aria-label="Pilih anak"></select>
           </div>
         </section>
 
         <section id="wsm-result-card" class="mb-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
           <h2 class="text-lg font-semibold">Hasil Penilaian Perkembangan</h2>
           <p id="wsm-period" class="mt-1 text-sm text-text-muted dark:text-slate-400"></p>
-          <div id="wsm-result-content"></div>
+          <p id="wsm-score" class="mt-3 text-4xl font-bold">-</p>
+          <div id="wsm-result-content" class="mt-2 text-sm text-text-muted dark:text-slate-400"></div>
         </section>
 
         <section class="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -103,11 +106,11 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         </section>
 
         <section class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-          <h2 class="mb-4 text-lg font-semibold">Catatan Perkembangan</h2>
+          <h2 class="mb-4 text-lg font-semibold">Riwayat Penilaian</h2>
           <div id="development-timeline" class="relative ml-2 border-l border-slate-200 dark:border-slate-700"></div>
         </section>
 
-        <section id="apresiasi-section" class="mt-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
+        <section id="apresiasi-section" data-manual-init class="mt-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
           <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 class="text-lg font-semibold">Apresiasi Siswa</h2>
@@ -141,102 +144,14 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
     <script src="../js/apresiasi.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function () {
-        var main = document.querySelector('main');
-        var user = SIATMA_AUTH.getCurrentUser();
-        var studentId = user && user.studentId ? user.studentId : 2;
-        var student = SIATMA.getStudentById(studentId);
-        if (!student) {
-          main.innerHTML = SIATMA_UI.emptyState({ title: 'Data anak tidak ditemukan' });
-          return;
-        }
-
-        function escapeHtml(value) {
-          return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-        }
-
-        function formatScore(value) {
-          var number = Number(value);
-          return Number.isFinite(number) ? number.toFixed(2) : '-';
-        }
-
-        document.getElementById('child-avatar').textContent = student.nama.trim().split(/\s+/).slice(0, 2).map(function (part) {
-          return part.charAt(0);
-        }).join('').toUpperCase();
-        document.getElementById('child-name').textContent = student.nama;
-        document.getElementById('child-class').textContent = 'Kelas ' + student.kelas;
-
-        var latest = SIATMA.getLatestAssessment(student.id);
-        var contentEl = document.getElementById('wsm-result-content');
-        var periodEl = document.getElementById('wsm-period');
-        var scoreIds = {
-          absensi: 'score-absensi',
-          membaca: 'score-membaca',
-          menulis: 'score-menulis',
-          ujian: 'score-ujian'
-        };
-
-        if (!latest) {
-          periodEl.textContent = '';
-          contentEl.innerHTML = SIATMA_UI.emptyState({
-            title: 'Belum ada penilaian',
-            description: 'Guru belum melakukan penilaian untuk anak Anda.'
-          });
-          Object.keys(scoreIds).forEach(function (key) {
-            document.getElementById(scoreIds[key]).textContent = '-';
-          });
-        } else {
-          var info = SIATMA.getAssessmentLabel(latest.finalScore);
-          periodEl.textContent = 'Periode ' + latest.period + ' — Dinilai oleh ' + latest.gradedBy + ' pada ' + SIATMA_UI.formatDate(latest.gradedAt, 'short');
-          contentEl.innerHTML =
-            '<div class="mt-4 rounded-2xl bg-gradient-to-br from-primary to-primary-dark p-6 text-white">' +
-            '<p class="text-sm opacity-90">Nilai Akhir (WSM)</p>' +
-            '<p class="mt-2 text-5xl font-bold">' + formatScore(latest.finalScore) + '</p>' +
-            '<p class="mt-2 inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-medium">' + escapeHtml(info.label) + '</p>' +
-            '</div>' +
-            '<p class="mt-3 text-xs text-text-muted dark:text-slate-400">Nilai Akhir = (Absensi × 0.15) + (Membaca × 0.25) + (Menulis × 0.25) + (Ujian × 0.35)</p>';
-
-          Object.keys(scoreIds).forEach(function (key) {
-            var scores = latest.scores || {};
-            document.getElementById(scoreIds[key]).textContent = formatScore(scores[key]);
-          });
-        }
-
-        var developments = SIATMA.getDevelopmentsByStudent(student.id).slice().sort(function (a, b) {
-          return String(b.tanggal).localeCompare(String(a.tanggal));
-        });
-        var timeline = document.getElementById('development-timeline');
-        timeline.innerHTML = developments.length ? developments.map(function (item, index) {
-          return '<article class="relative ' + (index === developments.length - 1 ? 'pl-7' : 'pb-6 pl-7') + '">' +
-            '<span class="absolute -left-2 top-1 h-4 w-4 rounded-full border-4 border-white ' + ['bg-primary', 'bg-secondary', 'bg-accent', 'bg-purple-500'][index % 4] + '"></span>' +
-            '<div class="rounded-lg border-l-4 border-primary bg-bg dark:bg-slate-900 p-4">' +
-            '<div class="flex flex-wrap items-center gap-3">' +
-            '<p class="font-medium">' + escapeHtml(SIATMA_UI.formatDate(item.tanggal, 'short')) + '</p>' +
-            '<span class="rounded-full bg-primary/10 px-2 py-1 text-xs text-primary">' + escapeHtml(item.kategori) + '</span>' +
-            '<span class="text-sm text-text-muted dark:text-slate-400">' + escapeHtml(item.guru || '-') + '</span>' +
-            '</div>' +
-            '<p class="mt-2 text-sm leading-6 text-text-muted dark:text-slate-400">' + escapeHtml(item.catatan) + '</p>' +
-            '</div>' +
-            '</article>';
-        }).join('') : SIATMA_UI.emptyState({ title: 'Belum ada catatan perkembangan', description: 'Catatan guru akan tampil di sini.' });
-      })();
-      });
-    </script>
-          <script src="../js/network-status.js"></script>
-          <script src="../js/pwa-install.js"></script>
+    <script src="../js/parent-development.js"></script>
     <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

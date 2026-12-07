@@ -76,8 +76,8 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
@@ -85,19 +85,20 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           <div class="flex flex-wrap items-end gap-3">
             <div class="w-64">
               <label for="attendance-month" class="mb-1.5 block text-sm font-medium">Bulan</label>
-              <select id="attendance-month" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"><option selected>September 2026</option><option>Agustus 2026</option><option>Juli 2026</option><option>Juni 2026</option></select>
+              <input id="attendance-month" type="month" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
             </div>
-            <button type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Tampilkan</button>
+            <label class="min-w-52" hidden><span class="mb-1.5 block text-sm font-medium">Anak</span><select id="attendance-child" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800" hidden></select></label>
+            <button id="show-attendance" type="button" class="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark">Tampilkan</button>
           </div>
         </section>
 
         <section class="mb-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm">
-          <h2 class="mb-5 text-lg font-semibold">Ringkasan September 2026</h2>
+          <h2 id="attendance-summary-title" class="mb-5 text-lg font-semibold">Ringkasan absensi</h2>
           <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <div class="rounded-xl bg-green-50 p-4"><p class="text-sm text-green-700">Hadir</p><p class="mt-1 text-2xl font-bold text-green-700">18</p></div>
-            <div class="rounded-xl bg-yellow-50 p-4"><p class="text-sm text-yellow-700">Sakit</p><p class="mt-1 text-2xl font-bold text-yellow-700">1</p></div>
-            <div class="rounded-xl bg-blue-50 p-4"><p class="text-sm text-blue-700">Izin</p><p class="mt-1 text-2xl font-bold text-blue-700">1</p></div>
-            <div class="rounded-xl bg-red-50 p-4"><p class="text-sm text-red-700">Alpa</p><p class="mt-1 text-2xl font-bold text-red-700">0</p></div>
+            <div class="rounded-xl bg-green-50 p-4"><p class="text-sm text-green-700">Hadir</p><p id="count-hadir" class="mt-1 text-2xl font-bold text-green-700">-</p></div>
+            <div class="rounded-xl bg-yellow-50 p-4"><p class="text-sm text-yellow-700">Sakit</p><p id="count-sakit" class="mt-1 text-2xl font-bold text-yellow-700">-</p></div>
+            <div class="rounded-xl bg-blue-50 p-4"><p class="text-sm text-blue-700">Izin</p><p id="count-izin" class="mt-1 text-2xl font-bold text-blue-700">-</p></div>
+            <div class="rounded-xl bg-red-50 p-4"><p class="text-sm text-red-700">Alpa</p><p id="count-alpa" class="mt-1 text-2xl font-bold text-red-700">-</p></div>
           </div>
         </section>
 
@@ -105,24 +106,13 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           <div class="overflow-x-auto">
             <table class="min-w-full text-left text-sm">
               <thead class="bg-bg dark:bg-slate-900 text-xs font-medium uppercase tracking-wide text-text-muted dark:text-slate-400"><tr><th class="px-6 py-4">Tanggal</th><th class="px-6 py-4">Hari</th><th class="px-6 py-4">Status</th><th class="px-6 py-4">Catatan</th></tr></thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="whitespace-nowrap px-6 py-4">24 Sep 2026</td><td class="px-6 py-4">Senin</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Hadir</span></td><td class="px-6 py-4 text-text-muted dark:text-slate-400">-</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">23 Sep 2026</td><td class="px-6 py-4">Jumat</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Hadir</span></td><td class="px-6 py-4 text-text-muted dark:text-slate-400">-</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">22 Sep 2026</td><td class="px-6 py-4">Kamis</td><td class="px-6 py-4"><span class="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-700">Izin</span></td><td class="px-6 py-4">Acara keluarga</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">21 Sep 2026</td><td class="px-6 py-4">Rabu</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Hadir</span></td><td class="px-6 py-4 text-text-muted dark:text-slate-400">-</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">20 Sep 2026</td><td class="px-6 py-4">Selasa</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Hadir</span></td><td class="px-6 py-4 text-text-muted dark:text-slate-400">-</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">19 Sep 2026</td><td class="px-6 py-4">Senin</td><td class="px-6 py-4"><span class="rounded-full bg-yellow-100 px-2 py-1 text-xs text-yellow-700">Sakit</span></td><td class="px-6 py-4">Demam</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">18 Sep 2026</td><td class="px-6 py-4">Jumat</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Hadir</span></td><td class="px-6 py-4 text-text-muted dark:text-slate-400">-</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">17 Sep 2026</td><td class="px-6 py-4">Kamis</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Hadir</span></td><td class="px-6 py-4 text-text-muted dark:text-slate-400">-</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">16 Sep 2026</td><td class="px-6 py-4">Rabu</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Hadir</span></td><td class="px-6 py-4 text-text-muted dark:text-slate-400">-</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="px-6 py-4">15 Sep 2026</td><td class="px-6 py-4">Selasa</td><td class="px-6 py-4"><span class="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Hadir</span></td><td class="px-6 py-4 text-text-muted dark:text-slate-400">-</td></tr>
-              </tbody>
+              <tbody id="attendance-history-body" class="divide-y divide-slate-100"><tr><td colspan="4" class="p-6 text-center text-sm text-slate-500">Memuat riwayat absensi...</td></tr></tbody>
             </table>
           </div>
         </section>
 
         <div class="mt-4 flex items-center justify-between">
-          <p class="text-sm text-text-muted dark:text-slate-400">Menampilkan 1-10 dari 20 hari</p>
+          <p id="attendance-page-info" class="text-sm text-text-muted dark:text-slate-400"></p>
           <div id="pagination-actions" class="flex items-center gap-1"></div>
         </div>
               <footer class="mt-8 border-t border-slate-200 dark:border-slate-700 pt-4 pb-2">
@@ -137,118 +127,16 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </main>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/ui-helpers.js"></script>
     <script src="../js/layout.js"></script>
+    <script src="../js/parent-attendance.js"></script>
 
-    <script>
-      (function (callback) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
-        else callback();
-      })(function () {
-(function () {
-        var main = document.querySelector('main');
-        var initialContent = main.innerHTML;
-        main.innerHTML = SIATMA_UI.loadingState('Memuat data...');
-        window.setTimeout(function () {
-        main.innerHTML = initialContent;
-        function escapeHtml(value) {
-          return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-        }
 
-        var user = SIATMA_AUTH.getCurrentUser();
-        var studentId = user && user.studentId ? user.studentId : 2;
-        var student = SIATMA.getStudentById(studentId);
-        if (!student) {
-          main.innerHTML = SIATMA_UI.emptyState({ title: 'Data anak tidak ditemukan' });
-          return;
-        }
-
-        var identity = document.createElement('section');
-        identity.className = 'mb-4 flex items-center gap-4 rounded-2xl bg-white dark:bg-slate-800 p-4 shadow-sm';
-        var initials = student.nama.trim().split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join('').toUpperCase();
-        identity.innerHTML = '<div class="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">' + escapeHtml(initials) + '</div><div><h2 class="font-semibold">' + escapeHtml(student.nama) + '</h2><p class="text-sm text-text-muted dark:text-slate-400">NIS ' + escapeHtml(student.nis) + ' · Kelas ' + escapeHtml(student.kelas) + '</p></div>';
-        main.insertBefore(identity, main.firstElementChild);
-
-        var allRecords = SIATMA.getAttendanceByStudent(student.id).slice().sort(function (a, b) { return b.tanggal.localeCompare(a.tanggal); });
-        var monthSelect = document.getElementById('attendance-month');
-        var monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-        var months = Array.from(new Set(allRecords.map(function (record) { return record.tanggal.slice(0, 7); }))).sort().reverse();
-        monthSelect.innerHTML = months.map(function (month) {
-          var parts = month.split('-');
-          return '<option value="' + month + '">' + monthNames[Number(parts[1]) - 1] + ' ' + parts[0] + '</option>';
-        }).join('');
-        if (months.length) monthSelect.value = months[0];
-
-        var summaryCards = main.querySelectorAll('section.mb-4.rounded-2xl.bg-white .grid > div');
-        var tableBody = main.querySelector('tbody');
-        var summaryTitle = main.querySelector('section.mb-4.rounded-2xl.bg-white h2');
-        var paginationLabel = main.querySelector('.mt-4.flex.items-center.justify-between p');
-        var paginationActions = document.getElementById('pagination-actions');
-        var currentPage = 1;
-        var perPage = 10;
-
-        function renderHistory() {
-          var filtered = allRecords.filter(function (record) { return !monthSelect.value || record.tanggal.slice(0, 7) === monthSelect.value; });
-          var pageCount = Math.ceil(filtered.length / perPage);
-          currentPage = Math.min(currentPage, Math.max(1, pageCount));
-          var summary = SIATMA.getAttendanceSummary(student.id, monthSelect.value);
-          ['hadir', 'sakit', 'izin', 'alpa'].forEach(function (key, index) {
-            summaryCards[index].querySelector('.text-2xl').textContent = summary[key];
-          });
-          summaryTitle.textContent = 'Ringkasan ' + (monthSelect.selectedOptions[0] ? monthSelect.selectedOptions[0].textContent : 'Absensi');
-          if (!filtered.length) {
-            tableBody.innerHTML = '<tr><td colspan="4" class="p-0">' + SIATMA_UI.emptyState({ title: 'Belum ada riwayat absensi', description: 'Tidak ada data kehadiran pada bulan ini.' }) + '</td></tr>';
-            paginationLabel.textContent = 'Menampilkan 0 hari';
-            paginationActions.innerHTML = '';
-            return;
-          }
-          var startIndex = (currentPage - 1) * perPage;
-          var visibleRecords = filtered.slice(startIndex, startIndex + perPage);
-          tableBody.innerHTML = visibleRecords.map(function (record) {
-            var statusClasses = { Hadir: 'bg-green-100 text-green-700', Sakit: 'bg-yellow-100 text-yellow-700', Izin: 'bg-blue-100 text-blue-700', Alpa: 'bg-red-100 text-red-700' };
-            return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-700"><td class="whitespace-nowrap px-6 py-4">' + SIATMA_UI.formatDate(record.tanggal, 'short') +
-              '</td><td class="px-6 py-4">' + SIATMA_UI.formatDate(record.tanggal, 'day') +
-              '</td><td class="px-6 py-4"><span class="rounded-full px-2 py-1 text-xs ' + (statusClasses[record.status] || 'bg-slate-100 text-slate-700') + '">' + record.status +
-              '</span></td><td class="px-6 py-4">' + escapeHtml(record.catatan || '-') + '</td></tr>';
-          }).join('');
-          var endIndex = Math.min(startIndex + perPage, filtered.length);
-          paginationLabel.textContent = 'Menampilkan ' + (startIndex + 1) + '-' + endIndex + ' dari ' + filtered.length + ' hari';
-          var buttons = '';
-          if (pageCount > 1) {
-            buttons += '<button type="button" data-page="' + (currentPage - 1) + '" ' + (currentPage === 1 ? 'disabled' : '') + ' class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-text-muted transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">Prev</button>';
-            for (var page = 1; page <= pageCount; page++) {
-              buttons += '<button type="button" data-page="' + page + '" aria-label="Halaman ' + page + '" ' + (page === currentPage ? 'aria-current="page" class="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white"' : 'class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-text-muted transition hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"') + '>' + page + '</button>';
-            }
-            buttons += '<button type="button" data-page="' + (currentPage + 1) + '" ' + (currentPage === pageCount ? 'disabled' : '') + ' class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-text-muted transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">Next</button>';
-          }
-          paginationActions.innerHTML = buttons;
-        }
-
-        main.querySelector('button').addEventListener('click', function () {
-          currentPage = 1;
-          renderHistory();
-        });
-        monthSelect.addEventListener('change', function () {
-          currentPage = 1;
-          renderHistory();
-        });
-        paginationActions.addEventListener('click', function (event) {
-          var button = event.target.closest('button[data-page]');
-          if (!button || button.disabled) return;
-          currentPage = Number(button.dataset.page);
-          renderHistory();
-        });
-        renderHistory();
-        }, 300);
-      })();
-      });
-    </script>
           <script src="../js/network-status.js"></script>
-          <script src="../js/pwa-install.js"></script>
+
     <script>if('serviceWorker' in navigator){var workerPath=/\/(?:admin|guru|orangtua)\//.test(location.pathname)?'../service-worker.js':'service-worker.js';navigator.serviceWorker.register(workerPath).catch(function(error){console.error('Service worker registration failed:',error)})}</script>
   </body>
 </html>

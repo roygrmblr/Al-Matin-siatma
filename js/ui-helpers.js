@@ -11,8 +11,8 @@
 
     return '<div class="flex flex-col items-center justify-center px-6 py-12 text-center">' +
       '<div class="flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 text-text-muted">' + icon + '</div>' +
-      '<h3 class="mt-4 text-base font-semibold text-text">' + title + '</h3>' +
-      '<p class="mt-1 max-w-sm text-sm text-text-muted">' + description + '</p>' +
+      '<h3 class="mt-4 text-base font-semibold text-text">' + escapeHtml(title) + '</h3>' +
+      '<p class="mt-1 max-w-sm text-sm text-text-muted">' + escapeHtml(description) + '</p>' +
       '</div>';
   }
 
@@ -22,7 +22,7 @@
     var msg = message || 'Memuat data...';
     return '<div class="flex flex-col items-center justify-center px-6 py-12 text-center">' +
       '<svg class="h-10 w-10 animate-spin text-primary" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>' +
-      '<p class="mt-3 text-sm text-text-muted">' + msg + '</p>' +
+      '<p class="mt-3 text-sm text-text-muted">' + escapeHtml(msg) + '</p>' +
       '</div>';
   }
 
@@ -62,15 +62,10 @@
     var container = document.getElementById(containerId);
     if (!container) return;
 
-    if (!Array.isArray(data) || data.length === 0) {
-      container.innerHTML = '<p class="rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-8 text-center text-sm text-text-muted">Belum ada data penilaian untuk periode ini.</p>';
-      return;
-    }
-
     var isAttendance = String(categoryTitle || '').toLowerCase() === 'kehadiran';
     var heading = isAttendance ? 'Nilai/Indikator (Kehadiran)' :
       'Nilai/Indikator' + (categoryTitle ? ' (' + escapeHtml(categoryTitle) + ')' : '');
-    var rows = data.map(function (item) {
+    var rows = (Array.isArray(data) ? data : []).map(function (item) {
       var rankClass = item.rank === 1 ? 'text-yellow-500 font-bold' :
         item.rank === 2 ? 'text-slate-500 font-bold' :
           item.rank === 3 ? 'text-amber-700 font-bold' : 'text-text';
@@ -84,7 +79,11 @@
         '<td class="whitespace-nowrap px-4 py-3">' + escapeHtml(item.periode || period) + '</td>' +
         '</tr>';
     }).join('');
+    if (!rows) {
+      rows = '<tr><td colspan="5" class="px-4 py-8 text-center text-sm text-text-muted">Belum ada data penilaian untuk periode ini.</td></tr>';
+    }
 
+    var tbodyId = 'tbody-' + containerId.replace(/^table-/, '');
     container.innerHTML = '<div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">' +
       '<table class="min-w-full divide-y divide-slate-100 dark:divide-slate-700 text-left text-sm">' +
       '<thead class="bg-slate-50 dark:bg-slate-700/60"><tr>' +
@@ -93,7 +92,9 @@
       '<th scope="col" class="px-4 py-3 font-semibold">Kelas</th>' +
       '<th scope="col" class="px-4 py-3 font-semibold">' + heading + '</th>' +
       '<th scope="col" class="px-4 py-3 font-semibold">Periode</th>' +
-      '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      '</tr></thead><tbody id="' + tbodyId + '"></tbody></table></div>';
+    var tbody = document.getElementById(tbodyId);
+    if (tbody) tbody.innerHTML = rows;
   }
 
   // === FORMAT DATE ===

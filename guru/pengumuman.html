@@ -76,17 +76,14 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
         <div class="print-header mb-6 items-center gap-4 border-b border-slate-300 pb-4">
           <img src="../assets/logo-tk.png" alt="TK Al-Matin" class="h-16 w-auto" />
           <div class="flex-1">
-            <h1 class="text-xl font-bold">TK AL-MATIN</h1>
-            <p class="text-sm">Jl. Pendidikan No. 123, Jakarta | Telp: 021-1234567</p>
+            <h1 data-school-name class="text-xl font-bold">TK Al-Matin</h1>
+            <p data-school-address class="text-sm"></p>
           </div>
           <img src="../assets/logo-unpam.png" alt="UNPAM" class="h-12 w-auto" />
         </div>
 
         <section id="announcement-list" class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between gap-3"><h2 class="font-semibold">Kegiatan Maulid Nabi</h2><span class="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Aktif</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">28 September 2026</p><span class="mt-3 inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">Semua Orang Tua</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">Sekolah akan mengadakan kegiatan Maulid Nabi bersama seluruh siswa dan orang tua.</p><button type="button" class="mt-5 text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat Detail →</button></article>
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between gap-3"><h2 class="font-semibold">Libur Semester</h2><span class="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Aktif</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">1-7 Oktober 2026</p><span class="mt-3 inline-flex rounded-full bg-secondary/10 px-2.5 py-1 text-xs font-medium text-secondary">Semua</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">Kegiatan belajar mengajar diliburkan dalam rangka libur semester sesuai kalender akademik.</p><button type="button" class="mt-5 text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat Detail →</button></article>
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between gap-3"><h2 class="font-semibold">Outing Class TK A</h2><span class="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Aktif</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">30 September 2026</p><span class="mt-3 inline-flex rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">TK A</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">Siswa TK A akan mengikuti kegiatan pembelajaran di luar kelas bersama guru pendamping.</p><button type="button" class="mt-5 text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat Detail →</button></article>
-          <article class="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between gap-3"><h2 class="font-semibold">Rapat Orang Tua</h2><span class="rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-text-muted dark:text-slate-400">Draft</span></div><p class="mt-2 text-sm text-text-muted dark:text-slate-400">25 September 2026</p><span class="mt-3 inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">Semua Orang Tua</span><p class="mt-4 line-clamp-2 text-sm text-text-muted dark:text-slate-400">Rapat orang tua akan membahas perkembangan belajar dan agenda kegiatan sekolah.</p><button type="button" class="mt-5 text-sm font-semibold text-primary transition hover:text-primary-dark">Lihat Detail →</button></article>
+          <p class="col-span-full py-8 text-center text-sm text-slate-500">Memuat pengumuman...</p>
         </section>
       </main>
     </div>
@@ -108,7 +105,7 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
       </div>
     </div>
 
-    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/toast.js"></script>
     <script src="../js/network-status.js"></script>
@@ -128,15 +125,9 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
         };
-        let announcements = SIATMA_DATA.announcements.filter(function (item) { return item.status === 'Aktif'; });
-        try {
-          const saved = JSON.parse(localStorage.getItem('siatma_announcements_extra') || '[]');
-          saved.forEach(function (item) {
-            if (!SIATMA_DATA.announcements.some(function (existing) { return existing.id === item.id; }) && item.status === 'Aktif') announcements.push(item);
-          });
-        } catch (error) {
-          SIATMA_TOAST.error('Gagal memuat pengumuman tersimpan');
-        }
+        let announcements = [];
+        window.getAnnouncements().then(function (items) {
+          announcements = Array.isArray(items) ? items.filter(function (item) { return item.status === 'Aktif'; }) : [];
         if (!announcements.length) {
           list.innerHTML = '<div class="col-span-full">' + SIATMA_UI.emptyState({ title: 'Belum ada pengumuman', description: 'Pengumuman akan tampil di sini setelah diterbitkan.' }) + '</div>';
           return;
@@ -151,6 +142,13 @@ html.dark .hover\:bg-slate-50:hover{background-color:#334155!important}
           detailButton.textContent = 'Lihat Detail →';
           detailButton.dataset.announcementIndex = String(index);
           article.insertBefore(detailButton, article.querySelector('.share-wa'));
+        });
+        }).catch(function (error) {
+          list.innerHTML = '<div class="col-span-full">' + SIATMA_UI.emptyState({
+            title: 'Pengumuman gagal dimuat',
+            description: error.message || 'Silakan coba lagi.'
+          }) + '</div>';
+          SIATMA_TOAST.error('Gagal memuat pengumuman: ' + error.message);
         });
         document.addEventListener('click', function (event) {
           var detailButton = event.target.closest('.announcement-detail');
