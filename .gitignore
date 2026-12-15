@@ -1,1 +1,4 @@
 .vscode/
+siatma-backend/
+node_modules/
+.env

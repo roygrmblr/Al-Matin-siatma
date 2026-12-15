@@ -1,6 +1,24 @@
 (function (window) {
   'use strict';
 
+  function initNetworkStatus() {
+    if (window.SIATMA_NETWORK_STATUS_INITIALIZED) return;
+    window.SIATMA_NETWORK_STATUS_INITIALIZED = true;
+
+    window.addEventListener('offline', function () {
+      window.SIATMA_TOAST?.warning('Koneksi internet terputus. Beberapa fitur mungkin tidak tersedia.');
+    });
+    window.addEventListener('online', function () {
+      window.SIATMA_TOAST?.success('Koneksi internet kembali pulih.');
+    });
+  }
+
+  if (window.document.readyState === 'loading') {
+    window.document.addEventListener('DOMContentLoaded', initNetworkStatus);
+  } else {
+    initNetworkStatus();
+  }
+
   const LOCAL_HOSTS = ['localhost', '127.0.0.1'];
   let resolvedApiBaseUrl = null;
   let apiBaseRequest = null;
@@ -91,7 +109,13 @@
       }
       return response;
     } catch (error) {
-      throw new Error('Tidak dapat terhubung ke server. Pastikan backend berjalan.');
+      if (error instanceof TypeError) {
+        if (window.navigator.onLine === false) {
+          throw new Error('Koneksi internet terputus. Beberapa fitur mungkin tidak tersedia.');
+        }
+        throw new Error('Tidak dapat terhubung ke server. Pastikan backend berjalan.');
+      }
+      throw error;
     }
   }
 
